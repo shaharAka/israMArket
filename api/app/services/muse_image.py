@@ -127,6 +127,8 @@ def generate(prompt: str, aspect_ratio: str, *, client: httpx.Client | None = No
 def edit(prompt: str, image: tuple[bytes, str], aspect_ratio: str, *, client: httpx.Client | None = None,
          timeout: float | None = None) -> tuple[bytes, str]:
     """The owner's photo, edited by the prompt; (bytes, mime)."""
+    if get_settings().muse_image_model == "muse-image-2.0":
+        prompt = "Edit @Image1. Preserve its subject and identity. " + prompt
     data, mime = image
     data_url = f"data:{mime or 'image/jpeg'};base64,{base64.b64encode(data).decode('ascii')}"
     return _request(

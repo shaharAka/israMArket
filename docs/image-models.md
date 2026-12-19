@@ -1,6 +1,7 @@
 # Image models for the post designer: cost and quality (2026-10-01)
 
-Research only, nothing in the product changed. Harness: `api/scripts/image_bench.py`.
+For current defaults see [campaign routing](campaign-workspace.md#creative-direction-and-provider-routing).
+This earlier benchmark was research only. Harness: `api/scripts/image_bench.py`.
 Sheet: `comparison.png` / `index.html` in the run folder (see "Re-running" below).
 Spend for the whole run: **$4.40 for 68 images** (Gemini + Muse). OpenAI did not run: no
 `OPENAI_API_KEY` in `.env` when this was written (checked at the start and again at the end).

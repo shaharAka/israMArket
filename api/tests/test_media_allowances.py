@@ -16,7 +16,7 @@ from app.db import Base, get_db, sqlite_pragmas
 from app.deps import get_current_user
 from app.errors import CodedError
 from app.main import app
-from app.models import Business, ImageUsage, MediaAllowance, MediaAttempt, Subscription, User
+from app.models import Business, ImageUsage, MediaAllowance, MediaAttempt, Payment, Subscription, User
 from app.services import media_allowances as caps, muse_image, image_routing
 
 NOW = datetime(2026, 10, 20, 12)
@@ -40,7 +40,12 @@ class MediaCapsTest(unittest.TestCase):
         self.other = Business(user_id=self.user.id, name="Two")
         self.db.add_all([self.biz, self.other])
         self.db.commit()
-        self.sub = Subscription(user_id=self.user.id, provider_subscription_id="I-CAPS", status="ACTIVE",
+        self.enterContext(mock.patch.multiple(caps.paypal.settings(), paypal_env="live", paypal_plan_id="P-CAPS"))
+        self.payment = Payment(user_id=self.user.id, live=True, provider_payment_id="SALE-CAPS",
+                               provider_subscription_id="I-CAPS", amount="99.00", currency="ILS",
+                               raw_status="completed", paid_at=datetime(2026, 10, 2))
+        self.db.add(self.payment)
+        self.sub = Subscription(user_id=self.user.id, provider_subscription_id="I-CAPS", plan_id="P-CAPS", status="ACTIVE",
                                 next_billing_time=datetime(2026, 10, 31))
         self.db.add(self.sub)
         self.db.commit()
@@ -127,6 +132,38 @@ class MediaCapsTest(unittest.TestCase):
             self.reserve("fifth")
         self.assertEqual(self.row().attempts, 4)
 
+    def test_video_requires_current_live_sale_even_without_global_paywall(self):
+        from app.services import campaign_video
+        for obj, field, value in (
+            (self.sub, "status", "SUSPENDED"), (self.sub, "status", "APPROVED"),
+            (self.sub, "status", "APPROVAL_PENDING"), (self.sub, "status", "EXPIRED"),
+            (self.sub, "payment_failed_at", NOW), (self.sub, "plan_id", "other"),
+            (self.payment, "live", False), (self.payment, "currency", "USD"),
+            (self.payment, "amount", "1.00"), (self.payment, "raw_status", "pending"),
+            (self.payment, "paid_at", NOW - timedelta(days=42)),
+            (self.payment, "provider_subscription_id", "I-OTHER"),
+            (self.sub, "next_billing_time", NOW), (self.user, "suspended_at", NOW),
+        ):
+            with self.subTest(field=field, value=value), mock.patch.object(campaign_video, "available", return_value=True):
+                original = getattr(obj, field)
+                setattr(obj, field, value)
+                self.db.commit()
+                self.assertFalse(caps.status(self.db, self.user, NOW)["videos"]["generation_available"])
+                with self.assertRaises(CodedError):
+                    self.reserve()
+                setattr(obj, field, original)
+                self.db.commit()
+        with mock.patch.object(caps.paypal.settings(), "paypal_env", "sandbox"), self.assertRaises(CodedError):
+            self.reserve()
+        self.assertEqual(self.db.query(MediaAttempt).count(), 0)
+
+    def test_cancellation_retains_only_paid_time(self):
+        self.sub.status = "CANCELLED"
+        self.db.commit()
+        self.reserve("paid-through")
+        with self.assertRaises(CodedError):
+            self.reserve("after", now=self.sub.next_billing_time)
+
     def test_operator_budget_blocks_before_submission(self):
         for n in range(2):
             caps.settle(self.db, self.reserve(str(n), kind="image", ceiling=600_000),
@@ -175,7 +212,7 @@ class MediaCapsTest(unittest.TestCase):
         self.db.commit()
         status = caps.status(self.db, self.user, NOW)
         self.assertEqual(status["images"]["included"], 60)
-        self.assertEqual(status["videos"]["included"], 2)
+        self.assertEqual(status["videos"]["included"], 0)
         self.assertFalse(status["videos"]["generation_available"])
 
     def test_video_ceilings_follow_model_and_length_within_the_period_budget(self):

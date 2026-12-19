@@ -1,0 +1,72 @@
+[
+  {
+    "observed": "2026-12-19",
+    "market": "US",
+    "category": "Fashion",
+    "source": "https://ads.tiktok.com/creative/creativeCenter/trends/video?region=US&period=7",
+    "creator": "frankvinyl",
+    "promotion": "sponsored",
+    "views_7d_display": "4.4M",
+    "evidence": "בכיתוב הוצעו ארבע הופעות לחג במסגרת תקציב אחד.",
+    "adapt": {
+      "fashion": "פתחו בפריט אחד מהחנות שנראה בצילום. הציגו אותו בשילובים שונים מתוך החומרים הקיימים, באותו קנה מידה. ציינו מחיר רק אם נמסר."
+    },
+    "reader": {
+      "fashion": {
+        "he": "פריט אחד, כמה שילובים. אפשר לצלם אותו בכל פעם עם משהו אחר.",
+        "en": "One piece, several looks. Show it paired with something different each time.",
+        "ar": "قطعة واحدة بعدة إطلالات. صوّروها في كل مرة مع قطعة مختلفة.",
+        "ru": "Одна вещь в разных образах. Каждый раз сочетайте её с чем-то новым."
+      }
+    }
+  },
+  {
+    "observed": "2026-12-19",
+    "market": "US",
+    "category": "Lifestyle & Leisure",
+    "source": "https://ads.tiktok.com/creative/creativeCenter/trends/video?region=US&period=7",
+    "creator": "emilyfranciswheaton",
+    "promotion": "sponsored",
+    "views_7d_display": "4.3M",
+    "evidence": "הכיתוב פירק שיפוץ להחלטות על ארונות, משטחי עבודה, תאורה ופרזול.",
+    "adapt": {
+      "home": "התחילו בהתלבטות אמיתית מהפרויקט. הציגו שתי אפשרויות זו לצד זו ואז הראו את הבחירה בתוך החלל, אם תועדה.",
+      "professional": "הציגו החלטה אחת שהלקוח צריך לקבל לפני הפגישה הראשונה. הדגימו את השיקול שמכריע בין שתי אפשרויות בלי להמציא סיפור לקוח."
+    },
+    "reader": {
+      "home": {
+        "he": "שתי אפשרויות לאותו חלל. מה הכריע את הבחירה?",
+        "en": "Two options for the same room. What tipped the balance?",
+        "ar": "خياران للمساحة نفسها. ما الذي حسم الاختيار؟",
+        "ru": "Два варианта для одной комнаты. Что помогло сделать выбор?"
+      },
+      "professional": {
+        "he": "מה כדאי להחליט לפני הפגישה הראשונה? אפשר להמחיש בעזרת שתי אפשרויות.",
+        "en": "What should a client decide before the first meeting? Show two options.",
+        "ar": "ما الذي ينبغي حسمه قبل اللقاء الأول؟ اعرضوا خيارين.",
+        "ru": "Что стоит решить до первой встречи? Покажите два варианта."
+      }
+    }
+  },
+  {
+    "observed": "2026-12-19",
+    "market": "US",
+    "category": "Lifestyle & Leisure",
+    "source": "https://ads.tiktok.com/creative/creativeCenter/trends/video?region=US&period=7",
+    "creator": "",
+    "promotion": "sponsored",
+    "views_7d_display": "4.4M",
+    "evidence": "הכיתוב פתח בתשובה לשאלה שעלתה בעקבות סרטון קודם על עץ חג המולד.",
+    "adapt": {
+      "nonprofit": "פתחו בשאלה מעשית על העזרה שהעמותה מציעה. המחישו את התשובה בפעולה אחת מחומרי הצוות. הימנעו מחשיפת מקבלי סיוע ומטענות על השפעה שלא נמדדה."
+    },
+    "reader": {
+      "nonprofit": {
+        "he": "איך העמותה עוזרת בפועל? אפשר להראות רגע אחד מהעבודה של הצוות.",
+        "en": "How does your organization help? Show a moment from your team’s day.",
+        "ar": "كيف تساعد الجمعية الناس عمليًا؟ اعرضوا لحظة من عمل الفريق.",
+        "ru": "Как помогает ваша организация? Покажите один момент из работы команды."
+      }
+    }
+  }
+]

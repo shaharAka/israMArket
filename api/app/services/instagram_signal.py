@@ -35,6 +35,7 @@ from app.services.hebrew_style import HEBREW_STYLE
 from app.services.jsonutil import dumps, loads
 from app.services.schemas_llm import INSPIRATION_BRIEF_SCHEMA
 from app.services.business_fields import field_label
+from app.services import weekly_inspiration
 
 try:  # tzdata is not guaranteed on slim images; Israel time is a nicety, not a need.
     from zoneinfo import ZoneInfo
@@ -944,11 +945,17 @@ def signal_for(db: Session, business: Business, year: int | None = None, month: 
         connected = meta_context(business) is not None
     except Exception:
         return {"connected": False, "own_posts_synced": 0, "own_top_posts": [], "brief": None, "catalogue": {}}
+    try:
+        weekly = weekly_inspiration.references(db, business, connected)
+    except Exception:
+        # Optional observations must not take down the owner's first-party signal.
+        weekly = []
     catalogue = {post["ref"]: _compact_source(post) for post in own}
     if brief:
         catalogue.update(brief.get("catalogue") or {})
     return {
         "connected": connected,
+        "weekly": weekly,
         "own_posts_synced": synced,
         "own_top_posts": own,
         "brief": brief,
@@ -1000,9 +1007,10 @@ def prompt_block(signal: dict | None, *, rewrite: bool = False) -> str:
     own = signal.get("own_top_posts") or []
     brief = signal.get("brief") or None
     patterns = (brief or {}).get("patterns") or []
+    extra = weekly_inspiration.prompt(signal.get("weekly") or [])
     if not own and not patterns:
         reason = CONNECTED_NO_POSTS_HE if signal.get("connected") else NOT_CONNECTED_HE
-        return f"נתוני אינסטגרם:\n{reason} {NO_CLAIMS_HE}\n{_variety_rule(False, rewrite)}"
+        return extra + f"נתוני אינסטגרם:\n{reason} {NO_CLAIMS_HE}\n{_variety_rule(False, rewrite)}"
 
     parts = ["נתוני אינסטגרם אמיתיים של העסק — ללמוד מהם, לא להעתיק. אסור להעתיק כיתוב או הוק מילה במילה."]
     if own:
@@ -1041,6 +1049,8 @@ def prompt_block(signal: dict | None, *, rewrite: bool = False) -> str:
     parts.append(
         "מותר לצטט מספר רק אם הוא מופיע כאן. inspiration_refs מכיל רק מזהים מהבלוק הזה (O/C/H)."
     )
+    if extra:
+        parts.append(extra)
     parts.append(_variety_rule(bool(patterns) or bool(own), rewrite))
     return "\n\n".join(parts)
 

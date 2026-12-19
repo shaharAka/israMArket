@@ -336,7 +336,7 @@ class BrandLanguageIn(BaseModel):
     visual_style: str = Field(min_length=4, max_length=800)
     photography: str = Field(min_length=4, max_length=800)
     voice: str = Field(min_length=4, max_length=800)
-    voice_examples: list[str] = Field(min_length=1, max_length=8)
+    voice_examples: list[str] = Field(max_length=8)
     do_say: list[str] = Field(min_length=1, max_length=16)
     dont_say: list[str] = Field(min_length=1, max_length=16)
     messaging: list[str] = Field(min_length=1, max_length=12)
@@ -376,9 +376,8 @@ class PostImageIn(BaseModel):
     # Explicit user request ("create an image") = True. Automatic preparation while
     # browsing = False, so merely clicking through the plan can never spend money.
     allow_generation: bool = True
-    # Which source the user wants. "auto" prefers their own photo and falls back to
-    # generation; "real" never spends a generation; "ai" always generates.
-    image_preference: Literal["auto", "real", "ai"] = "auto"
+    # Only explicit generation or generative editing authorizes a media call.
+    image_preference: Literal["auto", "real", "ai", "edit"] = "auto"
     vibe: str = Field(default="", max_length=120)
     custom_prompt: str = Field(default="", max_length=1000)
 

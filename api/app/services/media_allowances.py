@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import calendar
 import math
+from decimal import Decimal, InvalidOperation
 import uuid
 from contextlib import contextmanager
 from contextvars import ContextVar
@@ -20,11 +21,11 @@ from sqlalchemy.orm import Session
 
 from app.db import SessionLocal
 from app.errors import CodedError
-from app.models import Business, CampaignRevision, ImageUsage, MediaAllowance, MediaAttempt, ModelUsage, User
-from app.services import billing
+from app.models import Business, CampaignRevision, ImageUsage, MediaAllowance, MediaAttempt, ModelUsage, Payment, User
+from app.services import billing, paypal
 
 # Fixed bounded regular/trial policy; never supplied by the browser or disabled with
-# BILLING_ENFORCE. Paid video is reserved for the later capped production video path.
+# BILLING_ENFORCE. Generated video is available on the regular plan only.
 POLICY = {
     "regular": {"image": (60, 120, 5_000_000), "video": (2, 4, 3_000_000)},
     "trial": {"image": (20, 40, 2_000_000), "video": (0, 0, 0)},
@@ -99,6 +100,40 @@ def window(db: Session, user: User, now: datetime) -> tuple[str, datetime, datet
     return "trial", start, end
 
 
+def video_paid(db: Session, user: User, start: datetime, end: datetime, now: datetime) -> bool:
+    """Paid video has its own gate even when the general paywall is off."""
+    settings = paypal.settings()
+    plan = settings.paypal_plan_id.strip()
+    if not (start <= now < end and plan and paypal.env() == "live") or user.suspended_at:
+        return False
+    sub = billing.subscription_for(db, user)
+    # A cancelled renewal retains only the period already paid for. Approval,
+    # billing exemptions, grace and stale renewal dates cannot authorize a render.
+    if (not sub or sub.provider != "paypal" or sub.status not in {"ACTIVE", "CANCELLED"}
+            or sub.plan_id != plan or sub.payment_failed_at or sub.next_billing_time != end):
+        return False
+    sales = db.query(Payment.amount).filter(
+        Payment.user_id == user.id, Payment.provider == "paypal", Payment.live.is_(True),
+        Payment.provider_subscription_id == sub.provider_subscription_id,
+        Payment.currency == paypal.CURRENCY, func.lower(Payment.raw_status) == "completed",
+        Payment.paid_at >= start, Payment.paid_at <= now, Payment.paid_at < end,
+    )
+    for (amount,) in sales:
+        try:
+            if Decimal(amount) == paypal.PRICE_ILS:
+                return True
+        except InvalidOperation:
+            continue
+    return False
+
+
+def policy_for(db, user, tier, start, end, now):
+    policy = {**POLICY[tier], "assistant": ASSISTANT_POLICY[tier]}
+    if tier != "regular" or not video_paid(db, user, start, end, now):
+        policy["video"] = (0, 0, 0)
+    return policy
+
+
 def _row(db: Session, user_id: int, kind: str, start: datetime):
     return db.query(MediaAllowance).filter_by(user_id=user_id, kind=kind, period_start=start).first()
 
@@ -149,7 +184,9 @@ def status(db: Session, user: User, now: datetime | None = None) -> dict:
             pass
     minimum_image_cost = min(ceilings) if ceilings else None
     from app.services import campaign_video
-    for kind, (limit, attempts, budget) in POLICY[tier].items():
+    policy = policy_for(db, user, tier, start, end, now)
+    for kind in ("image", "video"):
+        limit, attempts, budget = policy[kind]
         minimum_cost = minimum_image_cost if kind == "image" else campaign_video.default_ceiling()
         configured = kind == "image" or campaign_video.available()
         row = _row(db, user.id, kind, start)
@@ -171,7 +208,7 @@ def image_ceiling(provider: str, model: str, size: str) -> int:
     if provider == "muse":
         from app.services.meta_model import assert_allowed_model
         assert_allowed_model(model)
-        if model != "muse-image-1.0":
+        if model not in {"muse-image-1.0", "muse-image-2.0"}:
             raise CodedError(503, "media_model_unavailable", "מודל התמונות הזה עדיין לא זמין ליצירה בחשבון.")
         return 10_000
     if provider != "gemini" or model not in IMAGE_MODELS or size != "1K":
@@ -209,6 +246,8 @@ def reserve(db: Session | None, business_id: int, *, kind: str, key: str,
         if billing.locked(ledger, user, now):
             raise billing.PlanRequiredError()
         tier, start, end = window(ledger, user, now)
+        if kind == "video" and (tier != "regular" or not video_paid(ledger, user, start, end, now)):
+            raise limit_error()
         limit, max_attempts, budget = ASSISTANT_POLICY[tier] if kind == "assistant" else POLICY[tier][kind]
         if limit == 0:
             raise limit_error()

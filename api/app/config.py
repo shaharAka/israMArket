@@ -17,18 +17,10 @@ class Settings(BaseSettings):
     openai_strategy_model: Literal["gpt-6.1-sol"] = "gpt-6.1-sol"
     openai_lite_model: Literal["gpt-6-luna"] = "gpt-6-luna"
     openai_timeout_seconds: float = 180.0
-    # Enable only after a bounded production canary. The 720p/9:16 shape, the allowlisted
-    # models with their verified maximum lengths and the account ledger checks live in
-    # services/campaign_video.py, not in browser parameters.
-    campaign_video_enabled: bool = False
-    # Campaign video (docs/omni-1.2-benchmark-2026-11-07.md). Omni 1.2 Flash: 3-15 s, $12/M
-    # video output tokens, about $0.07 per 720p second (1.1: 3-10 s, about $0.10/s). A
-    # definitive refusal (4xx, nothing generated) sends the same request once to the
-    # fallback, within its own maximum length and its own reservation; timeouts and
-    # ambiguous output never do. Empty fallback = none. Google routes 1.1 requests to 1.2
-    # from 3 Dec 2026, so clear the fallback then. Unknown model names leave video off.
-    video_model: str = "gemini-omni-1.2-flash"
-    video_fallback_model: str = "gemini-omni-1.1-flash"
+    # Account caps and spend reservations apply to both providers. Set false for a kill switch.
+    campaign_video_enabled: bool = True
+    video_model: str = "muse-video-2.0"
+    video_fallback_model: str = "gemini-omni-1.2-flash"
     jwt_secret: str = "dev-only-change-me"
     token_encryption_key: str = ""
     environment: str = "development"
@@ -68,13 +60,13 @@ class Settings(BaseSettings):
     # meta description into the sample caption. Cheap checks (photo usability) stay lite.
     gemini_extract_model: str = "gemini-3.8-flash"
     # Images (docs/image-models.md, docs/design-dna.md "Model routing"). Muse Image makes
-    # both new images and edits of the owner's real photos ($0.01 each); when it refuses
-    # (e.g. lingerie generation), errors or times out, Nano Banana 2 takes over. Switch
+    # new images and edits of real photos ($0.01 each). A definitive rejection
+    # can route once to Google under a separate spending reservation. Switch
     # either task to "gemini" to skip Muse. Never a `-contributor` Meta model.
     image_generate_provider: str = "muse"
     image_edit_provider: str = "muse"
-    muse_image_model: str = "muse-image-1.0"
-    # Muse took up to 41 s in the bench; past this the fallback runs instead.
+    muse_image_model: str = "muse-image-2.0"
+    # Muse took up to 41 s in the bench; a timeout keeps the reservation without a second submission.
     muse_image_timeout_seconds: float = 45.0
     # The Gemini model a Muse failure falls back to. Empty = no fallback (the error shows).
     image_fallback_model: str = "gemini-3.1-flash-image"
@@ -100,7 +92,7 @@ class Settings(BaseSettings):
     # Prefer the business's OWN scraped photographs over a generated one. Photoreal
     # generated images of a product the business never shot are the exact case that
     # triggers "is this real?" suspicion, and suspicion taxes the real photos too.
-    # Generation stays as the fallback when no usable photo is found.
+    # A missing match leaves room for an upload. Generation is explicit.
     real_photo_first: bool = True
     # Prepare the images of a month's new posts once, in the background, when the server
     # finishes writing them (services/image_jobs.py). Opening a page never starts it.

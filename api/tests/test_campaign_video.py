@@ -18,6 +18,39 @@ from app.services import campaign_video as video
 
 
 class VideoTest(unittest.TestCase):
+    def test_looped_titles_and_music_end_at_the_clip_boundary(self):
+        from app.services import reel_finish
+        command = []
+        with tempfile.TemporaryDirectory() as root, \
+                mock.patch.object(reel_finish, "plate", return_value=b"png"), \
+                mock.patch.object(subprocess, "run", return_value=SimpleNamespace(stdout=b"")):
+            reel_finish.compose(command, Path(root), "null", 1.5, ["a", "b", "c"],
+                                "minimal", {}, "brand", None, 0, False, "editorial")
+        inputs = [i for i, arg in enumerate(command) if arg == "-i"]
+        self.assertEqual(len(inputs), 4)
+        for i in inputs:
+            self.assertEqual(command[i-2:i], ["-t", "1.5"])
+
+    def test_portrait_crop_follows_second_shot_without_covering_wide_outro(self):
+        if not shutil.which("ffmpeg"):
+            self.skipTest("ffmpeg unavailable")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "two.mp4"
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                            "color=red:s=640x360:d=2,drawbox=x=320:w=320:h=360:c=blue:t=fill",
+                            "-pix_fmt","yuv420p", str(path)], check=True)
+            shots = [dict(at=0,focus_x=20,wide=False),dict(at=.65,focus_x=80,wide=False),
+                     dict(at=1.35,focus_x=50,wide=True)]
+            path.write_bytes(video.finish_bytes(path.read_bytes(), brand="Studio", titles=["One","Two","Three"],
+                             edit={"shots": shots, "subtitles": [], "beats": [.65,1.35]}))
+            def pixel(t, x):
+                return subprocess.check_output(["ffmpeg","-v","error","-ss",str(t),"-i",str(path),
+                        "-frames:v","1","-vf",f"crop=2:2:{x}:600,scale=1:1","-f","rawvideo","-pix_fmt","rgb24","-"])
+            self.assertGreater(pixel(.35,360)[0],200)
+            self.assertGreater(pixel(.98,360)[2],200)
+            self.assertGreater(pixel(1.7,100)[0],200)
+            self.assertGreater(pixel(1.7,600)[2],200)
+
     @classmethod
     def setUpClass(cls):
         cls.clip = b""
@@ -110,7 +143,7 @@ class VideoTest(unittest.TestCase):
         value = "data:image/png;base64,"+base64.b64encode(self.overlay()).decode()
         self.assertTrue(video.clean_overlay(value).startswith(b"\x89PNG"))
 
-    def run_provider(self, payload=None, error=None, status=200, finish=None):
+    def run_provider(self, payload=None, error=None, status=200, post=None, finish=None):
         business = SimpleNamespace(id=1)
         response = SimpleNamespace(status_code=status, json=lambda: payload)
         client = mock.MagicMock(); client.__enter__.return_value.post.return_value = response
@@ -120,10 +153,22 @@ class VideoTest(unittest.TestCase):
              mock.patch.object(video.media_allowances,"settle") as settle, \
              mock.patch.object(video,"finish_bytes",side_effect=finish or (lambda data,**kw:data)):
             try:
-                result=video.generate(None,business,{"title":"Verified product"},None,"Quiet scene","request-1")
+                result=video.generate(None,business,post or {"title":"Verified product"},None,"Quiet scene","request-1")
                 exc=None
             except HTTPException as e: result=None; exc=e
             return result,exc,client,reserve,settle
+
+    def test_director_script_is_sent_inside_the_single_capped_video_request(self):
+        from _creative_fixtures import direction
+        payload={"status":"completed","steps":[{"type":"model_output","content":[
+            {"type":"video","data":base64.b64encode(b"clip").decode()}]}]}
+        result,exc,client,reserve,settle=self.run_provider(payload, post={
+            "title":"Verified product", "creative_direction":direction(duration=5)})
+        self.assertIsNone(exc)
+        body=client.__enter__.return_value.post.call_args.kwargs["json"]
+        self.assertIn("ידיים מבצעות", body["input"][-1]["text"])
+        self.assertIn("CREATIVE DIRECTOR SHOT PLAN", body["input"][-1]["text"])
+        reserve.assert_called_once(); client.__enter__.return_value.post.assert_called_once()
 
     def test_local_export_failure_keeps_provider_charge(self):
         done = {"status": "completed", "usage": {"total_input_tokens": 1000, "total_output_tokens": 2000},

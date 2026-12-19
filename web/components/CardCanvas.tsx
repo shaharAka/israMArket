@@ -30,6 +30,7 @@ import { useFontEpoch } from "@/lib/dna/measure";
 import { usePhotoInfo } from "@/lib/dna/photoInfo";
 import { resolveDesign, resolveDna, type ResolvedDna } from "@/lib/dna/resolve";
 import { Motif, Photo, PhotoSizesContext, Shade, TextBlock, type Stacks } from "@/components/dna/parts";
+import { OriginalArtwork } from "@/components/dna/OriginalArtwork";
 import { FooterView, SignatureView } from "@/components/dna/Signature";
 
 /* ------------------------------------------------------------------ */
@@ -211,6 +212,10 @@ export function CardCanvas({
     display: fontStack(dna.display.key, dna.display.meta.category === "serif" ? "serif" : "sans"),
     text: fontStack(dna.text.key, dna.text.meta.category === "serif" ? "serif" : "sans"),
   };
+  const direction = post.creative_direction;
+  const art = direction?.source === "original" && direction.asset_ids?.[0] === post.image_asset_id
+    && post.has_overlay && post.image_url && post.overlay_headline && post.design?.composition === "full_bleed"
+    && post.design?.text_mode !== "photo_only" ? direction.artwork : undefined;
   const layoutH = plan.footer ? plan.footer.y : H;
   const root: CSSProperties = {
     position: "relative",
@@ -236,6 +241,9 @@ export function CardCanvas({
       data-card-min-headline={plan.minHeadline}
       data-card-dna={dna.isDefault ? "default" : dna.display.key}
     >
+      {art ? <OriginalArtwork art={art} url={post.image_url!} title={post.overlay_headline!}
+        brand={businessName} cta={post.cta} logo={logoFor(dna,brand,logoUrl)} dna={dna} stacks={stacks}
+        width={W} height={H} top={post.design?.text_position === "top"}/> : <>
       {plan.bands.map((b, i) => (
         <div key={`band-${i}`} style={{ position: "absolute", left: b.box.x, top: b.box.y, width: b.box.w, height: b.box.h, background: b.color }} />
       ))}
@@ -247,6 +255,7 @@ export function CardCanvas({
       {plan.text ? <TextBlock text={plan.text} dna={dna} stacks={stacks} /> : null}
       {plan.signature ? <SignatureView plan={plan.signature} W={W} dna={dna} name={businessName} display={stacks.display} /> : null}
       {plan.footer ? <FooterView plan={plan.footer} W={W} pad={Math.round(W * 0.066)} dna={dna} name={businessName} display={stacks.display} /> : null}
+      </>}
     </div>
   );
 }

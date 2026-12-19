@@ -106,14 +106,18 @@ Customer image generation is restricted to allowlisted models at 1K. Account-lev
 successful-unit, attempt and spend caps apply before submission, independently of the
 payment gate: see [media generation limits](docs/media-generation-limits.md).
 
-Campaign video is off until `CAMPAIGN_VIDEO_ENABLED=true` (after the scoped canary). It uses
-`VIDEO_MODEL=gemini-omni-1.2-flash`: 3–15 s clips, 5 s by default, about $0.07 per 720p
-second (a 15 s clip is about $1.06). When it definitively refuses a request, nothing was
-generated and `VIDEO_FALLBACK_MODEL=gemini-omni-1.1-flash` (at most 10 s, about $0.10/s)
-gets the same request once under its own reservation; timeouts never fall back. Google
-routes 1.1 requests to 1.2 from 3 December 2026, so set `VIDEO_FALLBACK_MODEL=` then. Any
-other model name leaves video unavailable. Benchmark and prices:
-[Omni 1.2 benchmark](docs/omni-1.2-benchmark-2026-11-07.md).
+Campaign video defaults to `CAMPAIGN_VIDEO_ENABLED=true` with `VIDEO_MODEL=muse-video-2.0`.
+Set the switch to false to stop new renders. Each account shares two successful renders
+or generative edits, four attempts and a $3 ceiling per paid period. A completed live
+₪99 sale for the current subscription and plan is required, even with billing enforcement
+off. Test sales and historical payments without live provenance do not unlock video.
+Cancellation keeps paid access until the end of the paid period. Sandbox checkout,
+trial, payment failure, exemptions alone and grace periods cannot start paid renders.
+
+Muse uses 720p at $0.08 per input or output second, with a 15-second output limit.
+Short requests outside Muse's duration range use the configured Google route.
+The default fallback is `VIDEO_FALLBACK_MODEL=gemini-omni-1.2-flash`. A definitive
+eligible refusal allows one separately reserved fallback. Timeouts retain their hold.
 
 Nothing in the app generates an image while browsing — only an explicit click does.
 

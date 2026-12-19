@@ -10,15 +10,13 @@ credit purchase or browser refund endpoint in this release.
   US$5 of estimated committed/reserved image spend.
 - One free trial: at most 20 successful images, 40 attempts and US$2 estimated spend.
   An expired unpaid trial does not replenish while payment enforcement is disabled.
-- Video policy is prepared: two successful units, four attempts and US$3 estimated
-  spend per regular period; zero trial videos. **Customer video generation is not
-  enabled.** The read endpoint explicitly reports video generation unavailable. Every
-  future video generation, regeneration or generative edit must reserve in this ledger
-  before submission, with duration/model bounds and verified settlement. A video
-  reservation is the allowlisted model's ceiling for the requested length (Omni 1.2:
-  US$0.46 for the default 5 s, US$1.16 for 15 s; the 1.1 fallback at 10 s: US$1.17), all
-  under the US$1.20 per-request bound. A refusal keeps its ceiling, so a refused 15 s
-  request plus its fallback can use most of one period's video budget.
+- Generated videos and generative edits share two successful units, four attempts
+  and US$3 estimated spend per paid period. Each provider submission is reserved
+  separately with a US$1.20 per-request bound. Muse Video 2 is the default.
+  A fallback can use another attempt and reservation.
+- Video access requires a matching completed live ILS 99 payment in the current
+  subscription period. No access during trials, payment grace or on the basis
+  of a billing exemption or test sale. Cancellation keeps access until paid expiry.
 
 New images and AI image edits each consume one unit. Uploads, selecting an existing
 photo, text/layout editing and exporting existing content do not consume media units.
@@ -26,7 +24,7 @@ The operator budget and attempt limit can stop generation before the successful-
 limit; existing content remains editable. These are application estimates and upper
 reservations, not a reconciliation of the provider invoice or of text/research costs.
 
-Paid periods use the subscription renewal reported server-side by PayPal. Cancellation
+Paid periods use the subscription renewal reported server-side by PayPal. For images, cancellation
 and payment grace retain the same window. A stale renewal date never advances locally.
 Early subscription approval keeps the trial allowance until the trial ends. Exempt
 accounts use a stable monthly anniversary after the trial.
@@ -51,7 +49,7 @@ runs only after a definitive rejection. An empty successful response is ambiguou
 Internal reconciliation may settle an unknown reservation once after verifying the
 provider outcome; repeated terminal callbacks cannot refund or debit again.
 
-Muse is restricted to non-contributor `muse-image-1.0`. Gemini image models are explicitly
+Muse is restricted to non-contributor `muse-image-2.0` and `muse-image-1.0`. Gemini image models are explicitly
 allowlisted at 1K with a preflight input limit of 12,000 tokens, 4,096 output tokens and
 conservative per-call cost ceilings. Configuration outside these bounds is rejected
 before generation. Preflight failure releases its unit at zero generation cost.

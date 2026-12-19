@@ -126,7 +126,7 @@ class RoutingTest(DnaTestCase, unittest.TestCase):
             outcome = self.route()
         edit.assert_called_once()
         gemini.assert_not_called()
-        self.assertEqual((outcome.provider, outcome.model, outcome.cost_usd), ("muse", "muse-image-1.0", 0.01))
+        self.assertEqual((outcome.provider, outcome.model, outcome.cost_usd), ("muse", "muse-image-2.0", 0.01))
         self.assertEqual(outcome.post_fields()["image_fallback_reason"], "")
 
     def test_a_muse_refusal_falls_back_to_nano_banana_2_with_the_photo_labelled(self):
@@ -183,8 +183,8 @@ class RoutingTest(DnaTestCase, unittest.TestCase):
 
 class CostTest(unittest.TestCase):
     def test_list_prices_from_the_bench(self):
-        self.assertEqual(estimate_cost("muse", "muse-image-1.0"), 0.01)
-        self.assertEqual(estimate_cost("muse", "muse-image-1.0", produced=False), 0.0)
+        self.assertEqual(estimate_cost("muse", "muse-image-2.0"), 0.01)
+        self.assertEqual(estimate_cost("muse", "muse-image-2.0", produced=False), 0.0)
         self.assertAlmostEqual(estimate_cost("gemini", "gemini-3.1-flash-image", image_size="1K"), 0.068, places=3)
         self.assertAlmostEqual(estimate_cost("gemini", "gemini-3-pro-image", image_size="2K"), 0.140, places=3)
         self.assertAlmostEqual(estimate_cost("gemini", "gemini-3.1-flash-lite-image", image_size="1K"), 0.034, places=3)
@@ -221,7 +221,8 @@ class MuseClientTest(unittest.TestCase):
         self.assertEqual(seen["auth"], "Bearer test-key")
         body = seen["body"]
         self.assertEqual((body["model"], body["size"], body["n"], body["response_format"]),
-                         ("muse-image-1.0", "1080x1920", 1, "b64_json"))
+                         ("muse-image-2.0", "1080x1920", 1, "b64_json"))
+        self.assertIn("@Image1", body["prompt"])
         self.assertTrue(body["images"][0]["image_url"].startswith("data:image/png;base64,"))
 
     def test_a_policy_refusal_is_its_own_error_and_never_echoes_the_key(self):
@@ -241,7 +242,7 @@ class MuseClientTest(unittest.TestCase):
 
         settings = get_settings()
         with mock.patch.object(settings, "meta_model_api_key", "k"), \
-                mock.patch.object(settings, "muse_image_model", "muse-image-1.0-contributor"):
+                mock.patch.object(settings, "muse_image_model", "muse-image-2.0-contributor"):
             with self.assertRaises(ContributorModelRefused):
                 muse_image.generate("x", "4:5", client=self.client(handler))
 
@@ -288,14 +289,14 @@ class EndpointTest(DnaTestCase, unittest.TestCase):
     def test_the_matching_own_photo_is_edited_by_muse(self):
         with mock.patch.object(muse_image, "edit", return_value=(png_bytes(4, 5), "image/png")) as edit, \
                 mock.patch.object(image_routing, "generate_image") as gemini:
-            response = self.client.post("/strategy/posts/image", json={"post_index": 0})
+            response = self.client.post("/strategy/posts/image", json={"post_index": 0, "image_preference": "edit"})
         self.assertEqual(response.status_code, 200, response.text)
         post = response.json()["post"]
         self.assertEqual((post["image_source"], post["image_origin"], post["image_match"]), ("asset", "library", "subject"))
         challah = self.db.query(Asset).filter(Asset.filename == "asset-challah.png").one()
         self.assertEqual(post["image_asset_id"], challah.id, "the challah photo, not the first one")
         self.assertTrue(post["image_edited"])
-        self.assertEqual((post["image_provider"], post["image_model"], post["image_cost_usd"]), ("muse", "muse-image-1.0", 0.01))
+        self.assertEqual((post["image_provider"], post["image_model"], post["image_cost_usd"]), ("muse", "muse-image-2.0", 0.01))
         self.assertIn("design", post)
         prompt = edit.call_args.args[0]
         self.assertIn("Keep what it shows exactly as it is", prompt)
@@ -309,7 +310,7 @@ class EndpointTest(DnaTestCase, unittest.TestCase):
         refused = muse_image.MuseRefused("400 content_policy_violation", code="content_policy_violation")
         with mock.patch.object(muse_image, "edit", side_effect=refused), \
                 mock.patch.object(image_routing, "generate_image", return_value=gemini_result()) as gemini:
-            post = self.client.post("/strategy/posts/image", json={"post_index": 0}).json()["post"]
+            post = self.client.post("/strategy/posts/image", json={"post_index": 0, "image_preference": "edit"}).json()["post"]
         self.assertEqual(post["image_provider"], "gemini")
         self.assertEqual(post["image_fallback_reason"], "muse refused (content_policy_violation)")
         self.assertIn("REFERENCE PHOTO 1", gemini.call_args.args[0])
@@ -318,21 +319,31 @@ class EndpointTest(DnaTestCase, unittest.TestCase):
     def test_a_failed_edit_keeps_the_real_photo_as_it_is(self):
         with mock.patch.object(muse_image, "edit", side_effect=muse_image.MuseTimeout("slow", code="timeout")), \
                 mock.patch.object(image_routing, "generate_image", side_effect=RuntimeError("503")):
-            post = self.client.post("/strategy/posts/image", json={"post_index": 0}).json()["post"]
+            post = self.client.post("/strategy/posts/image", json={"post_index": 0, "image_preference": "edit"}).json()["post"]
         self.assertEqual(post["image_source"], "asset")
         self.assertFalse(post["image_edited"])
         self.assertTrue(post["image_url"])
         self.assertIn("עדיין לא אושרה", post["image_edit_error"])
 
-    def test_no_matching_photo_means_a_new_image_from_the_dna(self):
+    def test_explicit_generation_uses_the_dna(self):
         with mock.patch.object(muse_image, "generate", return_value=(png_bytes(4, 5), "image/png")) as muse, \
                 mock.patch.object(muse_image, "edit") as edit:
-            post = self.client.post("/strategy/posts/image", json={"post_index": 1}).json()["post"]
+            post = self.client.post("/strategy/posts/image", json={"post_index": 1, "image_preference": "ai"}).json()["post"]
         edit.assert_not_called()
         self.assertEqual((post["image_source"], post["image_provider"]), ("generated", "muse"))
         prompt = muse.call_args.args[0]
         self.assertIn(design_dna.load_dna(self.business)["photo"]["light"], prompt)
         self.assertIn("People's faces", prompt)
+
+    def test_automatic_match_never_replaces_an_original_or_fills_in_a_missing_photo(self):
+        with mock.patch.object(muse_image, "edit") as edit, mock.patch.object(muse_image, "generate") as gen:
+            matched = self.client.post("/strategy/posts/image", json={"post_index": 0}).json()["post"]
+            missing = self.client.post("/strategy/posts/image", json={"post_index": 1}).json()["post"]
+        self.assertEqual((matched["image_source"],matched["image_edited"]),("asset",False))
+        self.assertEqual(missing["image_source"], "pending")
+        self.assertEqual(self.usage(), [])
+        edit.assert_not_called()
+        gen.assert_not_called()
 
     def test_browsing_never_spends(self):
         with mock.patch.object(muse_image, "edit") as edit, mock.patch.object(muse_image, "generate") as gen:
@@ -345,7 +356,7 @@ class EndpointTest(DnaTestCase, unittest.TestCase):
         self.assertEqual(self.usage(), [])
 
     def test_the_design_endpoint_uses_the_real_photo_too(self):
-        creative = {"creative_concept": "c", "visual_style": "v", "scene_description": "a challah on the counter",
+        creative = {"direction": __import__("_creative_fixtures").direction("circle_crop", "headline"), "creative_concept": "c", "visual_style": "v", "scene_description": "a challah on the counter",
                     "has_overlay": True, "overlay_headline": "חלות לשישי", "overlay_badge": "שישי"}
         with mock.patch("app.services.designer.strategy_json", return_value=json.dumps(creative)) as designer, \
                 mock.patch.object(muse_image, "edit", return_value=(png_bytes(4, 5), "image/png")):
@@ -353,7 +364,7 @@ class EndpointTest(DnaTestCase, unittest.TestCase):
         self.assertEqual(response.status_code, 200, response.text)
         post = response.json()["post"]
         self.assertEqual(post["design"]["composition"], "circle_crop")
-        self.assertEqual((post["image_source"], post["image_edited"]), ("asset", True))
+        self.assertEqual((post["image_source"], post["image_edited"]), ("asset", False))
         prompt = designer.call_args.args[0]
         self.assertIn("תמונה עגולה", prompt)
         self.assertNotIn("החלות החמות של שישי", prompt, "no bakery examples in the designer prompt")

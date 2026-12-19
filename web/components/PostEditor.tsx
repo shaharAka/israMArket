@@ -8,6 +8,7 @@ import { contentDirection } from "@/lib/content-language";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
+import Image from "next/image";
 import {
   CardCanvas,
   CardStage,
@@ -428,7 +429,18 @@ export function PostEditor({
     exportRatio === "auto" ? undefined : exportRatio,
   );
 
+  const originalPhoto = currentPost.creative_direction?.caption_only && !currentPost.has_overlay
+    && !currentPost.video_url && exportRatio === "auto" ? currentPost.image_url : undefined;
+
   async function handleExportCard() {
+    const original = currentPost.video_url || originalPhoto;
+    if (original) {
+      const link = document.createElement("a");
+      link.href = original;
+      link.download = original.split("/").pop() || "post";
+      link.click();
+      return;
+    }
     const node = exportRef.current;
     if (!node) {
       toast(t("הכרטיס עוד לא מוכן להורדה."));
@@ -463,6 +475,7 @@ export function PostEditor({
         // Browsing the plan must never trigger a paid generation. Only an explicit
         // click on "create image" sets this.
         allow_generation: allowGeneration,
+        image_preference: allowGeneration ? "ai" : "real",
       });
       setPosts(result.strategy.roadmap.posts);
       onStrategyUpdated?.(result.strategy);
@@ -930,6 +943,7 @@ export function PostEditor({
 
   // Visual Image Media Slot — the card itself renders inside CardStage.
   function renderMediaSlot() {
+    if (originalPhoto) return <Image unoptimized width={600} height={600} src={originalPhoto} alt={currentPost.title} style={{width:"100%",height:"auto"}}/>;
     if (currentPost.video_url) return <div><video src={currentPost.video_url} controls playsInline style={{ width: "100%", aspectRatio: "9/16", objectFit: "contain", background: "#111" }} aria-label={currentPost.title} /><a href={currentPost.video_url} download className="inline-flex min-h-11 items-center text-[var(--primary)]">{t("להוריד את הסרטון")}</a></div>;
     const photoFree = !postNeedsPhoto(currentPost);
     if (!currentPost.image_url && !photoFree) {

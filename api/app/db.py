@@ -119,6 +119,7 @@ def migrate_db():
                                ("operation", "VARCHAR(32) DEFAULT ''"), ("basis", "VARCHAR(16) DEFAULT ''"),
                                ("input_tokens", "INTEGER DEFAULT 0"), ("output_tokens", "INTEGER DEFAULT 0"),
                                ("seconds", "INTEGER DEFAULT 0")],
+            "payments": [("live", "BOOLEAN NOT NULL DEFAULT 0")],
             "model_usage": [("attempt_id", "INTEGER")],
             "image_usage": [("attempt_id", "INTEGER")],
         }.items():

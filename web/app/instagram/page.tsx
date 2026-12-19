@@ -1,6 +1,6 @@
 "use client";
 
-import { Copy, useCopy } from "@/components/language/LanguageProvider";
+import { Copy, useCopy, useLanguage } from "@/components/language/LanguageProvider";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -28,6 +28,7 @@ import { toast } from "@/lib/ui";
  */
 export default function InstagramPage() {
   const t = useCopy();
+  const { locale } = useLanguage();
   const [data, setData] = useState<InstagramBriefPayload | null>(null);
   const [loadError, setLoadError] = useState("");
   const [refreshing, setRefreshing] = useState(false);
@@ -165,11 +166,45 @@ export default function InstagramPage() {
 
           <OwnTopPosts posts={data.own_top_posts} />
 
+          {data.weekly?.length ? (
+            <section aria-labelledby="weekly-heading">
+              <h2 id="weekly-heading" className="text-lg font-bold tracking-tight"><Copy text="השראה מהשבוע" /></h2>
+              <p className="mt-1 text-[15px] leading-6 text-[var(--ink-soft)]"><Copy text="כשמכינים תוכן חדש, אפשר לשאוב מכאן רעיונות שמתאימים למותג שלכם." /></p>
+              <ul className="mt-3 divide-y divide-[var(--rule)]">
+                {data.weekly.map((item) => (
+                  <li key={item.platform === "instagram" ? item.source : item.reader[locale]} className="py-3">
+                    {item.platform === "instagram" ? (
+                      <>
+                        <a className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4" href={item.source} target="_blank" rel="noopener noreferrer">
+                          <bdi dir="ltr">@{item.handle}</bdi>
+                          <time dir="ltr">{item.posted}</time>
+                        </a>
+                        {item.opening && <p dir="auto" className="break-words text-[15px]">{item.opening}</p>}
+                      </>
+                    ) : (
+                      <>
+                        <a className="inline-flex min-h-11 flex-wrap items-center gap-2 underline underline-offset-4" href={item.source} target="_blank" rel="noopener noreferrer">
+                          <Copy text="דירוג הסרטונים בטיקטוק" />
+                          <bdi dir="ltr">{item.market} · {item.observed}</bdi>
+                        </a>
+                        {item.promotion === "sponsored" && <span className="ms-2 text-sm text-[var(--ink-soft)]"><Copy text="תוכן ממומן" /></span>}
+                        <p dir="auto" className="text-[15px] leading-6">{item.reader[locale]}</p>
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
           <HandlesEditor
             handles={data.handles}
             max={data.max_handles}
             failures={{ ...briefFailures, ...failures }}
-            onSaved={(handles) => setData((prev) => (prev ? { ...prev, handles } : prev))}
+            onSaved={(handles) => setData((prev) => (prev ? {
+              ...prev, handles,
+              weekly: prev.weekly?.filter((item) => item.platform !== "instagram" || handles.includes(item.handle)),
+            } : prev))}
           />
         </div>
       </div>

@@ -105,7 +105,7 @@ def serialize_strategy(
         "management_and_checkpoints": roadmap.get("management_and_checkpoints") or {},
         "weekly_breakdown": roadmap.get("weekly_breakdown") or [],
         "competitors": extra.get("competitors"),
-        "brand_language": extra.get("brand_language") or scraped.get("brand_language"),
+        "brand_language": creative_brief.current_brand(extra, scraped),
         "created_at": strategy.created_at.isoformat(),
         # Onboarding v2 revision 5 (additive): the 3-month plan saved at signup.
         "quarter_plan": (scraped or {}).get("quarter_plan"),
@@ -290,18 +290,9 @@ def _produce_post_image(
     store_media=None,
     strict: bool = False,
 ) -> str:
-    """Decide where a card's image comes from, real first (docs/design-dna.md).
-
-    1. The owner's own photo that best matches the post's subject (library, Instagram,
-       site), not always the first one; the month's other posts count against reuse.
-    2. That photo edited to the DNA (Muse, then Nano Banana 2 with it as a labelled
-       reference). A failed edit keeps the photo as it is: the real photo is never lost.
-    3. No matching photo: a new image from the DNA's photo direction (Muse, then NB2).
-
-    `preference` is the user's explicit intent ("real" = the photo as it is, never an
-    AI call; "ai" = a new image; "auto"), kept separate from `force` ("redo the work",
-    which in auto mode means a new image). `allow_generation=False` never spends money:
-    an own photo is used as it is, otherwise nothing.
+    """Automatic preparation can match a real photo or leave a slot open.
+    Only an explicit ai or edit preference can invoke a media model. Force merely
+    refreshes the selection. Editing a missing photo never creates a substitute.
     """
     settings = get_settings()
 
@@ -383,23 +374,24 @@ def _produce_post_image(
         return ""
 
     def pick():
+        # The director can prefer only a candidate already gathered for this tenant.
+        # Subject matching still decides whether it is usable; never fetch model URLs.
+        selected = (post.get("creative_direction") or {}).get("asset_ids") or []
+        preferred = [candidate for candidate in candidates if candidate.asset_id in selected]
+        if preferred:
+            picked = photo_choice.choose(preferred, post, used, index)
+            if picked:
+                return picked
         return photo_choice.choose(candidates, post, used, index)
-
-    if preference == "real":
-        picked = pick()
-        return use_as_is(picked) if picked else leave_without_image()
 
     if preference == "ai":
         return generate() if allow_generation else leave_without_image()
-
-    # auto: the business's own photograph first, edited when spending is allowed.
-    if settings.real_photo_first and not force:
-        picked = pick()
-        if picked:
-            return edit(picked) if allow_generation else use_as_is(picked)
-    if not allow_generation:
+    picked = pick() if settings.real_photo_first or preference in {"real", "edit"} else None
+    if not picked:
         return leave_without_image()
-    return generate()
+    if preference == "edit" and allow_generation:
+        return edit(picked)
+    return use_as_is(picked)
 
 
 def _prepare_post_image(
@@ -418,7 +410,7 @@ def _prepare_post_image(
     the work left it. Writes nothing; services/image_jobs.py writes that one post."""
     if post_index >= len(posts):
         raise HTTPException(status_code=404, detail="הפוסט לא נמצא בתוכנית")
-    if not force and posts[post_index].get("image_url") and not vibe and not custom_prompt:
+    if posts[post_index].get("image_url") and (preference == "auto" or (not force and not vibe and not custom_prompt)):
         # Nothing to do — but the caller must be able to tell "we generated something"
         # apart from "we kept what was already there". Without this the UI showed a
         # success toast for work that never happened, which reads as a broken button.
@@ -488,7 +480,7 @@ NO_BRAND_FOR_IMAGES_HE = (
 def _brand_of(business: Business, strategy: Strategy) -> dict:
     extra = loads(strategy.roadmap_json, {}) or {}
     scraped = loads(business.scraped_profile_json, {}) or {}
-    return extra.get("brand_language") or scraped.get("brand_language") or {}
+    return creative_brief.current_brand(extra, scraped) or {}
 
 
 def _run_image_item(db: Session, business: Business, strategy: Strategy, posts: list, index: int, item: dict) -> dict:
@@ -500,7 +492,7 @@ def _run_image_item(db: Session, business: Business, strategy: Strategy, posts: 
             business, strategy, posts, index,
             force=bool(item.get("force")), vibe=str(item.get("vibe") or ""),
             custom_prompt=str(item.get("custom_prompt") or ""),
-            allow_generation=bool(item.get("allow_generation", True)),
+            allow_generation=bool(item.get("allow_generation", False)),
             preference=str(item.get("preference") or "auto"), db=db,
         )
 
@@ -599,7 +591,7 @@ def generate_post_image(
     if body.post_index >= len(posts):
         raise HTTPException(status_code=404, detail="הפוסט לא נמצא בתוכנית")
     post = posts[body.post_index]
-    if not body.force and post.get("image_url") and not body.vibe and not body.custom_prompt:
+    if post.get("image_url") and (body.image_preference == "auto" or (not body.force and not body.vibe and not body.custom_prompt)):
         kept = {**post, "image_action": "kept_existing"}
         return {"post": _post_view(strategy, business, body.post_index, kept), "strategy": serialize_strategy(strategy, business)}
     if not _brand_of(business, strategy):
@@ -654,7 +646,7 @@ def design_post_endpoint(
         raise HTTPException(status_code=404, detail="הפוסט לא נמצא בתוכנית")
 
     scraped = loads(business.scraped_profile_json, {}) or {}
-    brand = extra.get("brand_language") or scraped.get("brand_language") or {}
+    brand = creative_brief.current_brand(extra, scraped) or {}
     if not brand:
         raise HTTPException(status_code=400, detail="עוד לא קראנו את האתר, ולכן אין לנו את הצבעים והסגנון שלכם. קראו את האתר לפני שמעצבים פוסטים.")
 
@@ -678,7 +670,8 @@ def design_post_endpoint(
     )
     # The image follows the same real-first route as /strategy/posts/image (it used to be
     # a plain generation here, with none of the business's photos).
-    candidates, used = _photo_pool(db, business, scraped, posts, body.post_index) if body.generate_image else ([], {})
+    fill_empty = body.generate_image and not target.get("image_url") and not target.get("video_url")
+    candidates, used = _photo_pool(db, business, scraped, posts, body.post_index) if fill_empty else ([], {})
 
     def provide(target_post: dict) -> str:
         with media_allowances.request_scope(f"design:{body.generation_request_id or uuid.uuid4().hex}"):
@@ -694,7 +687,8 @@ def design_post_endpoint(
             biz_dict,
             vibe=body.vibe,
             custom_prompt=body.custom_prompt,
-            generate_image=body.generate_image,
+            generate_image=fill_empty,
+            lock_layout=bool(body.composition),
             image_provider=provide,
             dna=dna,
         )
@@ -739,8 +733,27 @@ def attach_post_asset(
 
     target = posts[body.post_index]
     before = copy.deepcopy(target)
+    for field in ("image_provider", "image_model", "image_fallback_reason", "image_cost_usd",
+                  "image_edit_error", "image_candidate_key", "image_match", "creative_direction", "design_creative"):
+        target.pop(field, None)
+    if asset.kind == "video":
+        target.update(format="reel", video_raw_asset_id=asset.id, video_asset_id=asset.id,
+                      video_url=image_public_url(asset.business_id, asset.filename),
+                      video_source="generated" if asset.source == "generated" else "asset")
+        target.pop("video_finish", None)
+        target.pop("video_overlay_png", None)
+        business.updated_at = datetime.utcnow()
+        target = image_jobs.save_post(db, strategy, body.post_index, before, target)
+        db.refresh(strategy)
+        return {"post": _post_view(strategy, business, body.post_index, target), "strategy": serialize_strategy(strategy, business)}
+    if target.get("video_url"):
+        target["format"] = "image"
+        for field in ("video_raw_asset_id", "video_asset_id", "video_url", "video_source", "video_finish", "video_overlay_png"):
+            target.pop(field, None)
+    target.update(image_task="as_is", image_edited=False, image_origin="library",
+                  image_preference="ai" if asset.source == "generated" else "real")
     target["image_url"] = image_public_url(asset.business_id, asset.filename)
-    target["image_source"] = "asset"
+    target["image_source"] = "generated" if asset.source == "generated" else "asset"
     target["image_asset_id"] = asset.id
     target["image_action"] = "asset"
     target["image_source_url"] = asset.source_url or ""
@@ -935,7 +948,7 @@ def rewrite_post_endpoint(
         raise HTTPException(status_code=404, detail="הפוסט לא נמצא בתוכנית")
 
     stored = loads(business.scraped_profile_json, {}) or {}
-    brand = extra.get("brand_language") or stored.get("brand_language") or {}
+    brand = creative_brief.current_brand(extra, stored) or {}
     target = posts[body.post_index]
     before = copy.deepcopy(target)
     model_usage.tag("rewrite", strategy, target.get("uid") or

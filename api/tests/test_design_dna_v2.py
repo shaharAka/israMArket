@@ -879,7 +879,7 @@ class SafeAreaTest(DnaTestCase, unittest.TestCase):
         generated = photo_bytes((200, 180, 150))
         with mock.patch.object(muse_image, "generate", return_value=(generated, "image/jpeg")) as muse, \
                 mock.patch("app.services.gemini.generate_json", return_value=layout_answer()) as vision:
-            post = client.post("/strategy/posts/image", json={"post_index": 0}).json()["post"]
+            post = client.post("/strategy/posts/image", json={"post_index": 0, "image_preference": "ai"}).json()["post"]
         self.assertEqual(post["image_source"], "generated")
         self.assertEqual(post["design"]["safe_area"], {"x": 0.08, "y": 0.05, "w": 0.84, "h": 0.22})
         self.assertEqual(post["design"]["focal"], {"x": 0.5, "y": 0.62})

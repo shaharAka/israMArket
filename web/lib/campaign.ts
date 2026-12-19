@@ -1,8 +1,10 @@
 import { api, type RoadmapPost, type StrategyPayload } from "@/lib/api";
 
-export type RevisionKind = "text" | "layout" | "image" | "video" | "video_edit" | "finish";
+export type RevisionKind = "polish" | "text" | "layout" | "image" | "video" | "video_edit" | "finish";
 /** `seconds`: a new generated clip's length (3-15 s, default 5; the server checks the model's maximum). */
-export type VideoOptions = { asset_id?: number; start?: number; end?: number; overlay_png?: string; overlay_headline?: string; seconds?: number };
+export type Music = "auto" | "none" | "warm" | "minimal" | "pulse" | "bright";
+export type TitleStyle = "auto" | "clean" | "editorial" | "block" | "cutout";
+export type VideoOptions = { inspiration_id?: number; transcribe?: boolean; subtitles?: string[]; caption_only?: boolean; directed?: boolean; music?: Music; titles?: string[]; title_style?: TitleStyle; asset_id?: number; start?: number; end?: number; overlay_png?: string; overlay_headline?: string; seconds?: number };
 export type CampaignRevision = {
   id: string; strategy_id: number; kind: RevisionKind; instruction: string;
   state: "working" | "ready" | "failed" | "kept" | "undone" | "discarded";

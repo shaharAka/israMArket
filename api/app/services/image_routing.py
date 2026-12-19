@@ -128,7 +128,7 @@ def route(
             outcome, reason = _muse_reason(exc)
             definitive = (isinstance(exc, muse_image.MuseRefused) and exc.code != "no_image") or isinstance(exc, ContributorModelRefused) or (
                 isinstance(exc, muse_image.MuseImageError) and
-                (exc.code == "missing_key" or (exc.status and 400 <= exc.status < 500)))
+                (exc.code == "missing_key" or exc.status in {400, 401, 402, 403, 404, 422, 429}))
             media_allowances.settle(db, reservation, state="failed" if definitive else "unknown",
                                     cost_usd=0.0 if definitive else None, expected_key=reservation_key)
             record(provider="muse", model=settings.muse_image_model, image_size="", outcome=outcome,

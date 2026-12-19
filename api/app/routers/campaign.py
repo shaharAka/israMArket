@@ -20,6 +20,14 @@ class VideoOptions(BaseModel):
     start: float = Field(default=0, ge=0, le=180, allow_inf_nan=False)
     end: float | None = Field(default=None, gt=0, le=180, allow_inf_nan=False)
     overlay_headline: str | None = Field(default=None, max_length=90)
+    titles: list[Annotated[str, Field(min_length=1, max_length=42)]] | None = Field(default=None, min_length=3, max_length=3)
+    directed: bool = False
+    caption_only: bool = False
+    transcribe: bool = False
+    inspiration_id: int | None = Field(default=None, gt=0)
+    subtitles: list[Annotated[str, Field(min_length=1, max_length=55)]] | None = Field(default=None, max_length=30)
+    title_style: Literal["auto", "clean", "editorial", "block", "cutout"] = "auto"
+    music: Literal["none", "auto", "pulse", "minimal", "bright", "warm"] = "none"
     overlay_png: str = Field(default="", max_length=4_000_000)
     # New generated clips only; checked against the configured model's verified maximum.
     seconds: int | None = Field(default=None, ge=3, le=15)
@@ -28,7 +36,7 @@ class VideoOptions(BaseModel):
 class RevisionIn(BaseModel):
     request_id: str = Field(min_length=16, max_length=64, pattern=r"^[a-zA-Z0-9_-]+$")
     post_uids: list[Annotated[str, Field(min_length=1, max_length=100)]] = Field(min_length=1, max_length=3)
-    kind: Literal["text", "layout", "image", "video", "video_edit", "finish"]
+    kind: Literal["polish", "text", "layout", "image", "video", "video_edit", "finish"]
     instruction: str = Field(default="", max_length=200)
     options: VideoOptions = Field(default_factory=VideoOptions)
 

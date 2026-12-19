@@ -128,7 +128,7 @@ def wants_image(post) -> bool:
 
     if not isinstance(post, dict):
         return False
-    if str(post.get("image_url") or "").strip() or post.get("image_job_at"):
+    if post.get("video_url") or str(post.get("image_url") or "").strip() or post.get("image_job_at"):
         return False
     if post.get("approval_status") == "approved":
         return False
@@ -170,7 +170,7 @@ def make_item(
 def build_items(strategy: Strategy) -> list[dict]:
     """An item for every post of the month the job should prepare by itself."""
     posts = ((loads(strategy.roadmap_json, {}) or {}).get("roadmap") or {}).get("posts") or []
-    return [make_item(strategy, index, post) for index, post in enumerate(posts) if wants_image(post)]
+    return [make_item(strategy, index, post, allow_generation=False) for index, post in enumerate(posts) if wants_image(post)]
 
 
 def _items(row: ImageJob | None) -> list[dict]:
