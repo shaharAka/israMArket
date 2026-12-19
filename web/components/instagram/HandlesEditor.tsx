@@ -131,6 +131,20 @@ export function HandlesEditor({
         </form>
       )}
 
+      {!full && !draft && (
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 text-sm">
+          <Copy text="חשבונות שאפשר להוסיף" />
+          {["itsnicethat", "jacquemus", "patagonia", "canva", "duolingo", "nike"].filter((name) => !handles.includes(name)).slice(0, 3).map((name) => (
+            <button key={name} type="button" disabled={busy}
+              onClick={() => void save([...handles, name])}
+              aria-label={t("להוסיף את @{arg_0}", { arg_0: name })}
+              className="inline-flex min-h-11 items-center gap-1 text-[var(--primary)] hover:underline disabled:opacity-50">
+              <IconPlus className="size-4" /><bdi dir="ltr">@{name}</bdi>
+            </button>
+          ))}
+        </div>
+      )}
+
       {error ? (
         <p id="handle-error" role="alert" className="mt-2 text-[13px] leading-6 text-[color:var(--danger)]">
           {error}

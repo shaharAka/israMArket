@@ -4441,7 +4441,12 @@ export type InspirationBrief = {
   };
 };
 
+export type WeeklyReference =
+  | { platform: "instagram"; handle: string; source: string; posted: string; format: string; opening: string }
+  | { platform: "tiktok"; source: string; market: string; observed: string; promotion: "sponsored" | "organic" | "unknown"; reader: Record<string, string> };
+
 export type InstagramBriefPayload = {
+  weekly?: WeeklyReference[];
   year: number;
   month: number;
   /** False when the Meta app itself is not configured on this server. */

@@ -14,7 +14,7 @@ from app.db import get_db
 from app.deps import get_business
 from app.models import Business, InstagramPost
 from app.schemas import InspirationRefreshIn, InstagramHandlesIn
-from app.services import instagram_signal, meta
+from app.services import instagram_signal, meta, weekly_inspiration
 from app.services.jsonutil import dumps
 from app.services.billing import require_generation_access  # the one billing gate
 
@@ -57,6 +57,8 @@ def _payload(db: Session, business: Business, year: int, month: int) -> dict:
         "meta_ready": meta.meta_configured(),
         "meta_connected": bool(signal.get("connected")),
         "handles": handles,
+        "weekly": [row for row in signal.get("weekly") or [] if row["platform"] == "instagram"]
+                  + weekly_inspiration.public_ideas(business, datetime.now(instagram_signal.ISRAEL_TZ).date(), reader=True),
         "max_handles": instagram_signal.MAX_HANDLES,
         "hashtag_search": instagram_signal.hashtag_status(db, business),
         "own_posts_synced": synced,

@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 
 from app.models import Asset, Audience
+from app.services.weekly_inspiration import WEEKLY_PROMPT
 from app.services.jsonutil import loads
 from app.services.hebrew_style import HEBREW_STYLE
 
@@ -32,10 +33,10 @@ def inspiration(db, business, strategy):
                               for s in sources):
             continue
         result.append({"idea": _text(pattern.get("pattern"), 240), "strength": pattern.get("strength")})
-    return result[:4]
+    return result[:4] + (signal.get("weekly") or [])
 
 
-STYLE_PROMPT = """
+STYLE_PROMPT = WEEKLY_PROMPT + """
 המותג המעודכן קובע את הקול, אוצר המילים, הצבעים וסגנון הצילום. כבדו את dont_say.
 למדו מדוגמאות הכתיבה במותג ומהדפוסים ב-inspiration. אמצו קצב, מבנה או היררכיה בלבד.
 אין להעתיק ניסוחים, סימנים מסחריים או עובדות מדוגמה ואין להסיק שהיא מבטיחה הצלחה.

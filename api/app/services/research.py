@@ -59,6 +59,7 @@ from app.services import cost_model, google_cost, instagram_signal, keywords, me
 from app.services.calendar_il import israeli_events_for_month
 from app.services.gemini import strategy_json, text_model
 from app.services.hebrew_style import HEBREW_STYLE
+from app.services.weekly_inspiration import recent_post
 from app.services.jsonutil import dumps, loads
 from app.services.month_loop import prior_month_review
 from app.services.netguard import UnsafeUrlError, assert_public_url
@@ -575,7 +576,9 @@ def gather_competitors(db: Session, business: Business, ctx: dict) -> tuple[list
                     stopped = (exc.kind, str(exc))
                 continue
             summary = _discovery_summary(handle, raw, previous_ids.get(handle, set()), today)
-            state["instagram"][handle] = {"media_ids": summary["media_ids"]}
+            state["instagram"][handle] = {
+                "media_ids": summary["media_ids"], "recent": recent_post(raw, ctx["now"]),
+            }
             ok_parts += 1
             formats = ", ".join(
                 f"{instagram_signal.FORMAT_HE.get(kind, kind)} {count}"
