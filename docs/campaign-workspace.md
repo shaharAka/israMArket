@@ -37,19 +37,29 @@ video units on the regular plan. Images use the existing image pool. Trial accou
 no video generation entitlement. Local video finishing and layout changes do not use
 these image/video units. Prepaid credit purchases remain separate work in #191.
 
-Direct Google video is off unless `CAMPAIGN_VIDEO_ENABLED=true` and the Gemini key and
-FFmpeg/FFprobe are available. Activation requires the scoped provider canary. This path
-requests and normalizes a **720p vertical clip of 5 seconds by default**; a new clip may ask
-for 3–15 seconds (`options.seconds`), checked against the configured model's verified
-maximum. `VIDEO_MODEL` is Omni 1.2 Flash (up to 15 s, about $0.07/s). Only a definitive
-refusal (4xx other than 401, nothing generated) sends the same request once to
-`VIDEO_FALLBACK_MODEL` (Omni 1.1, up to 10 s, about $0.10/s) under its own reservation;
-timeouts and ambiguous output never fall back, and nothing is retried. The explicit
-duration fixes the output: the token budget is seconds × 5,792 plus 8,000, and the
-reservation prices that whole budget at the model's video rate (1.2: $0.46 for 5 s, $1.16
-for 15 s). Verified token usage settles cost; unknown outcomes retain the reservation. A
-user-supplied model, provider URL, price or settlement is never accepted. Benchmark:
-[Omni 1.2](omni-1.2-benchmark-2026-11-07.md).
+### Creative direction and provider routing
+
+The configured text stack plans the post before a paid media request. It receives the
+brand, channel, chosen audience, known results, neighbouring creatives and scoped asset
+descriptions. Layouts and asset identifiers must match the editor and workspace. Video
+shots must cover the selected duration without gaps. The planner supplies three timed
+titles in the publication language and selects a title treatment and sound bed.
+The editor preserves the proposal until the owner chooses whether to keep it.
+
+Image creation and edits use `muse-image-2.0` ($0.01 per image) with the existing Gemini
+3.1 Flash Image fallback. Video uses `muse-video-2.0` ($0.08 per input and output second)
+with `gemini-omni-1.2-flash` as backup. The campaign editor defaults to 8 s at 720×1280.
+The API retains the 5 s legacy default and 15 s ceiling. Google handles clips below
+Muse's 4 s minimum and missing Meta credentials when configured. Ambiguous submissions
+retain their allowance hold. Only a definitive submission rejection may trigger one
+separately reserved fallback. Polling a job never resubmits it. See
+[Meta pricing](https://dev.meta.ai/docs/pricing-rate-limits) and the
+[Omni 1.2 benchmark](omni-1.2-benchmark-2026-11-07.md).
+
+Set `META_MODEL_API_KEY` and `GEMINI_API_KEY` via the existing secret store. The
+`CAMPAIGN_VIDEO_ENABLED=false` override disables new generative video jobs.
+Check for overrides of `VIDEO_MODEL`, `VIDEO_FALLBACK_MODEL` and `MUSE_IMAGE_MODEL`
+when rolling forward or back. The server also needs FFmpeg and FFprobe.
 
 ## Finishing and export
 
@@ -58,7 +68,12 @@ and fits it into a 720×1280 frame without silently cropping the subject. It doe
 assemble several clips or add speech subtitles; the broader #71 reel scope remains open.
 Generative edits accept a maximum five-second excerpt and retain the original soundtrack.
 
-The headline and real logo are separate browser-rendered brand layers. The same 720×1280
+The timed mode uses three independently editable titles, branded colour and business
+name, four title treatments and four optional instrumental loops. These are timed
+marketing messages, not speech transcripts. Re-finishing starts from the saved source
+and does not render over earlier titles. A fixed headline is available separately.
+
+In fixed-headline mode the headline and real logo are separate browser-rendered brand layers. The same 720×1280
 DOM layer used in preview is rasterized to a transparent PNG and composited into the final
 MP4. Loading state must preserve the edited headline during that asynchronous capture.
 Before a clip is ready, the server checks dimensions, duration and decodes the entire file.
@@ -98,8 +113,9 @@ subject poses and movement; this is not a guarantee of pixel-identical foregroun
 Undo restored the original video/content language without replenishing its used unit.
 This did not reset the first account's unresolved edit reservation or submit a paid retry.
 
-The provider/export canary gate is verified. Direct video stays off by default until the
-reviewed release is deployed and activated. Product review, refreshed website captures
+This earlier canary covered Google. Muse 2 release testing replayed recorded provider
+responses through the campaign API with fixture direction, real encoding and offline
+billing records. Verify live planning, generation and edit responses before rollout. Product review, refreshed website captures
 and deployed verification remain release work. Keep #190 and #158 open until their respective release gates are verified. The other parent issues are not closed by
 this change.
 

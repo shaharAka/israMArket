@@ -24,7 +24,7 @@ from app.models import Business, CampaignRevision, ImageUsage, MediaAllowance, M
 from app.services import billing
 
 # Fixed bounded regular/trial policy; never supplied by the browser or disabled with
-# BILLING_ENFORCE. Paid video is reserved for the later capped production video path.
+# BILLING_ENFORCE. Generated video is available on the regular plan only.
 POLICY = {
     "regular": {"image": (60, 120, 5_000_000), "video": (2, 4, 3_000_000)},
     "trial": {"image": (20, 40, 2_000_000), "video": (0, 0, 0)},
@@ -149,7 +149,7 @@ def image_ceiling(provider: str, model: str, size: str) -> int:
     if provider == "muse":
         from app.services.meta_model import assert_allowed_model
         assert_allowed_model(model)
-        if model != "muse-image-1.0":
+        if model not in {"muse-image-1.0", "muse-image-2.0"}:
             raise CodedError(503, "media_model_unavailable", "מודל התמונות הזה עדיין לא זמין ליצירה בחשבון.")
         return 10_000
     if provider != "gemini" or model not in IMAGE_MODELS or size != "1K":

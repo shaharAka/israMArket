@@ -126,7 +126,7 @@ class RoutingTest(DnaTestCase, unittest.TestCase):
             outcome = self.route()
         edit.assert_called_once()
         gemini.assert_not_called()
-        self.assertEqual((outcome.provider, outcome.model, outcome.cost_usd), ("muse", "muse-image-1.0", 0.01))
+        self.assertEqual((outcome.provider, outcome.model, outcome.cost_usd), ("muse", "muse-image-2.0", 0.01))
         self.assertEqual(outcome.post_fields()["image_fallback_reason"], "")
 
     def test_a_muse_refusal_falls_back_to_nano_banana_2_with_the_photo_labelled(self):
@@ -183,8 +183,8 @@ class RoutingTest(DnaTestCase, unittest.TestCase):
 
 class CostTest(unittest.TestCase):
     def test_list_prices_from_the_bench(self):
-        self.assertEqual(estimate_cost("muse", "muse-image-1.0"), 0.01)
-        self.assertEqual(estimate_cost("muse", "muse-image-1.0", produced=False), 0.0)
+        self.assertEqual(estimate_cost("muse", "muse-image-2.0"), 0.01)
+        self.assertEqual(estimate_cost("muse", "muse-image-2.0", produced=False), 0.0)
         self.assertAlmostEqual(estimate_cost("gemini", "gemini-3.1-flash-image", image_size="1K"), 0.068, places=3)
         self.assertAlmostEqual(estimate_cost("gemini", "gemini-3-pro-image", image_size="2K"), 0.140, places=3)
         self.assertAlmostEqual(estimate_cost("gemini", "gemini-3.1-flash-lite-image", image_size="1K"), 0.034, places=3)
@@ -221,7 +221,8 @@ class MuseClientTest(unittest.TestCase):
         self.assertEqual(seen["auth"], "Bearer test-key")
         body = seen["body"]
         self.assertEqual((body["model"], body["size"], body["n"], body["response_format"]),
-                         ("muse-image-1.0", "1080x1920", 1, "b64_json"))
+                         ("muse-image-2.0", "1080x1920", 1, "b64_json"))
+        self.assertIn("@Image1", body["prompt"])
         self.assertTrue(body["images"][0]["image_url"].startswith("data:image/png;base64,"))
 
     def test_a_policy_refusal_is_its_own_error_and_never_echoes_the_key(self):
@@ -241,7 +242,7 @@ class MuseClientTest(unittest.TestCase):
 
         settings = get_settings()
         with mock.patch.object(settings, "meta_model_api_key", "k"), \
-                mock.patch.object(settings, "muse_image_model", "muse-image-1.0-contributor"):
+                mock.patch.object(settings, "muse_image_model", "muse-image-2.0-contributor"):
             with self.assertRaises(ContributorModelRefused):
                 muse_image.generate("x", "4:5", client=self.client(handler))
 
@@ -295,7 +296,7 @@ class EndpointTest(DnaTestCase, unittest.TestCase):
         challah = self.db.query(Asset).filter(Asset.filename == "asset-challah.png").one()
         self.assertEqual(post["image_asset_id"], challah.id, "the challah photo, not the first one")
         self.assertTrue(post["image_edited"])
-        self.assertEqual((post["image_provider"], post["image_model"], post["image_cost_usd"]), ("muse", "muse-image-1.0", 0.01))
+        self.assertEqual((post["image_provider"], post["image_model"], post["image_cost_usd"]), ("muse", "muse-image-2.0", 0.01))
         self.assertIn("design", post)
         prompt = edit.call_args.args[0]
         self.assertIn("Keep what it shows exactly as it is", prompt)
@@ -345,7 +346,7 @@ class EndpointTest(DnaTestCase, unittest.TestCase):
         self.assertEqual(self.usage(), [])
 
     def test_the_design_endpoint_uses_the_real_photo_too(self):
-        creative = {"creative_concept": "c", "visual_style": "v", "scene_description": "a challah on the counter",
+        creative = {"direction": __import__("_creative_fixtures").direction("circle_crop", "headline"), "creative_concept": "c", "visual_style": "v", "scene_description": "a challah on the counter",
                     "has_overlay": True, "overlay_headline": "חלות לשישי", "overlay_badge": "שישי"}
         with mock.patch("app.services.designer.strategy_json", return_value=json.dumps(creative)) as designer, \
                 mock.patch.object(muse_image, "edit", return_value=(png_bytes(4, 5), "image/png")):

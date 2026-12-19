@@ -65,6 +65,25 @@ class CampaignTest(unittest.TestCase):
             self.assertEqual(self.db.query(CampaignRevision).count(), 0)
             self.fake.assert_not_called()
 
+    def test_video_proposal_directs_before_generation_and_retains_the_plan_for_keep(self):
+        from types import SimpleNamespace
+        from app.services import campaign_video as video, designer
+        from test_creative_director import creative
+        self.producer.stop()
+        value = creative(duration=5)
+        value["direction"].update(version=1, channel="instagram", duration_seconds=5)
+        with mock.patch.object(designer, "plan_post_design", return_value=value) as plan, \
+             mock.patch.object(video, "generate", return_value=b"clip") as generate, \
+             mock.patch.object(video, "finish_bytes", return_value=b"clip"), \
+             mock.patch.object(video, "store", return_value=SimpleNamespace(id=77, filename="clip.mp4")):
+            proposal = revisions.propose(self.db, self.biz, self.plan, self.posts()[0], "video", "פעולה אמיתית", "campaign:job:one")
+        plan.assert_called_once(); generate.assert_called_once()
+        self.assertEqual(plan.call_args.kwargs["duration"], 5)
+        self.assertIn("shots", generate.call_args.args[2]["creative_direction"])
+        self.assertIn("creative_direction", revisions.snapshot(proposal))
+        self.assertEqual(proposal["caption"], "הנוסח הקודם")
+        self.assertEqual(proposal["content_language"], "ru")
+
     def test_stage_keep_undo_preserves_other_posts_language_and_measurements(self):
         before = copy.deepcopy(self.posts()); result = self.create(["one", "two"])
         self.assertEqual(result.status_code, 202, result.text); rid = result.json()["id"]
@@ -203,6 +222,37 @@ class CampaignTest(unittest.TestCase):
         self.assertEqual(self.client.post(f"/campaign/revisions/{rid}/undo").status_code,200)
         self.assertNotIn("video_url",self.posts()[0]); self.assertEqual(self.posts()[0]["format"],"image")
 
+    def test_saved_directed_reel_can_be_refinished_without_spending_or_stacking_titles(self):
+        from app.services import campaign_video as video
+        from test_campaign_video import VideoTest
+        if not video.shutil.which("ffmpeg"):
+            self.skipTest("FFmpeg unavailable")
+        VideoTest.setUpClass()
+        folder = Path(self.tmp.name) / str(self.biz.id)
+        folder.mkdir(exist_ok=True)
+        (folder / "raw.mp4").write_bytes(VideoTest.clip)
+        raw = Asset(business_id=self.biz.id, filename="raw.mp4", kind="video", mime="video/mp4")
+        self.db.add(raw); self.db.commit()
+        old = {"titles": ["old", "original", "text"], "music": "warm", "title_style": "block"}
+        self.change("one", video_raw_asset_id=raw.id, video_finish=old, video_url="/media/1/finished.mp4", format="reel")
+        new = {"titles": ["פתיחה", "לפי הקהל", "דברו איתנו"], "music": "minimal", "title_style": "editorial", "start": 0, "end": 1.5}
+        self.producer.stop()
+        with mock.patch.object(video, "media_root", return_value=Path(self.tmp.name)), \
+             mock.patch("app.services.assets.media_root", return_value=Path(self.tmp.name)), \
+             mock.patch.object(video.media_allowances, "reserve") as paid, \
+             mock.patch("app.services.designer.strategy_json") as planner:
+            result = self.create(kind="finish", instruction="", options=new)
+            rid = result.json()["id"]
+            row = self.client.get(f"/campaign/revisions/{rid}").json()
+            self.assertEqual(row["state"], "ready", row)
+            self.assertEqual(self.client.post(f"/campaign/revisions/{rid}/keep").status_code, 200)
+            self.assertEqual(self.posts()[0]["video_finish"], new)
+            self.assertEqual(self.posts()[0]["video_raw_asset_id"], raw.id)
+            self.assertEqual(self.client.post(f"/campaign/revisions/{rid}/undo").status_code, 200)
+            self.assertEqual(self.posts()[0]["video_finish"], old)
+            planner.assert_not_called()
+            paid.assert_not_called()
+
     def test_video_gate_and_options_validation_do_not_submit_paid_work(self):
         self.assertEqual(self.create(kind="video").status_code, 429)
         self.assertEqual(self.create(kind="finish", options={"asset_id": 999}).status_code, 404)
@@ -212,9 +262,11 @@ class CampaignTest(unittest.TestCase):
 
     def test_video_length_is_checked_against_the_model_and_reaches_generation(self):
         from app.services import campaign_video as video
+        from test_creative_director import creative
         allowance = {"videos": {"generation_available": True, "remaining": 2}}
         self.producer.stop()
         with mock.patch.object(revisions.media_allowances, "status", return_value=allowance), \
+             mock.patch("app.services.designer.strategy_json", return_value=dumps(creative(duration=15))), \
              mock.patch.object(video, "generate", side_effect=HTTPException(502, "stub")) as paid:
             self.assertEqual(self.create(kind="video", options={"seconds": 16}).status_code, 422)
             with mock.patch.object(video.get_settings(), "video_model", "gemini-omni-1.1-flash"):

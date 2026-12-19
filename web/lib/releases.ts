@@ -5,6 +5,13 @@
 // Message: connect Instagram, paste the Story link, and see the count with its read date.
 export const RELEASES = [
   {
+    id: "2026-12-19-campaign-reels", date: "2026-12-19",
+    title: "עורכים סרטונים בתוך הקמפיין",
+    summary: "אפשר לחתוך סרטון ולהתאים את הכיתובים ואת מוזיקת הרקע למותג שלכם.",
+    detail: "שינויים בכיתוב ובמוזיקה לא מנצלים את מכסת הסרטונים. המקור נשמר.",
+    href: "/campaign", action: "לקמפיין",
+  },
+  {
     id: "2026-11-25-onboarding-plan-retry", date: "2026-11-25",
     title: "אפשר לבנות תוכנית גם בלי חיבורים",
     summary: "בשלב החיבורים בוחרים כלי אחד בכל פעם, או ממשיכים ישר להגדרת היעד.",

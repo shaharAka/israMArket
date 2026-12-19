@@ -4679,6 +4679,8 @@ export type RoadmapPost = {
   video_url?: string;
   video_asset_id?: number;
   video_raw_asset_id?: number;
+  video_finish?: { titles: string[]; music: import("./campaign").Music; title_style: import("./campaign").TitleStyle; start: number; end?: number | null };
+  creative_direction?: { distinctiveness?: string; platform_treatment?: string; asset_notes?: string; shots?: { start: number; end: number; action: string }[] };
   video_source?: "asset" | "generated";
   image_url?: string;
   primary_outlet?: "instagram" | "facebook" | "whatsapp" | "tiktok";

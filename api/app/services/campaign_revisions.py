@@ -14,7 +14,7 @@ from datetime import datetime, timedelta
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
 
-from app.models import Business, CampaignRevision, Strategy, User
+from app.models import Asset, Business, CampaignRevision, Strategy, User
 from app.services import billing, connected_posts, creative_brief, design_dna, media_allowances, model_usage, post_rewrite
 from app.services.jsonutil import dumps, loads
 from app.services.strategy_writes import lock_and_refresh
@@ -22,7 +22,9 @@ from app.services.strategy_writes import lock_and_refresh
 # No scheduling, approval, publication, measurement or content-language fields here.
 FIELDS = (*post_rewrite.TEXT_FIELDS, "overlay_headline", "overlay_sub", "overlay_badge", "has_overlay",
           "outlet_captions", "design", "image_url", "image_source", "image_asset_id", "image_action",
-          "image_source_url", "format", "video_url", "video_asset_id", "video_raw_asset_id", "video_source", "video_overlay_png", "scene_description", "image_prompt", "creative_concept", "visual_style")
+          "image_task", "image_provider", "image_model", "image_fallback_reason", "image_cost_usd",
+          "image_origin", "image_edited", "image_match", "image_candidate_key", "image_edit_error",
+          "image_source_url", "format", "video_url", "video_asset_id", "video_raw_asset_id", "video_source", "video_finish", "video_overlay_png", "scene_description", "image_prompt", "creative_concept", "visual_style", "creative_direction", "design_creative")
 
 
 def snapshot(post):
@@ -106,6 +108,8 @@ def create(db, business, strategy, *, request_id, uids, kind, instruction, optio
             raise HTTPException(422, "כתבו מה תרצו לשנות בסרטון.")
         if kind == "video" and options.get("seconds") and not campaign_video.MIN_SECONDS <= options["seconds"] <= campaign_video.max_seconds():
             raise HTTPException(422, f"בחרו סרטון באורך {campaign_video.MIN_SECONDS} עד {campaign_video.max_seconds()} שניות.")
+        if options.get("titles") and any(not t.strip() for t in options["titles"]):
+            raise HTTPException(422, "נדרשים שלושה כיתובים שונים וקצרים לסרטון.")
         campaign_video.clean_overlay(options.get("overlay_png", ""))
         if kind in {"video_edit", "finish"}:
             asset_id = options.get("asset_id") or selected[0].get("video_raw_asset_id") or selected[0].get("video_asset_id")
@@ -184,13 +188,44 @@ def propose(db, business, strategy, post, kind, instruction, request_key, option
             source_asset, path = video.own_asset(db, business, raw_asset_id)
             source_data = video.finish_bytes(path.read_bytes(), start=options.get("start",0), end=options.get("end"),
                                             max_duration=5 if kind == "video_edit" else 30)
+        if kind == "video":
+            from app.services.designer import plan_post_design
+            from app.services.creative_director import apply_layout
+            target["format"] = "reel"
+            creative = plan_post_design(target, brand, routes._biz_dict(business, strategy),
+                                        custom_prompt=instruction, dna=dna, duration=options.get("seconds") or video.DEFAULT_SECONDS)
+            # Existing editable/burned copy remains the owner's. This operation
+            # directs footage; a caption/overlay revision is a separate explicit action.
+            apply_layout(target, creative)
+            target.update(creative_concept=creative["creative_concept"],
+                          scene_description=creative["scene_description"], design_creative=creative)
+            selected = creative["direction"]["asset_ids"]
+            if selected:
+                ref = db.query(Asset).filter_by(
+                    id=selected[0], business_id=business.id, kind="image").first()
+                if ref:
+                    target["image_url"] = video.image_public_url(business.id, ref.filename)
         if kind != "finish":
             source_data = video.generate(db, business, target, dna, instruction, request_key, source_data=source_data,
                                          seconds=options.get("seconds") or video.DEFAULT_SECONDS)
             raw = video.store(db, business_id, revision_id, source_data, target.get("title", ""))
             raw_asset_id = raw.id
         overlay = video.clean_overlay(options.get("overlay_png", ""))
-        finished = video.finish_bytes(source_data, overlay=overlay, max_duration=30)
+        direction = target.get("creative_direction") or {}
+        titles = options.get("titles")
+        if kind == "video" and options.get("directed"):
+            titles = direction["titles"]
+        music = options.get("music", "none")
+        if music == "auto":
+            music = direction.get("music_style") or "none"
+        style = options.get("title_style", "auto")
+        if style == "auto":
+            style = direction.get("title_style") or "clean"
+        finished = video.finish_bytes(source_data, title_style=style, overlay=None if titles else overlay, titles=titles,
+                                      music=music, colors=(dna or {}).get("colors"), brand=business.name)
+        target["video_finish"] = {"titles": titles or [], "music": music, "title_style": style,
+                                  "start": options.get("start", 0) if kind == "finish" else 0,
+                                  "end": options.get("end") if kind == "finish" else None}
         asset = video.store(db, business_id, revision_id, finished, target.get("title", ""), source="processed" if kind == "finish" else "generated")
         target.update(format="reel", video_url=video.image_public_url(business_id, asset.filename), video_asset_id=asset.id,
                       video_raw_asset_id=raw_asset_id, video_source=("generated" if source_asset.source == "generated" else post.get("video_source") or "asset") if kind == "finish" else "generated")
@@ -199,7 +234,7 @@ def propose(db, business, strategy, post, kind, instruction, request_key, option
     index = next(i for i,p in enumerate(all_posts) if p.get("uid") == target["uid"])
     if kind == "image":
         target["format"] = "image"
-        for field in ("video_url", "video_asset_id", "video_raw_asset_id", "video_source", "video_overlay_png"):
+        for field in ("video_url", "video_asset_id", "video_raw_asset_id", "video_source", "video_finish", "video_overlay_png"):
             target.pop(field, None)
     all_posts[index] = target
     if kind == "layout":
@@ -235,7 +270,7 @@ def propose(db, business, strategy, post, kind, instruction, request_key, option
     if generated_assets:
         target["image_asset_id"] = generated_assets[-1]
     target["format"] = "image"
-    for field in ("video_url", "video_asset_id", "video_raw_asset_id", "video_source", "video_overlay_png"):
+    for field in ("video_url", "video_asset_id", "video_raw_asset_id", "video_source", "video_finish", "video_overlay_png"):
         target.pop(field, None)
     return target
 
