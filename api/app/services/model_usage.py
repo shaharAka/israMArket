@@ -13,15 +13,14 @@ carried in a context variable:
   request; `deps.get_current_user` notes the user and `deps.get_business` the business.
   The scope is one mutable dict, and FastAPI's worker threads run in a copy of the
   request's context, so a note made in a dependency is seen by the endpoint's model call.
-  With only a user noted, the row goes to that user's newest business (the one the rest
-  of the app is scoped to, routers/setup.newest_business).
+  With only a user noted, the reservation belongs to the account without a workspace.
 * a background job (the month build, source analysis, the weekly research, the Design
   DNA rebuilt after a scan): `attributed(business_id)` around the job.
 
 A call outside any scope, or with no account behind it (the anonymous landing preview,
 /start before signup), is not logged: it belongs to no account.
 
-Writing never slows or fails the model call: rows go to one background writer thread,
+Metered calls reserve and settle synchronously. For legacy hook-only callers, rows go to a background thread,
 which retries briefly if SQLite is busy and otherwise drops the row with a log line. The
 cost is an estimate, like `image_usage.est_cost_usd`, not an invoice line.
 """
@@ -43,7 +42,6 @@ log = logging.getLogger(__name__)
 # figures api/scripts/dna_smoke.py uses for its spend estimate. Unknown models get the
 # Flash price: an estimate errs high rather than reading as free.
 PRICES_PER_M = {
-    "gemini-3.8-flash": {"in": 0.50, "out": 3.00},
     "gemini-3.5-flash-lite": {"in": 0.10, "out": 0.40},
     # Standard Responses pricing, checked 2026-10-11. Cache writes replace ordinary
     # input pricing; reasoning is already separated by openai_text.usage_numbers.
@@ -57,8 +55,8 @@ _writer: ThreadPoolExecutor | None = None
 _writer_lock = threading.Lock()
 
 
-def estimate_cost(model: str, numbers: dict) -> float:
-    price = PRICES_PER_M.get((model or "").strip(), DEFAULT_PRICE)
+def estimate_cost(model: str, numbers: dict, *, rate=None) -> float:
+    price = rate or current_rate((model or "").strip()) or DEFAULT_PRICE
     prompt = int(numbers.get("prompt_tokens") or 0)
     out = int(numbers.get("output_tokens") or 0) + int(numbers.get("thinking_tokens") or 0)
     cached = min(prompt, max(0, int(numbers.get("cached_input_tokens") or 0)))
@@ -207,3 +205,94 @@ def install() -> None:
 
     if record not in gemini.USAGE_HOOKS:
         gemini.USAGE_HOOKS.append(record)
+
+
+def attribution() -> dict:
+    return _scope.get() or {}
+
+
+def tag(operation: str, strategy=None, post_uid: str = "") -> None:
+    """Attach stable identifiers only. No business copy, filenames or prompts."""
+    scope = _scope.get()
+    if scope is not None:
+        month = f"{strategy.year:04d}-{strategy.month:02d}" if strategy and strategy.year and strategy.month else ""
+        scope.update(operation=operation[:32], campaign_month=month, post_uid=str(post_uid or "")[:80])
+
+
+@contextmanager
+def activity(operation: str, strategy=None, post_uid: str = ""):
+    token = _scope.set(dict(attribution()))
+    try:
+        tag(operation, strategy, post_uid)
+        yield
+    finally:
+        _scope.reset(token)
+
+
+def scoped_account() -> bool:
+    scope = attribution()
+    return bool(scope.get("business_id") or scope.get("user_id"))
+
+
+def current_rate(model: str, now=None) -> dict:
+    if model == "gemini-3.8-flash":
+        if (now or datetime.utcnow()) >= datetime(2027, 1, 1):
+            return {"in": 1.5, "out": 7.5}
+        return {"in": .75, "out": 3.75}
+    return PRICES_PER_M.get(model) or {}
+
+
+@contextmanager
+def metered(model: str, *, text_bytes=0, images=0, output=0, audio_seconds=0):
+    """One reservation per transport attempt, including retries and fallbacks.
+
+    Missing provider usage or an ambiguous timeout keeps a hold. Parsing a
+    completed response is downstream of settlement, even if its JSON is bad.
+    """
+    import math
+    import uuid
+    from sqlalchemy.orm import Session
+    from app.db import engine
+    from app.services import media_allowances as limits
+    from app.errors import CodedError
+
+    result = {}
+    if not scoped_account():
+        yield result
+        return
+    scope = attribution()
+    if model == "whisper-1":
+        ceiling = math.ceil(audio_seconds) * 100  # $0.006 per minute
+    else:
+        rate = current_rate(model)
+        # Conservative framing, UTF-8 byte and image allowances. Bound the
+        # supported request size below the large-context pricing threshold.
+        inputs = text_bytes + 4096 + images * 16384
+        if not rate or inputs > 270000 or not 0 < output <= 65536:
+            raise CodedError(422, "unpriced_request", "לא ניתן לחשב את העלות לבקשה הזו. נסו לצמצם את החומרים.")
+        ceiling = math.ceil(inputs * max(rate["in"], rate.get("write", 0)) + output * rate["out"])
+    key = "assistant:" + uuid.uuid4().hex
+    with Session(bind=scope.get("bind") or engine) as db:
+        ticket = limits.reserve(db, scope.get("business_id") or 0, kind="assistant",
+                                owner_id=scope.get("user_id"), key=key, model=model, ceiling=ceiling,
+                                provider="openai" if model.startswith(("gpt-", "whisper")) else "gemini")
+        try:
+            yield result
+        except Exception as exc:
+            status = getattr(exc, "code", None) or getattr(getattr(exc, "response", None), "status_code", None)
+            if isinstance(status, int) and status in {400, 401, 402, 403, 404, 413, 422, 429}:
+                result["rejected"] = True
+            raise
+        finally:
+            numbers = result.get("usage")
+            if model != "whisper-1" and numbers and numbers.get("prompt_tokens", 0) > 0:
+                cost = estimate_cost(model, numbers, rate=rate)
+                limits.settle(db, ticket, state="succeeded", cost_usd=cost, expected_key=key,
+                              numbers=numbers, basis="tokens")
+            elif result.get("audio"):
+                limits.settle(db, ticket, state="succeeded", cost_usd=ceiling/1e6, expected_key=key, basis="duration",
+                              seconds=math.ceil(audio_seconds))
+            elif result.get("rejected"):
+                limits.settle(db, ticket, state="failed", cost_usd=0, expected_key=key, basis="rejected")
+            else:
+                limits.settle(db, ticket, state="unknown", expected_key=key)

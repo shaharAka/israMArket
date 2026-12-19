@@ -70,7 +70,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"due   business={business.id} {business.name}")
                 continue
             # Model calls below are counted for this business (services/model_usage.py).
-            with model_usage.attributed(business.id, engine):
+            with model_usage.attributed(business.id, engine), model_usage.activity("research"):
                 try:
                     run = research.run_research(db, business, trigger="scheduled", now=datetime.utcnow())
                     insights = (research.serialize_run(run, with_findings=False).get("insights")) or []

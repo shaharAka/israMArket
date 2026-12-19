@@ -57,7 +57,7 @@ def estimate_cost(provider: str, model: str, *, image_size: str = "", produced: 
 
 
 def log_attempt(db, business_id: int, *, post_uid: str, task: str, provider: str, model: str,
-                image_size: str, outcome: str, fallback_reason: str, cost_usd: float, latency_ms: int) -> None:
+                image_size: str, outcome: str, fallback_reason: str, cost_usd: float, latency_ms: int, attempt_id: int | None = None) -> None:
     """Add one row to `image_usage` in the caller's session (committed with the post).
     A failure to log never fails the image."""
     if db is None or not business_id:
@@ -67,7 +67,7 @@ def log_attempt(db, business_id: int, *, post_uid: str, task: str, provider: str
     try:
         db.add(
             ImageUsage(
-                business_id=business_id,
+                business_id=business_id, attempt_id=attempt_id,
                 post_uid=(post_uid or "")[:40],
                 task=task,
                 provider=provider,

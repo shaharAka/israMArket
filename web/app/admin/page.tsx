@@ -1,5 +1,6 @@
 "use client";
 
+import { Consumption } from "./Consumption";
 import { ProductWordmark } from "@/components/landing-v2/ProductWordmark";
 
 import Link from "next/link";
@@ -19,7 +20,6 @@ import {
   daysLabel,
   formatDate,
   formatDateTime,
-  formatMonth,
   formatUsd,
   timeAgo,
   type AccountDetail,
@@ -322,6 +322,7 @@ function Filters({
         <select value={filters.sort} onChange={(event) => set("sort", event.target.value)} className={FIELD}>
           <option value="last_active">לפי פעילות אחרונה</option>
           <option value="created">חדשים קודם</option>
+          <option value="cost">לפי עלות החודש</option>
         </select>
       </label>
     </div>
@@ -538,33 +539,8 @@ function AccountPanel({
         )}
       </Section>
 
-      <Section title="עלות AI (הערכה, בדולרים)">
-        <table className="w-full text-[13.5px]">
-          <thead>
-            <tr className="text-start text-[12px] text-[color:var(--ink-muted)]">
-              <th className="pb-2 text-start font-medium">חודש</th>
-              <th className="pb-2 text-end font-medium">תמונות</th>
-              <th className="pb-2 text-end font-medium">טקסט</th>
-              <th className="pb-2 text-end font-medium">סה״כ</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[var(--rule)]">
-            {detail.costs.map((month) => (
-              <tr key={month.month}>
-                <td className="py-2 text-[color:var(--ink)]">{formatMonth(month.month)}</td>
-                <td dir="ltr" className="py-2 text-start tabular-nums text-[color:var(--ink-soft)]" title={`${month.image_calls} תמונות`}>
-                  {formatUsd(month.images_usd)}
-                </td>
-                <td dir="ltr" className="py-2 text-start tabular-nums text-[color:var(--ink-soft)]" title={`${month.model_calls} קריאות`}>
-                  {formatUsd(month.models_usd)}
-                </td>
-                <td dir="ltr" className="py-2 text-start font-semibold tabular-nums text-[color:var(--ink)]">
-                  {formatUsd(month.total_usd)}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <Section title="עלות השימוש ומכסות">
+        <Consumption key={detail.id} detail={detail} />
       </Section>
 
       <Section title="פעולות">

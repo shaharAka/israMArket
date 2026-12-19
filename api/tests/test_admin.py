@@ -984,7 +984,9 @@ class ModelUsageTest(AdminTestCase):
             db.close()
 
     def test_estimate_from_list_prices(self):
-        self.assertAlmostEqual(model_usage.estimate_cost("gemini-3.8-flash", {"prompt_tokens": 1_000_000}), 0.5)
+        for year, price in ((2026, 0.75), (2027, 1.50)):
+            rate = model_usage.current_rate("gemini-3.8-flash", datetime(year, 1, 1))
+            self.assertAlmostEqual(model_usage.estimate_cost("gemini-3.8-flash", {"prompt_tokens": 1_000_000}, rate=rate), price)
         self.assertAlmostEqual(
             model_usage.estimate_cost("gemini-3.5-flash-lite", {"output_tokens": 500_000, "thinking_tokens": 500_000}), 0.4
         )
@@ -1001,7 +1003,8 @@ class ModelUsageTest(AdminTestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0].business_id, self.business_id)
         self.assertEqual((rows[0].prompt_tokens, rows[0].output_tokens, rows[0].thinking_tokens), (2000, 100, 50))
-        self.assertAlmostEqual(rows[0].est_cost_usd, (2000 * 0.5 + 150 * 3.0) / 1e6)
+        rate = model_usage.current_rate("gemini-3.8-flash")
+        self.assertAlmostEqual(rows[0].est_cost_usd, round((2000 * rate["in"] + 150 * rate["out"]) / 1e6, 6))
 
     def test_a_request_logs_for_the_signed_in_owner(self):
         """End to end: a real endpoint's Gemini call, through the request scope."""

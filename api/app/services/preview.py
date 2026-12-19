@@ -22,6 +22,7 @@ import logging
 import re
 import threading
 import time
+from contextvars import copy_context
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlparse
 
@@ -420,7 +421,7 @@ def _scan_brand(url: str, started: float, marks: dict[str, float], include_produ
         marks["scrape"] = time.monotonic() - started
 
         # The site profile reads text only: start it before waiting for the screenshot.
-        profile_future = pool.submit(extract_site_profile, scraped)
+        profile_future = pool.submit(copy_context().run, extract_site_profile, scraped)
         attach_screenshot(scraped, shot_future.result())
         marks["screenshot"] = time.monotonic() - started
         brand = extract_brand_language(scraped)

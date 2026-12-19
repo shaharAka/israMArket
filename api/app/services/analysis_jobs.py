@@ -19,7 +19,7 @@ from sqlalchemy.orm import sessionmaker
 
 from app.services import marketing_outcome
 
-from app.models import AnalysisJob, Business, PerformanceSnapshot, Recommendation, User
+from app.models import AnalysisJob, Business, PerformanceSnapshot, Recommendation, Strategy, User
 from app.services import billing, diagnostics, recommendation_context, service_results
 from app.services.business_fields import field_label
 from app.services.jsonutil import dumps, loads
@@ -131,6 +131,7 @@ def _execute_job(factory, job_id, token):
                 db.commit()
                 return
             plan = current_plan(db, business)
+            model_usage.tag("assistant", db.get(Strategy, plan["id"]) if plan.get("id") else None)
             plan_key = (plan.get("id"), revision(business))
             ga, meta, basis = recommendation_context.prepare(business, plan, recommendation_context.snapshot_view(snap))
             payload = {"name": business.name, "business_type": field_label(business.business_type),

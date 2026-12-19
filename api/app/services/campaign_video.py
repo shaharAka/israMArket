@@ -262,15 +262,20 @@ def generate(db, business, post, dna, instruction, request_key, source_data=None
         if not video or video.get("mime_type") not in {"video/mp4", None} or not video.get("data") or len(video["data"]) > MAX_BYTES * 1.4:
             raise ValueError()
         data = base64.b64decode(video["data"], validate=True)
-        # Full-duration normalization/decode happens before the owner sees a ready clip.
-        data = finish_bytes(data, max_duration=seconds, audio_source=source_data)
         usage = payload.get("usage") or {}
         cost = None
         if all(isinstance(usage.get(k), int) and usage[k] >= 0 for k in ("total_input_tokens","total_output_tokens")):
             cost = (usage["total_input_tokens"]*1.5 + (usage["total_output_tokens"]+max(0,usage.get("total_thought_tokens",0)))*VIDEO_MODELS[model][1])/1_000_000
-        media_allowances.settle(db, attempt, state="succeeded", cost_usd=cost, provider_ref=str(payload.get("id") or ""), expected_key=request_key)
+        # Provider spend is known even if our subsequent export fails.
+        media_allowances.settle(db, attempt, state="succeeded", cost_usd=cost,
+                                basis="tokens" if cost is not None else "ceiling",
+                                numbers={"prompt_tokens": usage["total_input_tokens"],
+                                         "output_tokens": usage["total_output_tokens"],
+                                         "thinking_tokens": max(0, usage.get("total_thought_tokens", 0))}
+                                if cost is not None else None,
+                                provider_ref=str(payload.get("id") or ""), expected_key=request_key)
         settled = True
-        return data
+        return finish_bytes(data, max_duration=seconds, audio_source=source_data)
     except HTTPException:
         if not settled:
             media_allowances.settle(db, attempt, state="unknown", expected_key=request_key)

@@ -113,6 +113,25 @@ def migrate_db():
         conn.exec_driver_sql(
             "CREATE UNIQUE INDEX IF NOT EXISTS ix_users_google_sub ON users (google_sub)"
         )
+        # Account usage ledger. Historical logs remain unlinked and are counted once.
+        for table, columns in {
+            "media_attempts": [("campaign_month", "VARCHAR(7) DEFAULT ''"), ("post_uid", "VARCHAR(80) DEFAULT ''"),
+                               ("operation", "VARCHAR(32) DEFAULT ''"), ("basis", "VARCHAR(16) DEFAULT ''"),
+                               ("input_tokens", "INTEGER DEFAULT 0"), ("output_tokens", "INTEGER DEFAULT 0"),
+                               ("seconds", "INTEGER DEFAULT 0")],
+            "model_usage": [("attempt_id", "INTEGER")],
+            "image_usage": [("attempt_id", "INTEGER")],
+        }.items():
+            present = {row[1] for row in conn.exec_driver_sql(f"PRAGMA table_info({table})")}
+            for column, sql_type in columns:
+                if present and column not in present:
+                    conn.exec_driver_sql(f"ALTER TABLE {table} ADD COLUMN {column} {sql_type}")
+            if table == "media_attempts" and present and "basis" not in present:
+                # Older Google video rows used the entire reservation if usage was absent.
+                conn.exec_driver_sql(
+                    "UPDATE media_attempts SET basis='ceiling' WHERE kind='video' "
+                    "AND provider='google' AND cost_microusd=reserved_microusd"
+                )
         ig_cols = {row[1] for row in conn.exec_driver_sql("PRAGMA table_info(instagram_posts)").fetchall()}
         if ig_cols:
             for col, sql_type in (("instagram_id", "VARCHAR(64) DEFAULT ''"), ("insights_json", "TEXT DEFAULT '{}'")):

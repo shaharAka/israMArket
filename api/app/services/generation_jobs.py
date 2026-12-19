@@ -62,7 +62,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.models import Business, GenerationJob, Strategy
-from app.services import month_posts
+from app.services import month_posts, model_usage
 from app.services.calendar_il import gregorian_month_meta
 from app.services.jsonutil import loads
 
@@ -429,7 +429,6 @@ def _job_row(db: Session, business_id: int, token: str) -> GenerationJob:
 
 
 def _work(business_id: int, token: str, factory: Callable[[], Session]) -> None:
-    from app.services import model_usage
 
     # Model calls of this month's build are counted for its business (services/model_usage.py).
     with model_usage.attributed(business_id, getattr(factory, "kw", {}).get("bind")):
@@ -471,11 +470,14 @@ def _run_stage_with_retry(business_id: int, token: str, factory: Callable[[], Se
             kind = _kinds[job.kind]
             before = kind.marker(db, business, job)
             try:
-                done = kind.run(db, business)
+                with model_usage.activity("plan", job):
+                    done = kind.run(db, business)
             except Superseded:
                 raise
             except Exception as exc:
                 db.rollback()
+                if getattr(exc, "code", "") == "assistant_allowance_exhausted":
+                    raise
                 last_error = exc
                 log.warning("month job %s (%s) attempt %s failed: %s", business_id, job.kind, attempt + 1, exc)
                 continue
@@ -541,6 +543,8 @@ def error_he(stage_label: str, exc: BaseException | None) -> str:
 
     head = f"הבנייה נעצרה בשלב „{stage_label or STAGE_LABELS_HE['usp']}”."
     tail = "לחצו „לנסות שוב” ונמשיך מאותו שלב."
+    if getattr(exc, "code", "") == "assistant_allowance_exhausted":
+        return exc.detail
     if is_provider_unavailable(exc):
         return f"{head} שירות ה-AI לא זמין כרגע. {tail}"
     detail = str(exc or "").strip()
