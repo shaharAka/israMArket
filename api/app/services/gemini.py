@@ -389,10 +389,12 @@ def generate_image(
         raise
 
 
-def strategy_json(prompt: str, schema: dict[str, Any], *, system: str | None = None) -> str:
+def strategy_json(prompt: str, schema: dict[str, Any], *, system: str | None = None,
+                  images: list[ImageBlob] | None = None) -> str:
     settings = get_settings()
     return generate_json(
         model=settings.gemini_strategy_model,
+        images=images,
         prompt=prompt,
         schema=schema,
         thinking_level="MEDIUM",

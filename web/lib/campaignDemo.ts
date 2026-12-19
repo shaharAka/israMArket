@@ -14,7 +14,21 @@ export function demoCampaign(path: string, method: string, body: string, posts: 
     const items = input.post_uids.map((uid: string) => {
       const original = structuredClone(posts.find(p => p.uid === uid)!);
       const proposal = structuredClone(original);
-      if (input.kind === "text") {
+      if (input.kind === "polish") {
+        const source = assets.find(a => a.id === input.options?.asset_id);
+        if (!source) throw new Error("בחרו תמונה או סרטון שהעליתם לספרייה.");
+        if (input.options?.caption_only) {
+          proposal.creative_direction = { caption_only:true };
+          proposal.has_overlay = false;
+        }
+        if (source.kind === "video") {
+          proposal.video_url = source.url; proposal.video_raw_asset_id = source.id; proposal.format = "reel";
+        } else {
+          delete proposal.video_url; proposal.image_url = source.url; proposal.image_asset_id = source.id;
+          proposal.image_source = "asset"; proposal.format = "image";
+        }
+        proposal.caption = original.caption.split(/(?<=[.!?])\s+/).slice(0,2).join(" ");
+      } else if (input.kind === "text") {
         const sentences = proposal.caption.split(/(?<=[.!?])\s+/);
         proposal.caption = sentences.slice(0, 2).join(" ");
         if (!proposal.caption.includes(proposal.cta)) proposal.caption += `\n${proposal.cta}`;

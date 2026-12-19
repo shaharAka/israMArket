@@ -22,6 +22,7 @@ class VideoOptions(BaseModel):
     overlay_headline: str | None = Field(default=None, max_length=90)
     titles: list[Annotated[str, Field(min_length=1, max_length=42)]] | None = Field(default=None, min_length=3, max_length=3)
     directed: bool = False
+    caption_only: bool = False
     title_style: Literal["auto", "clean", "editorial", "block", "cutout"] = "auto"
     music: Literal["none", "auto", "pulse", "minimal", "bright", "warm"] = "none"
     overlay_png: str = Field(default="", max_length=4_000_000)
@@ -32,7 +33,7 @@ class VideoOptions(BaseModel):
 class RevisionIn(BaseModel):
     request_id: str = Field(min_length=16, max_length=64, pattern=r"^[a-zA-Z0-9_-]+$")
     post_uids: list[Annotated[str, Field(min_length=1, max_length=100)]] = Field(min_length=1, max_length=3)
-    kind: Literal["text", "layout", "image", "video", "video_edit", "finish"]
+    kind: Literal["polish", "text", "layout", "image", "video", "video_edit", "finish"]
     instruction: str = Field(default="", max_length=200)
     options: VideoOptions = Field(default_factory=VideoOptions)
 

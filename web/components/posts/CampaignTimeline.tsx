@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { CardStage, cardSize } from "@/components/CardCanvas";
 import { ArtworkResult } from "@/components/feedback/ResultReveal";
@@ -20,7 +21,7 @@ import { LOCALE_META } from "@/lib/i18n/locales";
 import { CampaignVideoOverlay, CampaignVideoPreview } from "./CampaignVideo";
 import styles from "./campaign.module.css";
 
-const REVISION_LABEL: Record<RevisionKind, string> = { text: "הנוסח", layout: "קומפוזיציה אחרת", image: "התמונה", video: "סרטון חדש", video_edit: "שינוי בסרטון", finish: "סרטון שיש לכם" };
+const REVISION_LABEL: Record<RevisionKind, string> = { polish: "עריכה של צילום שלכם", text: "הנוסח", layout: "קומפוזיציה אחרת", image: "התמונה", video: "סרטון חדש", video_edit: "שינוי בסרטון", finish: "סרטון שיש לכם" };
 
 // תכלית: לראות איך הפוסטים מתחברים לתוכנית, ולבחור מה ליצור או לשפר.
 // מסר: לכל פוסט תפקיד בסדרה. הפעולה הבאה: לבחור טיוטה ולבחון גרסה חדשה.
@@ -38,7 +39,14 @@ export function CampaignTimeline() {
   const [active, setActive] = useState("");
   const [viewWeek, setViewWeek] = useState<number | null>(null);
   const [instruction, setInstruction] = useState("");
-  const [kind, setKind] = useState<RevisionKind>("text");
+  const [kind, setKind] = useState<RevisionKind>("polish");
+  const upload = useRef<HTMLInputElement>(null);
+  const [uploadError, setUploadError] = useState("");
+  const [captionOnly, setCaptionOnly] = useState(false);
+  const [originalId, setOriginalId] = useState<number>();
+  const [clipStart, setClipStart] = useState(0);
+  const [clipEnd, setClipEnd] = useState<number>();
+  const [uploading, setUploading] = useState(false);
   const [revision, setRevision] = useState<CampaignRevision | null>(null);
   const [showOriginal, setShowOriginal] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -107,7 +115,11 @@ export function CampaignTimeline() {
     return () => observer.disconnect();
   }, [active, ready]);
 
-  useEffect(() => { endpoints.assets().then(r => setAssets(r.assets.filter(a => a.kind === "video" && !a.url.endsWith(".svg")))).catch(() => {}); }, []);
+  useEffect(() => {
+    endpoints.assets().then(r => setAssets(list => list.length ? [...list,
+      ...r.assets.filter(a => !a.url.endsWith(".svg") && !list.some(saved => saved.id === a.id))
+    ] : r.assets.filter(a => !a.url.endsWith(".svg")))).catch(() => {});
+  }, []);
   const posts = strategy?.roadmap?.posts || [];
   const currentIndex = posts.findIndex(p => p.uid === active);
   const current = posts[currentIndex];
@@ -118,7 +130,7 @@ export function CampaignTimeline() {
   const nextPost = [...posts].sort((a,b)=>(postDay(a)||"9999").localeCompare(postDay(b)||"9999")).find(post=>["needs_owner","ready"].includes(lifecycleOf(post)))
     || posts.find(post=>lifecycleOf(post)==="approved");
   const visibleWeek = viewWeek ?? (current ? postWeek(current) : nextPost ? postWeek(nextPost) : weeks[0]);
-  const changing = busy || revision?.state === "working";
+  const changing = uploading || busy || revision?.state === "working";
   const reviewing = revision?.state === "ready" || revision?.state === "failed";
   const videoKind = kind === "video" || kind === "video_edit" || kind === "finish";
   const layoutAvailable = Boolean(current && supportsLayout(current) && posts.filter(p => selected.includes(p.uid || "")).every(supportsLayout));
@@ -132,7 +144,13 @@ export function CampaignTimeline() {
   const editingOverlay = mode === "manual" && kind === "finish" && !reviewing && selected.includes(active);
   const overlayPost = editingOverlay && displayed ? { ...displayed, overlay_headline: overlayHeadline, overlay_text: overlayHeadline, has_overlay: Boolean(overlayHeadline.trim()) } : displayed;
   const footage = kind === "finish" && !reviewing && selected.includes(active) ? assets.find(a => a.id === (assetId || current?.video_raw_asset_id))?.url : undefined;
-  const mayCreate = (!videoKind || kind === "video" || mode !== "timed" || lines.every(line => line.trim())) && (kind !== "layout" || layoutAvailable) && (!videoKind || selected.length === 1) && ((kind !== "finish" && kind !== "video_edit") || Boolean(assetId || current?.video_raw_asset_id || current?.video_asset_id)) && selected.length > 0 && !changing && !reviewing && (
+  const originals = assets.filter(a => ["upload","site","url"].includes(a.source));
+  const original = originals.find(a => a.id === (originalId ?? current?.video_raw_asset_id ?? current?.image_asset_id));
+  const polishing = kind === "polish" && !reviewing && selected.includes(active);
+  const rawPreview = polishing && originalId ? original : undefined;
+  const cleanPhoto = displayed?.creative_direction?.caption_only && !displayed.has_overlay && !displayed.video_url ? displayed.image_url : undefined;
+  const mayCreate = kind === "polish" ? Boolean(polishing && original && selected.length === 1 && !changing)
+    : (!videoKind || kind === "video" || mode !== "timed" || lines.every(line => line.trim())) && (kind !== "layout" || layoutAvailable) && (!videoKind || selected.length === 1) && ((kind !== "finish" && kind !== "video_edit") || Boolean(assetId || current?.video_raw_asset_id || current?.video_asset_id)) && selected.length > 0 && !changing && !reviewing && (
     (kind === "layout" && layoutAvailable) || kind === "finish" || (kind === "text" ? Boolean(instruction.trim()) : kind === "image" ?
       Boolean(allowance?.images.generation_available && selected.length <= allowance.images.remaining) :
       Boolean(allowance?.videos.generation_available && allowance.videos.remaining > 0 && (kind !== "video_edit" || instruction.trim()))));
@@ -149,22 +167,41 @@ export function CampaignTimeline() {
   function resetFinish() {
     setTitles(undefined); setTitleMode(undefined); setTitleStyle(undefined); setMusic(undefined);
   }
+  function pickOriginal(id?: number) {
+    setCaptionOnly(false); setOriginalId(id); setClipStart(0); setClipEnd(undefined); setUploadError("");
+  }
+  async function uploadOriginal(file?: File) {
+    if (!file || changing) return;
+    setUploading(true); setUploadError("");
+    try {
+      const {asset} = await endpoints.uploadAsset(file);
+      setAssets(list => [asset, ...list.filter(item => item.id !== asset.id)]);
+      pickOriginal(asset.id);
+    } catch (err) {
+      setUploadError(err instanceof Error ? err.message : t("לא הצלחנו להעלות את הקובץ. נסו שוב."));
+    } finally { setUploading(false); }
+  }
   function choose(post: RoadmapPost) {
+    if (uploading) return;
+    pickOriginal();
+    if (active !== post.uid) setInstruction("");
     resetFinish();
     if (!post.uid) return;
     setActive(post.uid); setShowOriginal(false); setAssetId(undefined); setStart(post.video_finish?.start ?? 0); setEnd(post.video_finish?.end ?? undefined); setOverlayHeadline(post.overlay_headline || post.overlay_text || "");
     requestAnimationFrame(() => panel.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
     if (protectedPost(post)) return;
     if (reviewing || changing) return;
-    if (!supportsLayout(post) && kind === "layout") setKind("text");
+    if (active !== post.uid) setKind("polish");
     setSelected(old => old.includes(post.uid!) ? old.filter(uid => uid !== post.uid) : old.length < 3 ? [...old, post.uid!] : old);
   }
   async function create() {
     setBusy(true); setError("");
     try {
-      const key = JSON.stringify({ selected, kind, instruction, assetId, start, end, overlayHeadline, mode, lines, treatment, seconds, soundtrack });
+      const key = JSON.stringify({ selected, kind, instruction, original: original?.id, captionOnly, clipStart, clipEnd, assetId, start, end, overlayHeadline, mode, lines, treatment, seconds, soundtrack });
       if (submission.current?.key !== key) {
-        const options: VideoOptions = videoKind ? {
+        const options: VideoOptions = kind === "polish" ? {
+          asset_id: original?.id, caption_only: captionOnly, ...(!captionOnly && original?.kind === "video" ? {start:clipStart, end:clipEnd} : {}),
+        } : videoKind ? {
           ...(kind === "video" ? { seconds, directed: mode === "timed" } : { asset_id: assetId, start, end }),
           music: soundtrack, title_style: treatment,
           ...(mode === "timed" && kind !== "video" ? { titles: lines } : {}),
@@ -185,21 +222,22 @@ export function CampaignTimeline() {
     try {
       const result = await campaignEndpoints.choose(row.id, action);
       if (result.strategy) setStrategy(previous=>({ ...result.strategy!, campaign_brief: previous?.campaign_brief }));
-      endpoints.assets().then(r => setAssets(r.assets.filter(a => a.kind === "video" && !a.url.endsWith(".svg")))).catch(() => {});
+      endpoints.assets().then(r => setAssets(r.assets.filter(a => !a.url.endsWith(".svg")))).catch(() => {});
       setHistory(old => old.map(r => r.id === row.id ? result.revision : r));
-      setRevision(null); setSelected([]); setActive(""); setShowOriginal(false); submission.current = null;
+      setRevision(null); setSelected([]); setActive(""); pickOriginal(); setInstruction(""); setKind("polish"); setShowOriginal(false); submission.current = null;
     } catch (e) { setError(e instanceof Error ? e.message : "לא הצלחנו לשמור. נסו שוב."); }
     finally { setBusy(false); }
   }
   async function download() {
     if (!displayed) return;
-    if (displayed.video_url) {
+    const downloadUrl = displayed.video_url || cleanPhoto;
+    if (downloadUrl) {
       setBusy(true); setError("");
       try {
-        const response = await fetch(displayed.video_url, { credentials: "include" });
+        const response = await fetch(downloadUrl, { credentials: "include" });
         if (!response.ok) throw new Error();
         const url = URL.createObjectURL(await response.blob());
-        const link = document.createElement("a"); link.href = url; link.download = "campaign-reel.mp4"; link.click();
+        const link = document.createElement("a"); link.href = url; link.download = downloadUrl.split("/").pop() || "campaign"; link.click();
         window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       } catch { setError("לא הצלחנו להוריד את הסרטון. נסו שוב."); }
       finally { setBusy(false); }
@@ -261,21 +299,25 @@ export function CampaignTimeline() {
       {displayed && current && postWeek(current)===visibleWeek ? <section ref={panel} className={styles.studio} aria-label={t("הגרסה החדשה")}>
         <header className={styles.studioHeading}><h2 dir="auto">{displayed.title}</h2><Link href={`/posts?post=${currentIndex}&from=campaign&week=${visibleWeek}`}>{t("לבדיקה ולאישור בעורך")}</Link></header>
         <div className={styles.previewColumn}>
-          <div className={styles.preview}><ArtworkResult scope={`${active}:${showOriginal ? "original" : "result"}`} source={footage || displayed.video_url || displayed.image_url || ""} pending={revision?.state === "working" && revision.items.some(item => item.uid === active) && ["image", "video", "video_edit", "finish"].includes(revision.kind)} label={t("מכינים את הגרסה החדשה…")}>{footage && editingOverlay && overlayPost ? <CampaignVideoPreview url={footage} post={overlayPost} dna={dna} brand={strategy?.brand_language || undefined} businessName={strategy?.business_name || ""} /> : footage || displayed.video_url ? <video src={footage || displayed.video_url} controls playsInline preload="metadata" aria-label={displayed.title} /> : <CardStage post={displayed} brand={strategy?.brand_language} dna={dna} businessName={strategy?.business_name || ""} canvasRef={canvas} photoSizes="400px" />}</ArtworkResult></div>
+          <div className={styles.preview}><ArtworkResult scope={`${active}:${showOriginal ? "original" : "result"}`} source={rawPreview?.url || footage || displayed.video_url || displayed.image_url || ""} pending={revision?.state === "working" && revision.items.some(item => item.uid === active) && ["polish", "image", "video", "video_edit", "finish"].includes(revision.kind)} label={t("מכינים את הגרסה החדשה…")}>{rawPreview ? rawPreview.kind === "video"
+            ? <video src={rawPreview.url} controls playsInline preload="metadata" aria-label={t("הסרטון שלכם")} />
+            : <Image unoptimized width={600} height={600} className={styles.originalPreview} src={rawPreview.url} alt={rawPreview.description || t("התמונה שלכם")} />
+            : cleanPhoto ? <Image unoptimized width={600} height={600} className={styles.originalPreview} src={cleanPhoto} alt={displayed.title}/>
+            : footage && editingOverlay && overlayPost ? <CampaignVideoPreview url={footage} post={overlayPost} dna={dna} brand={strategy?.brand_language || undefined} businessName={strategy?.business_name || ""} /> : footage || displayed.video_url ? <video src={footage || displayed.video_url} controls playsInline preload="metadata" aria-label={displayed.title} /> : <CardStage post={displayed} brand={strategy?.brand_language} dna={dna} businessName={strategy?.business_name || ""} canvasRef={canvas} photoSizes="400px" />}</ArtworkResult></div>
           <div className={styles.exportOverlay} aria-hidden="true"><CampaignVideoOverlay ref={overlay} post={overlayPost || displayed} dna={dna} brand={strategy?.brand_language || undefined} businessName={strategy?.business_name || ""} /></div>
           {proposed && reviewing ? <div className={styles.compare}><button aria-pressed={!showOriginal} onClick={() => setShowOriginal(false)}>{t("הגרסה החדשה")}</button><button aria-pressed={showOriginal} onClick={() => setShowOriginal(true)}>{t("הגרסה הקודמת")}</button></div> : null}
-          {displayed.creative_direction && <details className={styles.storyboard}>
+          {!rawPreview && displayed.creative_direction && <details className={styles.storyboard} open={reviewing && revision?.kind === "polish" && !showOriginal}>
             <summary>{t("הרעיון מאחורי הפוסט")}</summary>
             <p dir="auto">{displayed.creative_concept}</p>
             <p dir="auto">{displayed.creative_direction.platform_treatment}</p>
             {displayed.creative_direction.shots?.map(shot => <p key={shot.start} dir="auto"><bdi dir="ltr">{shot.start}–{t("{arg_0} שניות", {arg_0:shot.end})}</bdi> · {shot.action}</p>)}
           </details>}
-          <p className={styles.caption} dir="auto">{displayed.caption}</p>
-          <button disabled={busy} onClick={() => void download()} className={styles.textAction}>{t("להוריד את הפוסט")}</button>
+          {!rawPreview && <p className={styles.caption} dir="auto">{displayed.caption}</p>}
+          {!rawPreview && <button disabled={busy} onClick={() => void download()} className={styles.textAction}>{t("להוריד את הפוסט")}</button>}
         </div>
         <div className={styles.controls}>
           <CampaignBrief post={current} audience={current.audience_name || ""} dna={dna} />
-          {changing ? <p role="status">{t("מכינים את הגרסה החדשה…")}</p> : reviewing && revision ? <div className={styles.decision}>
+          {changing ? <p role="status">{uploading ? t("מעלים את הקובץ…") : t("מכינים את הגרסה החדשה…")}</p> : reviewing && revision ? <div className={styles.decision}>
             <h2>{t("איך נראית הגרסה החדשה?")}</h2>
             <p>{t("עברו על הפוסטים שבחרתם לפני השמירה.")}</p>
             {revision.items.map(i => <button key={i.uid} aria-pressed={active === i.uid} onClick={() => showRevisionItem(i.uid)}>{i.original.title}{i.error ? ` · ${t(i.error)}` : ""}</button>)}
@@ -283,24 +325,55 @@ export function CampaignTimeline() {
             {revision.items.some(i => i.state === "ready") ? <button disabled={busy} className={styles.primary} onClick={() => void decide(revision, "keep")}>{t(revision.state === "ready" ? "לשמור את הגרסה החדשה" : "לשמור רק את הגרסאות שהושלמו")}</button> : null}
             <button disabled={busy} className={styles.textAction} onClick={() => void decide(revision, "discard")}>{t("להשאיר את הגרסה הקודמת")}</button>
           </div> : protectedPost(current) ? <Link href={`/posts?post=${currentIndex}&from=campaign&week=${visibleWeek}`} className={styles.textAction}>{t("לצפות בפוסט שאושר")}</Link> : <form className={styles.form} onSubmit={e => { e.preventDefault(); if (mayCreate) void create(); }}>
-            <CampaignDirection post={current} onUse={value=>{setKind("text");setSelected([active]);setInstruction(value);}} />
+            {kind === "text" && <CampaignDirection post={current} onUse={value=>{setSelected([active]);setInstruction(value);}} />}
             <h2>{t("מה תרצו לשנות?")}</h2>
             <div className={styles.choices}>
-              {([ ["text", "הנוסח"], ...(layoutAvailable ? [["layout", "העיצוב"] as const] : []), ["image", "התמונה"], ["video", "סרטון"] ] as const).map(([value,label]) => <button key={value} type="button" aria-pressed={value==="video" ? videoKind : kind === value} onClick={() => { resetFinish(); setKind(value); }}>{t(label)}</button>)}
+              {([ ["polish", t("הצילום שלי")], ["text", t("הנוסח")], ...(layoutAvailable ? [["layout", t("העיצוב")] as const] : []),
+                  ["finish", t("עריכת וידאו")] ] as const).map(([value,label]) =>
+                <button key={value} type="button" aria-pressed={kind===value} onClick={() => {resetFinish(); setKind(value);}}>{label}</button>)}
             </div>
-            {videoKind ? <div className={styles.videoModes} role="group" aria-label={t("העבודה על הסרטון")}>
-              {([ ["video","ליצור סרטון"], ["finish","לערוך סרטון קיים"], ...(current.video_url ? [["video_edit","לשנות את התוכן בסרטון"] as const] : []) ] as const).map(([value,label])=><button key={value} type="button" aria-pressed={kind===value} onClick={()=>{resetFinish();setKind(value);}}>{t(label)}</button>)}
-            </div> : null}
+            {kind === "polish" && <div className={`${styles.originals} ${styles.videoOptions}`}>
+              <p>{t("נבנה את הפוסט סביב מה שצילמתם. נציע נוסח וכיתוב שמתאימים לקהל ולמטרה, ונשמור על הצילום המקורי.")}</p>
+              {selected.length > 1 ? <button type="button" className={styles.textAction} onClick={()=>setSelected([active])}>{t("לערוך רק את הפוסט הזה")}</button> : <>
+                <input ref={upload} hidden type="file" accept="image/jpeg,image/webp,image/png,image/gif,image/avif,video/mp4,video/quicktime,video/webm"
+                  onChange={event => {const file=event.target.files?.[0];event.target.value="";void uploadOriginal(file);}}/>
+                <button type="button" className={styles.addOriginal} disabled={uploading} onClick={()=>upload.current?.click()}>
+                  {uploading ? t("מעלים את הקובץ…") : t("להעלות תמונה או סרטון")}</button>
+                {uploadError && <p role="alert" className={styles.error}>{uploadError}</p>}
+                {originals.length > 0 && <><span>{t("או לבחור מהספרייה")}</span>
+                  <div className={styles.originalStrip}>
+                    {originals.map((asset,i) => <button type="button" key={asset.id} aria-pressed={asset.id === original?.id}
+                      aria-label={asset.description || t("קובץ {arg_0}",{arg_0:i+1})} onClick={()=>pickOriginal(asset.id)}>
+                      {asset.kind==="video" ? <><video preload="metadata" muted playsInline src={asset.url+"#t=0.1"}/><span aria-hidden>▶</span></> : <Image unoptimized width={74} height={84} loading="lazy" src={asset.url} alt=""/>}
+                    </button>)}
+                  </div></>}
+                {original && <label className={styles.captionOnly}><input type="checkbox" checked={captionOnly} onChange={e=>setCaptionOnly(e.target.checked)}/>{t("רק לכתוב את הפוסט, בלי לשנות את הקובץ")}</label>}
+                {!original && current.photo_hint_he && locale === "he" && <p dir="auto"><strong>{t("מה כדאי לצלם?")}</strong> {current.photo_hint_he}</p>}
+                {!captionOnly && original?.kind === "video" && <><p>{t("בחרו קטע של עד 30 שניות. הקול המקורי יישאר בסרטון.")}</p>
+                  <div className={styles.trim}><label>{t("התחלה בשניות")}<input type="number" min={0} step="any" max={180} value={clipStart} onChange={e => setClipStart(Number(e.target.value))}/></label>
+                  <label>{t("סיום בשניות")}<input type="number" min={0.5} step="any" max={Math.min(180,clipStart+30)} value={clipEnd ?? ""} placeholder={String(clipStart+30)} onChange={e=>setClipEnd(e.target.value ? Number(e.target.value) : undefined)}/></label></div></>}
+              </>}
+            </div>}
+            <details className={styles.moreMedia} onToggle={event => {
+              if (!event.currentTarget.open && ["image","video","video_edit"].includes(kind)) setKind("polish");
+            }}>
+              <summary>{t("יצירת תמונה או סרטון ב-AI")}</summary>
+              <div className={styles.videoModes}>
+                <button type="button" aria-pressed={kind==="image"} onClick={()=>setKind("image")}>{t("תמונה חדשה")}</button>
+                <button type="button" aria-pressed={kind==="video"} onClick={()=>{resetFinish();setKind("video");}}>{t("סרטון חדש")}</button>
+                {current.video_url && <button type="button" aria-pressed={kind==="video_edit"} onClick={()=>{resetFinish();setKind("video_edit");}}>{t("לשנות את התוכן בסרטון")}</button>}
+              </div>
+            </details>
             {videoKind && kind !== "finish" && !allowance?.videos.generation_available ? <p className={styles.quote}>{t("יצירת סרטון חדש לא זמינה כרגע. אפשר לערוך סרטון מהספרייה ללא עלות.")}</p> : null}
             {videoKind && selected.length > 1 ? <p>{t("כדי להכין סרטון, בחרו פוסט אחד.")}</p> : null}
             {kind === "finish" || kind === "video_edit" ? <div className={styles.videoOptions}>
               <label htmlFor="campaign-video">{t("בחירת סרטון")}</label><select id="campaign-video" value={assetId || ""} onChange={e => {resetFinish();setAssetId(Number(e.target.value) || undefined);setStart(0);setEnd(undefined);}}>
                 <option value="">{t(current.video_asset_id ? "הסרטון של הפוסט" : "לבחור סרטון מהספרייה")}</option>
-                {assets.map(a => <option key={a.id} value={a.id}>{a.description || t("סרטון {arg_0}", { arg_0: a.id })}</option>)}
+                {assets.filter(a=>a.kind==="video").map(a => <option key={a.id} value={a.id}>{a.description || t("סרטון {arg_0}", { arg_0: a.id })}</option>)}
               </select>
               {kind === "finish" && mode === "manual" ? <><label htmlFor="campaign-overlay">{t("הכיתוב על הסרטון")}</label><input id="campaign-overlay" value={overlayHeadline} onChange={e => setOverlayHeadline(e.target.value)} maxLength={90} placeholder={t("אפשר להשאיר בלי כיתוב")} /></> : null}
-              <div className={styles.trim}><label>{t("התחלה בשניות")}<input type="number" min={0} max={180} step={0.5} value={start} onChange={e => setStart(Number(e.target.value))} /></label>
-              <label>{t("סיום בשניות")}<input type="number" min={0.5} max={180} step={0.5} value={end ?? ""} placeholder={kind === "video_edit" ? "5" : "30"} onChange={e => setEnd(e.target.value ? Number(e.target.value) : undefined)} /></label></div>
+              <div className={styles.trim}><label>{t("התחלה בשניות")}<input type="number" min={0} max={180} step="any" value={start} onChange={e => setStart(Number(e.target.value))} /></label>
+              <label>{t("סיום בשניות")}<input type="number" min={0.5} max={180} step="any" value={end ?? ""} placeholder={kind === "video_edit" ? "5" : "30"} onChange={e => setEnd(e.target.value ? Number(e.target.value) : undefined)} /></label></div>
               <Link href="/assets" className={styles.textAction}>{t("להעלות סרטון משלכם")}</Link>
             </div> : null}
             {videoKind ? <div className={styles.videoOptions}>
@@ -334,16 +407,16 @@ export function CampaignTimeline() {
                 </select>
               </label>
             </div> : null}
-            {kind !== "layout" && kind !== "finish" ? <><label htmlFor="campaign-instruction">{t("כתבו לנו במילים שלכם")}</label><textarea id="campaign-instruction" value={instruction} onChange={e => setInstruction(e.target.value)} maxLength={200} placeholder={t("למשל, פחות רשמי ולשים את המוצר במרכז")} />
+            {kind !== "layout" && kind !== "finish" ? <><label htmlFor="campaign-instruction">{t("כתבו לנו במילים שלכם")}</label><textarea id="campaign-instruction" value={instruction} onChange={e => setInstruction(e.target.value)} maxLength={200} placeholder={kind==="polish" ? t("מה חשוב שיבחינו בו בצילום? (לא חובה)") : t("למשל, פחות רשמי ולשים את המוצר במרכז")} />
             {kind === "text" ? <div className={styles.suggestions}>{["קצר יותר", "יותר חם", "עם שאלה ללקוחות"].map(label => <button key={label} type="button" onClick={() => setInstruction(label)}>{t(label)}</button>)}</div> : null}</> : kind === "layout" ? <p>{t("ננסה קומפוזיציה אחרת בסגנון של העסק, עם אותה תמונה.")}</p> : null}
-            <p className={styles.quote}>{kind === "finish" ? t("חיתוך הסרטון והוספת הכיתוב בסגנון שלכם לא משתמשים במכסת היצירה.") : kind === "video" ? t("סרטון אחד מהמכסה. אפשר לשנות כיתובים ומוזיקה אחר כך ללא עלות.") : kind === "video_edit" ? t("סרטון אחד מהמכסה · קטע של עד 5 שניות") : kind === "image" ? t("עד {arg_0} תמונות מהמכסה ל־{arg_1} פוסטים", { arg_0: selected.length, arg_1: selected.length }) : t("השינוי הזה לא משתמש במכסת התמונות והסרטונים.")}</p>
-            <button type="submit" className={styles.primary} disabled={!mayCreate}>{t("להכין גרסה חדשה")}</button>
+            <p className={styles.quote}>{kind === "polish" ? t("ננתח את התמונה או שלושה פריימים מהסרטון בעזרת AI. העריכה לא מנצלת את מכסת התמונות והסרטונים.") : kind === "finish" ? t("חיתוך הסרטון והוספת הכיתוב בסגנון שלכם לא משתמשים במכסת היצירה.") : kind === "video" ? t("סרטון אחד מהמכסה. אפשר לשנות כיתובים ומוזיקה אחר כך ללא עלות.") : kind === "video_edit" ? t("סרטון אחד מהמכסה · קטע של עד 5 שניות") : kind === "image" ? t("עד {arg_0} תמונות מהמכסה ל־{arg_1} פוסטים", { arg_0: selected.length, arg_1: selected.length }) : t("השינוי הזה לא משתמש במכסת התמונות והסרטונים.")}</p>
+            <button type="submit" className={styles.primary} disabled={!mayCreate}>{kind==="polish" ? t("להציע עריכה לצילום שלי") : t("להכין גרסה חדשה")}</button>
             {(kind === "video" || kind === "video_edit") && !allowance?.videos.generation_available ? <button type="button" className={styles.textAction} onClick={() => {resetFinish(); setKind("finish");}}>{t("להשתמש בסרטון שכבר יש לכם")}</button> : null}
             {kind === "image" && !allowance?.images.generation_available ? <Link href="/assets" className={styles.textAction}>{t("לבחור תמונה שכבר יש לכם")}</Link> : null}
           </form>}
-          {history.some(r => r.state === "kept") ? <div className={styles.history}><h2>{t("גרסאות ששמרתם")}</h2>{history.filter(r => r.state === "kept").map(r => <div key={r.id}><span dir="auto">{r.instruction || t(REVISION_LABEL[r.kind])}</span><button disabled={busy || changing || reviewing} onClick={() => void decide(r, "undo")}>{t("לחזור לגרסה הקודמת")}</button></div>)}</div> : null}
         </div>
       </section> : null}
+      {history.some(r => r.state === "kept") ? <div className={styles.history}><h2>{t("גרסאות ששמרתם")}</h2>{history.filter(r => r.state === "kept").map(r => <div key={r.id}><span dir="auto">{r.items.map(i => i.original.title).join(" · ")} — {r.instruction || t(REVISION_LABEL[r.kind])}</span><button disabled={busy || changing || reviewing} onClick={() => void decide(r, "undo")}>{t("לחזור לגרסה הקודמת")}</button></div>)}</div> : null}
     </> : null}
   </div>;
 }

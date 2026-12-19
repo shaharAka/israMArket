@@ -92,7 +92,7 @@ class Settings(BaseSettings):
     # Prefer the business's OWN scraped photographs over a generated one. Photoreal
     # generated images of a product the business never shot are the exact case that
     # triggers "is this real?" suspicion, and suspicion taxes the real photos too.
-    # Generation stays as the fallback when no usable photo is found.
+    # A missing match leaves room for an upload. Generation is explicit.
     real_photo_first: bool = True
     # Prepare the images of a month's new posts once, in the background, when the server
     # finishes writing them (services/image_jobs.py). Opening a page never starts it.

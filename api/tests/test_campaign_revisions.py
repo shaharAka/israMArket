@@ -56,6 +56,136 @@ class CampaignTest(unittest.TestCase):
         posts = self.posts(); next(p for p in posts if p["uid"] == uid).update(kw)
         self.plan.roadmap_json = dumps({"roadmap": {"posts": posts}}); self.db.commit()
 
+    def original_upload(self, clip=None):
+        import io
+        from PIL import Image
+        self.producer.stop()
+        for module in ("assets", "campaign_video"):
+            self.enterContext(mock.patch(f"app.services.{module}.media_root", return_value=Path(self.tmp.name)))
+        self.change("one", content_language="he", channel="instagram",
+                    outlet_captions={"instagram":"ישן", "facebook":"פייסבוק"})
+        buffer = io.BytesIO()
+        Image.new("RGB", (1250, 800), "green").save(buffer, "PNG")
+        file = ("clip.mp4", clip, "video/mp4") if clip else ("mine.png", buffer.getvalue(), "image/png")
+        result = self.client.post("/assets/upload", files={"file":file})
+        self.assertEqual(result.status_code, 200, result.text)
+        asset = self.db.get(Asset, result.json()["asset"]["id"])
+        path = Path(self.tmp.name)/str(self.biz.id)/asset.filename
+        self.assertEqual(path.read_bytes(), file[1])
+        self.reserve = self.enterContext(mock.patch("app.services.media_allowances.reserve", side_effect=AssertionError))
+        self.director = self.enterContext(mock.patch("app.services.gemini.strategy_json"))
+        self.response = dict(fits=True, observation="עלה ירוק", rationale="מתחילים בפרט שנראה בצילום",
+                             caption="עלה ירוק לקראת האביב", headline="צבע של אביב", placement="top",
+                             titles=["ירוק טרי", "צבע של אביב", "להזמין"] if clip else [], title_style="clean")
+        self.director.return_value = dumps(self.response)
+        return asset, path
+
+    def polish(self, asset, expected="ready", **options):
+        before = self.posts()
+        result = self.create(kind="polish", instruction="", options={"asset_id":asset.id, **options})
+        self.assertEqual(result.status_code, 202, result.text)
+        url = "/campaign/revisions/" + result.json()["id"]
+        row = self.client.get(url).json()
+        self.assertEqual(row["state"], expected, row)
+        self.assertEqual(self.posts(), before)
+        self.reserve.assert_not_called()
+        if expected == "failed":
+            return
+        self.assertEqual(self.client.post(url+"/keep").status_code, 200)
+        after = self.posts()[0]
+        self.assertEqual(after["caption"], "עלה ירוק לקראת האביב\n\nלהזמין")
+        self.assertEqual(after["outlet_captions"], {"facebook":"פייסבוק"})
+        self.assertEqual(after["creative_direction"]["asset_ids"], [asset.id])
+        self.assertEqual(self.client.post(url+"/undo").status_code, 200)
+        self.assertEqual(self.posts()[0]["caption"], before[0]["caption"])
+        return after
+
+    def test_photo_polish_uses_original_bytes_and_only_a_small_vision_copy(self):
+        import io
+        from PIL import Image
+        asset, path = self.original_upload()
+        original = path.read_bytes()
+        after = self.polish(asset)
+        self.assertEqual(after["image_asset_id"], asset.id)
+        self.assertFalse(after["image_edited"])
+        self.assertEqual(after["overlay_headline"], self.response["headline"])
+        self.assertEqual(path.read_bytes(), original)
+        frame, = self.director.call_args.kwargs["images"]
+        with Image.open(io.BytesIO(frame[0])) as image:
+            self.assertEqual(max(image.size), 960)
+
+    def test_clip_polish_samples_only_frames_and_keeps_original_with_audio(self):
+        from test_campaign_video import VideoTest
+        from app.services import campaign_video
+        VideoTest.setUpClass()
+        if not VideoTest.audio_clip:
+            self.skipTest("ffmpeg unavailable")
+        asset, path = self.original_upload(VideoTest.audio_clip)
+        after = self.polish(asset, start=.2, end=1.8)
+        frames = self.director.call_args.kwargs["images"]
+        self.assertEqual([mime for _,mime in frames], ["image/jpeg"] * 3)
+        self.assertEqual(after["video_raw_asset_id"], asset.id)
+        self.assertEqual(after["video_finish"]["titles"], self.response["titles"])
+        self.assertEqual(path.read_bytes(), VideoTest.audio_clip)
+        saved = self.db.get(Asset, after["video_asset_id"])
+        self.assertEqual(saved.source, "processed")
+        output = path.parent/saved.filename
+        self.assertAlmostEqual(campaign_video.probe(output)[0], 1.6, delta=.1)
+        import subprocess
+        self.assertIn(b"audio", subprocess.check_output(["ffprobe","-v","error","-show_streams",str(output)]))
+
+    def test_caption_only_keeps_the_uploaded_clip_without_rendering(self):
+        from test_campaign_video import VideoTest
+        VideoTest.setUpClass()
+        if not VideoTest.clip:
+            self.skipTest("ffmpeg unavailable")
+        asset, _ = self.original_upload(VideoTest.clip)
+        with mock.patch("app.services.campaign_video.finish_bytes") as finish:
+            after = self.polish(asset, caption_only=True)
+        self.assertEqual(after["video_asset_id"], asset.id)
+        self.assertNotIn("video_finish", after)
+        finish.assert_not_called()
+
+    def test_director_can_leave_a_busy_clip_clear_of_titles(self):
+        from test_campaign_video import VideoTest
+        VideoTest.setUpClass()
+        if not VideoTest.clip:
+            self.skipTest("ffmpeg unavailable")
+        asset, _ = self.original_upload(VideoTest.clip)
+        self.director.return_value = dumps({**self.response, "titles":[]})
+        after = self.polish(asset)
+        self.assertEqual(after["video_asset_id"], asset.id)
+        self.assertNotIn("video_finish", after)
+
+    def test_deleted_source_prevents_keeping_a_stale_proposal(self):
+        asset, path = self.original_upload()
+        rid = self.create(kind="polish", options={"asset_id":asset.id}).json()["id"]
+        path.unlink()
+        self.assertEqual(self.client.post(f"/campaign/revisions/{rid}/keep").status_code, 422)
+        self.assertEqual(self.posts()[0]["caption"], "הנוסח הקודם")
+
+    def test_polish_rejects_unrelated_material_without_filling_in_a_replacement(self):
+        asset, _ = self.original_upload()
+        self.director.return_value = dumps({**self.response, "fits":False})
+        self.polish(asset, "failed")
+
+    def test_polish_rejects_invented_offers(self):
+        asset, _ = self.original_upload()
+        self.director.return_value = dumps({**self.response, "headline":"75% הנחה"})
+        self.polish(asset, "failed")
+
+    def test_polish_needs_an_available_owner_original(self):
+        asset, path = self.original_upload()
+        asset.source = "generated"
+        self.db.commit()
+        self.assertEqual(self.create(kind="polish",options={"asset_id":asset.id}).status_code,404)
+        asset.source = "upload"
+        self.db.commit()
+        path.unlink()
+        self.assertEqual(self.create(kind="polish",options={"asset_id":asset.id}).status_code,422)
+        self.director.assert_not_called()
+        self.reserve.assert_not_called()
+
     def test_no_layout_job_for_plain_photography_or_burned_video(self):
         for change in ({"has_overlay": False}, {"has_overlay": True, "design": {"text_mode": "photo_only"}},
                        {"has_overlay": True, "design": {}, "video_url": "/media/1/clip.mp4"}):
@@ -266,6 +396,7 @@ class CampaignTest(unittest.TestCase):
         allowance = {"videos": {"generation_available": True, "remaining": 2}}
         self.producer.stop()
         with mock.patch.object(revisions.media_allowances, "status", return_value=allowance), \
+             mock.patch.object(revisions.design_dna, "dna_for_posts", return_value={"compositions":["full_bleed"]}), \
              mock.patch("app.services.designer.strategy_json", return_value=dumps(creative(duration=15))), \
              mock.patch.object(video, "generate", side_effect=HTTPException(502, "stub")) as paid:
             self.assertEqual(self.create(kind="video", options={"seconds": 16}).status_code, 422)

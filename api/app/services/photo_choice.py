@@ -184,7 +184,7 @@ def gather(db, business, scraped: dict, *, site_photos: list[dict] | None = None
             .all()
         )
         for asset in assets:
-            if asset.mime not in MODEL_MIMES:
+            if asset.source in {"generated", "processed"} or asset.mime not in MODEL_MIMES:
                 continue
             tags = " ".join(loads(asset.tags_json, []) or [])
             out.append(

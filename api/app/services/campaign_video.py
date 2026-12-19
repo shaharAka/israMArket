@@ -24,7 +24,7 @@ from sqlalchemy import text
 from app.config import get_settings
 from app.models import Asset, Business, CampaignRevision
 from app.services import media_allowances, muse_video
-from app.services.assets import store_asset_bytes, filename_for
+from app.services.assets import MAX_UPLOAD_BYTES, store_asset_bytes, filename_for
 from app.services.images import media_root, image_public_url, read_stored_bytes
 
 # Allowlisted models: (longest clip in seconds, US$ per 1M video output tokens). Lengths
@@ -104,7 +104,7 @@ def own_asset(db, business, asset_id, kind="video"):
         raise HTTPException(404, "לא מצאנו את הקובץ הזה בחשבון שלכם.")
     folder = (media_root() / str(business.id)).resolve()
     path = (folder / asset.filename).resolve()
-    if path.parent != folder or not path.is_file() or path.stat().st_size > MAX_BYTES:
+    if path.parent != folder or not path.is_file() or path.stat().st_size > MAX_UPLOAD_BYTES:
         raise HTTPException(422, "הקובץ לא זמין לעריכה. העלו אותו שוב.")
     return asset, path
 
@@ -112,7 +112,7 @@ def own_asset(db, business, asset_id, kind="video"):
 def finish_bytes(data, *, start=0.0, end=None, overlay=None, max_duration=30.0, mute=False, audio_source=None, provider_download=False, titles=None, music=None, colors=None, brand="", title_style="clean"):
     if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
         raise HTTPException(503, "עריכת הסרטונים לא זמינה כרגע. הסרטון המקורי נשאר שמור.")
-    if not data or len(data) > (muse_video.DOWNLOAD_LIMIT if provider_download else MAX_BYTES):
+    if not data or len(data) > (muse_video.DOWNLOAD_LIMIT if provider_download else MAX_UPLOAD_BYTES):
         raise HTTPException(422, "בחרו סרטון קצר יותר לעריכה.")
     with tempfile.TemporaryDirectory(prefix="isramarket-video-") as tmp:
         root = Path(tmp); source = root / "source.mp4"; output = root / "finished.mp4"

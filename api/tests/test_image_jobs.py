@@ -241,6 +241,14 @@ class ImageJobTestCase(unittest.TestCase):
             db.close()
 
 
+def explicit_generation_batch():
+    """Exercise provider queue mechanics with explicitly requested images."""
+    build = image_jobs.build_items
+    def items(strategy):
+        return [dict(item, preference="ai", allow_generation=True) for item in build(strategy)]
+    return mock.patch.object(image_jobs, "build_items", side_effect=items)
+
+
 class PageOpenTest(ImageJobTestCase):
     def test_opening_posts_twice_spends_nothing_extra(self):
         self.month([month_post(n) for n in range(3)])
@@ -254,8 +262,8 @@ class PageOpenTest(ImageJobTestCase):
 
             # The month's posts were written: the server prepares their images, once.
             self.after_build()
-            self.assertEqual(fake.calls, 3)
-            self.assertTrue(all(post["image_url"] and post["image_job_at"] for post in self.stored()))
+            self.assertEqual(fake.calls, 0)
+            self.assertTrue(all(not post["image_url"] and post["image_job_at"] for post in self.stored()))
 
             for _ in range(2):
                 status = self.open_posts_page()
@@ -265,14 +273,14 @@ class PageOpenTest(ImageJobTestCase):
                 response = self.client.post("/strategy/posts/images")
                 self.assertEqual(response.status_code, 200, response.text)
             self.after_build()
-        self.assertEqual(fake.calls, 3)
-        self.assertEqual(len(self.usage()), 3)
+        self.assertEqual(fake.calls, 0)
+        self.assertEqual(len(self.usage()), 0)
 
     def test_a_failed_image_is_not_paid_for_again_by_itself(self):
         self.month([month_post(0)])
         refused = mock.patch.object(muse_image, "generate",
                                     side_effect=muse_image.MuseRefused("400", code="content_policy_violation"))
-        with refused as muse, mock.patch.object(image_routing, "generate_image", side_effect=RuntimeError("503")) as nb2:
+        with explicit_generation_batch(), refused as muse, mock.patch.object(image_routing, "generate_image", side_effect=RuntimeError("503")) as nb2:
             self.after_build()
             status = self.open_posts_page()
             self.assertEqual((status["failed"], status["items"][0]["state"]), (1, "error"))
@@ -309,18 +317,23 @@ class PageOpenTest(ImageJobTestCase):
             week_one = self.stored()
             photo_posts = [post for post in week_one if post.get("image_job_at")]
             self.assertTrue(photo_posts)
-            self.assertEqual(fake.calls, len(photo_posts))
-            self.assertTrue(all(post["image_url"] for post in photo_posts))
+            self.assertEqual(fake.calls, 0)
+            self.assertTrue(all(not post["image_url"] for post in photo_posts))
             for _ in range(2):
                 self.open_posts_page()
-            self.assertEqual(fake.calls, len(photo_posts))
+            self.assertEqual(fake.calls, 0)
             # The next week's posts get theirs; week 1's are not made again.
             self.client.post("/onboarding/posts/start", json={"week": 2})
             new = [post for post in self.stored()[len(week_one):] if post.get("image_job_at")]
-            self.assertEqual(fake.calls, len(photo_posts) + len(new))
+            self.assertTrue(new)
+            self.assertEqual(fake.calls, 0)
 
 
 class OneJobTest(ImageJobTestCase):
+    def setUp(self):
+        super().setUp()
+        self.enterContext(explicit_generation_batch())
+
     def test_two_concurrent_image_requests_for_one_business_run_one_job(self):
         self.month([month_post(n) for n in range(4)])
         fake = FakeMuse(delay=0.15)
@@ -461,7 +474,7 @@ class LeaseTest(ImageJobTestCase):
     def dead_job(self, *, lease_left: timedelta, attempts: int = 1) -> Strategy:
         strategy = self.month([month_post(n) for n in range(2)])
         posts = loads(strategy.roadmap_json, {})["roadmap"]["posts"]
-        items = [image_jobs.make_item(strategy, n, post) for n, post in enumerate(posts)]
+        items = [image_jobs.make_item(strategy, n, post, preference="ai") for n, post in enumerate(posts)]
         items[0].update(state=image_jobs.RUNNING, attempts=attempts)
         now = datetime.utcnow()
         self.db.add(ImageJob(business_id=self.business_id, status="running", token="dead-worker", version=3,

@@ -22,7 +22,7 @@ from app.services.strategy_writes import lock_and_refresh
 # No scheduling, approval, publication, measurement or content-language fields here.
 FIELDS = (*post_rewrite.TEXT_FIELDS, "overlay_headline", "overlay_sub", "overlay_badge", "has_overlay",
           "outlet_captions", "design", "image_url", "image_source", "image_asset_id", "image_action",
-          "image_task", "image_provider", "image_model", "image_fallback_reason", "image_cost_usd",
+          "image_preference", "image_task", "image_provider", "image_model", "image_fallback_reason", "image_cost_usd",
           "image_origin", "image_edited", "image_match", "image_candidate_key", "image_edit_error",
           "image_source_url", "format", "video_url", "video_asset_id", "video_raw_asset_id", "video_source", "video_finish", "video_overlay_png", "scene_description", "image_prompt", "creative_concept", "visual_style", "creative_direction", "design_creative")
 
@@ -63,7 +63,7 @@ def view(row):
 
 def create(db, business, strategy, *, request_id, uids, kind, instruction, options=None):
     options = options or {}
-    if kind not in {"video", "video_edit", "finish"}:
+    if kind not in {"video", "video_edit", "finish", "polish"}:
         options = {}
     lock_and_refresh(db, strategy)
     existing = db.query(CampaignRevision).filter_by(business_id=business.id, request_id=request_id).first()
@@ -96,6 +96,13 @@ def create(db, business, strategy, *, request_id, uids, kind, instruction, optio
             raise billing.PlanRequiredError()
     if kind == "text" and not instruction:
         raise HTTPException(422, "כתבו מה תרצו לשנות בנוסח.")
+    if kind == "polish":
+        from app.services import original_creative
+        if len(selected) != 1:
+            raise HTTPException(422, "בחרו פוסט אחד לעריכה.")
+        asset, path = original_creative.selected(db, business, options.get("asset_id"))
+        if asset.kind == "video":
+            original_creative.excerpt(path, options)
     if kind in {"image", "video", "video_edit"}:
         allowance = media_allowances.status(db, db.get(User, business.user_id))["images" if kind == "image" else "videos"]
         if not allowance["generation_available"] or len(selected) > allowance["remaining"]:
@@ -143,6 +150,10 @@ def propose(db, business, strategy, post, kind, instruction, request_key, option
     scraped = loads(business.scraped_profile_json, {})
     brand = extra.get("brand_language") or scraped.get("brand_language") or {}
     dna = design_dna.dna_for_posts(business)
+    if kind == "polish":
+        from app.services import original_creative
+        return original_creative.propose(db, business, target, brand, dna, instruction, options or {},
+                                         request_key.split(":", 2)[1])
     if kind == "text":
         featured = routes._featured_for(scraped, target)
         if post_rewrite.wants_price(instruction) and not post_rewrite.known_money(target, instruction, featured):
@@ -233,6 +244,7 @@ def propose(db, business, strategy, post, kind, instruction, request_key, option
     all_posts = copy.deepcopy(posts_of(strategy))
     index = next(i for i,p in enumerate(all_posts) if p.get("uid") == target["uid"])
     if kind == "image":
+        target["image_preference"] = "ai"
         target["format"] = "image"
         for field in ("video_url", "video_asset_id", "video_raw_asset_id", "video_source", "video_finish", "video_overlay_png"):
             target.pop(field, None)
@@ -259,7 +271,7 @@ def propose(db, business, strategy, post, kind, instruction, request_key, option
     def provide(item):
         with media_allowances.request_scope(request_key):
             return routes._produce_post_image(business, item, brand, routes._biz_dict(business, strategy),
-                                              candidates, used, index=index, dna=dna, db=db, strict=True, store_media=store_media)
+                                              candidates, used, index=index, dna=dna, db=db, strict=True, store_media=store_media, preference="ai")
     target, _url = design_and_generate_post(business.id, target, brand, routes._biz_dict(business, strategy),
                           custom_prompt=instruction, generate_image=True, image_provider=provide, dna=dna)
     checked = post_rewrite.guard(post, {k: target.get(k) or post.get(k) or "" for k in post_rewrite.TEXT_FIELDS},
@@ -292,7 +304,7 @@ def run(bind, revision_id):
                     if not fresh or protected(fresh) or fingerprint(fresh) != item["base_hash"]:
                         raise HTTPException(409, "הפוסט השתנה מאז הבחירה. בחרו אותו שוב כדי להכין גרסה מעודכנת.")
                     item["proposal"] = propose(db, business, strategy, item["original"], row.kind,
-                                               row.instruction, f'campaign:{row.id}:{item["uid"]}', **({"options": loads(row.options_json, {})} if row.kind in {"video", "video_edit", "finish"} else {}))
+                                               row.instruction, f'campaign:{row.id}:{item["uid"]}', **({"options": loads(row.options_json, {})} if row.kind in {"video", "video_edit", "finish", "polish"} else {}))
                     item["state"] = "ready"
                 except Exception as exc:
                     db.rollback()
@@ -327,6 +339,16 @@ def apply(db, business, row, action):
         raise HTTPException(409, "הגרסה הזו כבר השתנתה. רעננו כדי לראות את המצב הנוכחי.")
     extra = loads(strategy.roadmap_json, {})
     posts = extra["roadmap"]["posts"]
+    if action == "keep" and row.kind == "polish":
+        from app.services import original_creative, campaign_video
+        asset, _ = original_creative.selected(db, business, loads(row.options_json, {}).get("asset_id"))
+        proposal = items[0]["proposal"]
+        source_url = campaign_video.image_public_url(business.id, asset.filename)
+        if asset.kind == "video":
+            processed, _ = campaign_video.own_asset(db, business, proposal["video_asset_id"])
+            source_url = campaign_video.image_public_url(business.id, processed.filename)
+        if source_url != (proposal.get("video_url") or proposal.get("image_url")):
+            raise HTTPException(409, "הקובץ לא זמין לעריכה. העלו אותו שוב.")
     for item in items:
         target = next((p for p in posts if p.get("uid") == item["uid"]), None)
         previous = item["original"] if action == "keep" else item["proposal"]
