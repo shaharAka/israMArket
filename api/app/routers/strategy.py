@@ -59,7 +59,7 @@ from app.services.post_design import (
 )
 from app.services.instagram_signal import signal_for
 from app.services import content_language
-from app.services import media_allowances
+from app.services import media_allowances, model_usage
 from app.services import creative_brief
 from app.errors import CodedError
 from app.services.jsonutil import dumps, loads
@@ -493,7 +493,9 @@ def _brand_of(business: Business, strategy: Strategy) -> dict:
 
 def _run_image_item(db: Session, business: Business, strategy: Strategy, posts: list, index: int, item: dict) -> dict:
     """How the image job (services/image_jobs.py) makes one post's image."""
-    with media_allowances.request_scope(f"image-job:{item['id']}"):
+    with model_usage.attributed(business.id, db.get_bind()), model_usage.activity(
+            "image", strategy, posts[index].get("uid") or connected_posts.backfill_uid(
+                business.id, strategy.year, strategy.month, index)), media_allowances.request_scope(f"image-job:{item['id']}"):
         return _prepare_post_image(
             business, strategy, posts, index,
             force=bool(item.get("force")), vibe=str(item.get("vibe") or ""),
@@ -657,6 +659,8 @@ def design_post_endpoint(
         raise HTTPException(status_code=400, detail="עוד לא קראנו את האתר, ולכן אין לנו את הצבעים והסגנון שלכם. קראו את האתר לפני שמעצבים פוסטים.")
 
     target = posts[body.post_index]
+    model_usage.tag("design", strategy, target.get("uid") or
+                    connected_posts.backfill_uid(business.id, strategy.year, strategy.month, body.post_index))
     before = copy.deepcopy(target)
     target["creative_brief"] = creative_brief.for_post(target, business, strategy, db)
     biz_dict = _biz_dict(business, strategy)
@@ -783,10 +787,14 @@ def suggest_post_assets(
         # No library, no call — an empty list is the honest answer.
         return {"suggestions": []}
 
+    model_usage.tag("design", strategy, posts[body.post_index].get("uid") or
+                    connected_posts.backfill_uid(business.id, strategy.year, strategy.month, body.post_index))
     try:
         suggestions = suggest_assets(
             posts[body.post_index], business.name or "", asset_catalogue(assets)
         )
+    except CodedError:
+        raise
     except Exception as exc:
         raise HTTPException(status_code=502, detail=f"לא הצלחנו להתאים תמונות לפוסט: {exc}") from exc
     return {"suggestions": suggestions}
@@ -930,6 +938,8 @@ def rewrite_post_endpoint(
     brand = extra.get("brand_language") or stored.get("brand_language") or {}
     target = posts[body.post_index]
     before = copy.deepcopy(target)
+    model_usage.tag("rewrite", strategy, target.get("uid") or
+                    connected_posts.backfill_uid(business.id, strategy.year, strategy.month, body.post_index))
     instruction = post_rewrite.clean_instruction(body.instruction)
     label = post_rewrite.label_for(instruction, body.tone)
     featured = _featured_for(stored, target)
@@ -983,6 +993,8 @@ def rewrite_post_endpoint(
             context=context,
             instruction=instruction,
         )
+    except CodedError:
+        raise
     except Exception as exc:
         raise HTTPException(status_code=502, detail=f"לא הצלחנו לכתוב את הפוסט מחדש: {exc}") from exc
 

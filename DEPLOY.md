@@ -176,12 +176,43 @@ audit entry survives the account (it holds ids and an action name only).
 **Free accounts** (`users.billing_exempt`) are never locked by `BILLING_ENFORCE`, see no
 payment reminder, and `/billing` says the account is open without payment.
 
-**Costs** are estimates at list prices, in USD, per calendar month (UTC): images from
-`image_usage`, text-model calls from `model_usage`. `model_usage` is new with the
-backoffice: one row per Gemini or GPT text call made for a signed-in account or a background job
-of one (token counts and an estimate, never the prompt or the answer). Text calls before
-this release, anonymous calls (the landing preview, `/start` before signup) and the Muse
-Spark post-writing experiment are not in it.
+**Usage and limits** live in the account detail in `/admin`. Sort by this month's
+cost and open an account. The cost filter covers the current UTC calendar month
+and the three preceding months. A campaign means the workspace's target month.
+Expanding one shows direct post spend and work shared across the plan. A batch
+that writes several posts stays shared. Earlier activity without a reliable
+campaign link is listed separately. The view omits prompts and customer content.
+
+The ₪99 plan stays unchanged. All workspaces of one owner share these limits
+in `api/app/services/media_allowances.py`. Each cell lists completed provider
+calls, maximum attempts and the USD spend ceiling, in that order.
+
+| Period | Images | Generated video | Writing, analysis, vision and transcription |
+| --- | --- | --- | --- |
+| First trial | 20 / 40 / $2 | Disabled | 120 / 180 / $2 |
+| Paid renewal period | 60 / 120 / $5 | 2 / 4 / $3 | 400 / 600 / $4 |
+
+These are upper bounds. The limits do not activate disabled providers or features.
+The first applicable limit stops the next paid request. Reservations include
+the estimated maximum cost of the next call. Retries and fallbacks each need
+a reservation. The trial does not replenish while an account is unpaid.
+Local editing without a provider call uses none of these allowances. The
+experimental Muse Spark text route has no tariff and cannot spend against
+an account. Its configured fallback can use the metered text gateway.
+
+Estimates use token receipts, billable seconds or model list prices. They
+exclude hosting, ad spend, anonymous pre-signup requests and provider discounts.
+A provider success still costs money if the local export fails. A missing
+receipt can leave a pending hold. A conservative ceiling kept against a
+budget is displayed separately from estimated spend. Verify an ambiguous
+result with the provider before settling it through the internal settlement
+function. Never release a hold solely because the job timed out.
+
+Startup adds columns to the existing SQLite tables. Back up the database
+before deploying. `media_attempts` records each reservation independently of
+editor transactions. `model_usage` and `image_usage` rows linked through
+`attempt_id` are excluded from historical sums to avoid counting them twice.
+Deploy the API before the web client and restart background workers with it.
 
 ## Before you call it live
 

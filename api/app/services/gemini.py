@@ -7,6 +7,7 @@ from google import genai
 from google.genai import types
 
 from app.config import get_settings
+from app.services import model_usage
 
 ImageBlob = tuple[bytes, str]
 log = logging.getLogger(__name__)
@@ -64,6 +65,8 @@ _PAYMENT_REQUIRED = re.compile(r"\b402\b")
 
 
 def _is_retryable(exc: Exception) -> bool:
+    if getattr(exc, "code", "") == "assistant_allowance_exhausted":
+        return False
     text = str(exc)
     if any(token in text for token in _NOT_RETRYABLE) or _PAYMENT_REQUIRED.search(text):
         return False
@@ -110,16 +113,17 @@ def text_model(model: str = "") -> str:
 USAGE_HOOKS: list = []
 
 
-def _report_usage(model: str, response) -> None:
-    if not USAGE_HOOKS:
-        return
+def _report_usage(model: str, response, receipt: dict) -> None:
     usage = getattr(response, "usage_metadata", None)
     numbers = {
         "prompt_tokens": getattr(usage, "prompt_token_count", 0) or 0,
         "output_tokens": getattr(usage, "candidates_token_count", 0) or 0,
         "thinking_tokens": getattr(usage, "thoughts_token_count", 0) or 0,
     }
+    receipt["usage"] = numbers
     for hook in list(USAGE_HOOKS):
+        if hook is model_usage.record:
+            continue
         try:
             hook(model, numbers)
         except Exception:  # a measuring hook never breaks a call
@@ -189,6 +193,9 @@ def _google_json(*, model: str, prompt: str, schema: dict[str, Any], thinking_le
                  attempts: int = 5, timeout_seconds: float | None = None,
                  max_output_tokens: int | None = None, single_attempt: bool = False) -> str:
     settings = get_settings()
+    if model_usage.scoped_account():
+        single_attempt = True
+        max_output_tokens = max_output_tokens or (4096 if model == settings.gemini_lite_model else 16384)
     client = _client(timeout_seconds, single_attempt=True) if single_attempt else _client(timeout_seconds)
     config = types.GenerateContentConfig(
         system_instruction=system or SYSTEM_HE,
@@ -205,12 +212,12 @@ def _google_json(*, model: str, prompt: str, schema: dict[str, Any], thinking_le
         contents = parts
 
     def _run() -> str:
-        response = client.models.generate_content(
-            model=model or settings.gemini_strategy_model,
-            contents=contents,
-            config=config,
-        )
-        _report_usage(model or settings.gemini_strategy_model, response)
+        import json
+        name = model or settings.gemini_strategy_model
+        size = len((prompt + (system or SYSTEM_HE) + json.dumps(schema, ensure_ascii=False)).encode())
+        with model_usage.metered(name, text_bytes=size, images=len(images or []), output=max_output_tokens) as receipt:
+            response = client.models.generate_content(model=name, contents=contents, config=config)
+            _report_usage(name, response, receipt)
         if not response.text:
             raise RuntimeError("קיבלנו תשובה ריקה מה-AI. נסו שוב.")
         return response.text

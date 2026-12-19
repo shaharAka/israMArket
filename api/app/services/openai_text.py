@@ -12,6 +12,7 @@ import time
 from typing import Any
 
 import httpx
+from app.services import model_usage
 
 from app.config import get_settings
 
@@ -132,29 +133,37 @@ def generate_json(*, model: str, prompt: str, schema: dict, thinking_level: str,
     timeout = timeout_seconds if timeout_seconds is not None else settings.openai_timeout_seconds
     with httpx.Client(timeout=timeout or 180, transport=httpx.HTTPTransport(retries=0)) as client:
         for attempt in range(max(1, min(attempts, 2))):
-            try:
-                response = client.post("https://api.openai.com/v1/responses", json=payload,
-                                       headers={"Authorization": "Bearer " + settings.openai_api_key})
-            except httpx.RequestError:
-                # A timed-out request may have completed and been billed. No retry.
-                raise OpenAITextError("השירות לא השיב בזמן. אפשר לנסות שוב.", fallback_eligible=True) from None
-            if response.is_error:
+            if attempt:
+                time.sleep(2)
+            size = len((prompt + (system or "") + json.dumps(payload["text"], ensure_ascii=False)).encode())
+            with model_usage.metered(model, text_bytes=size, images=len(images or []),
+                                     output=payload["max_output_tokens"]) as receipt:
                 try:
-                    code = (response.json().get("error") or {}).get("code", "")
-                except (ValueError, AttributeError):
-                    code = ""
-                policy_error = code in {"content_policy_violation", "safety_violation", "policy_violation"}
-                unavailable = not policy_error and (response.status_code in {401, 403, 402} or code in {"insufficient_quota", "billing_hard_limit_reached"})
-                retryable = not policy_error and not unavailable and response.status_code in {429, 500, 502, 503, 504}
-                if retryable and attempt + 1 < max(1, min(attempts, 2)):
-                    time.sleep(2)
-                    continue
-                # Do not expose provider bodies, submitted content or credentials.
-                raise OpenAITextError("שירות ה-AI אינו זמין כרגע. אפשר לנסות שוב מאוחר יותר.",
-                                      retryable=retryable, provider_unavailable=unavailable,
-                                      fallback_eligible=unavailable or retryable)
-            body = response.json()
+                    response = client.post("https://api.openai.com/v1/responses", json=payload,
+                                           headers={"Authorization": "Bearer " + settings.openai_api_key})
+                except httpx.RequestError:
+                    # A timed-out request may have completed and been billed. No retry.
+                    raise OpenAITextError("השירות לא השיב בזמן. אפשר לנסות שוב.", fallback_eligible=True) from None
+                if response.is_error:
+                    receipt["rejected"] = response.status_code in {400,401,402,403,404,413,422,429}
+                    try:
+                        code = (response.json().get("error") or {}).get("code", "")
+                    except (ValueError, AttributeError):
+                        code = ""
+                    policy_error = code in {"content_policy_violation", "safety_violation", "policy_violation"}
+                    unavailable = not policy_error and (response.status_code in {401, 403, 402} or code in {"insufficient_quota", "billing_hard_limit_reached"})
+                    retryable = not policy_error and not unavailable and response.status_code in {429, 500, 502, 503, 504}
+                    if retryable and attempt + 1 < max(1, min(attempts, 2)):
+                        continue
+                    # Do not expose provider bodies, submitted content or credentials.
+                    raise OpenAITextError("שירות ה-AI אינו זמין כרגע. אפשר לנסות שוב מאוחר יותר.",
+                                          retryable=retryable, provider_unavailable=unavailable,
+                                          fallback_eligible=unavailable or retryable)
+                body = response.json()
+                receipt["usage"] = usage_numbers(body)
             for hook in list(usage_hooks or []):
+                if hook is model_usage.record:
+                    continue
                 try:
                     hook(model, usage_numbers(body))
                 except Exception:

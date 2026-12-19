@@ -5,6 +5,13 @@
 // Message: connect Instagram, paste the Story link, and see the count with its read date.
 export const RELEASES = [
   {
+    id: "2026-12-19-account-usage", date: "2026-12-19",
+    title: "מכסה אחת לכל העסקים בחשבון",
+    summary: "מכסת הכתיבה והניתוח משותפת לכל העסקים בחשבון, כמו מכסת התמונות.",
+    detail: "גם כשהמכסה נגמרת, אפשר להמשיך לערוך ידנית את הפוסטים שכבר שמרתם.",
+    href: "/posts", action: "לפוסטים שלי",
+  },
+  {
     id: "2026-11-25-onboarding-plan-retry", date: "2026-11-25",
     title: "אפשר לבנות תוכנית גם בלי חיבורים",
     summary: "בשלב החיבורים בוחרים כלי אחד בכל פעם, או ממשיכים ישר להגדרת היעד.",

@@ -22,8 +22,8 @@ current stage's `reached_at`.
 Instagram not linked, the last read failed). From the same readiness states the owner's
 connections page shows (services/ga4_readiness.py, services/meta_readiness.py).
 
-**Costs** per calendar month (UTC), estimated: images from `image_usage`, text models
-from `model_usage` (services/model_usage.py), in USD at list prices.
+**Costs** per calendar month (UTC). The ledger and unlinked historical logs
+are combined in services/consumption.py, with pending spend shown separately.
 """
 
 from __future__ import annotations
@@ -32,22 +32,19 @@ import logging
 from collections import defaultdict
 from datetime import datetime
 
-from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.models import (
     AdminAudit,
     Business,
-    ImageUsage,
     Integration,
-    ModelUsage,
     PasswordResetToken,
     Strategy,
     Subscription,
     User,
 )
-from app.services import billing, connected_posts, ga4_readiness, meta_readiness
+from app.services import billing, connected_posts, consumption, ga4_readiness, meta_readiness
 from app.services.jsonutil import loads
 
 log = logging.getLogger(__name__)
@@ -211,49 +208,6 @@ def month_keys(now: datetime, count: int = COST_MONTHS) -> list[str]:
     return keys
 
 
-def _month_start(key: str) -> datetime:
-    year, month = key.split("-")
-    return datetime(int(year), int(month), 1)
-
-
-def costs_by_business(db: Session, business_ids: list[int], now: datetime) -> dict[int, dict[str, dict]]:
-    """{business_id: {"2026-10": {"images_usd", "image_calls", "models_usd", "model_calls"}}}."""
-    out: dict[int, dict[str, dict]] = defaultdict(lambda: defaultdict(lambda: {
-        "images_usd": 0.0, "image_calls": 0, "models_usd": 0.0, "model_calls": 0}))
-    if not business_ids:
-        return out
-    since = _month_start(month_keys(now)[-1])
-    for model, cost_key, count_key in ((ImageUsage, "images_usd", "image_calls"), (ModelUsage, "models_usd", "model_calls")):
-        month = func.strftime("%Y-%m", model.created_at)
-        rows = (
-            db.query(model.business_id, month, func.coalesce(func.sum(model.est_cost_usd), 0.0), func.count(model.id))
-            .filter(model.business_id.in_(business_ids), model.created_at >= since)
-            .group_by(model.business_id, month)
-            .all()
-        )
-        for business_id, key, cost, calls in rows:
-            cell = out[business_id][key]
-            cell[cost_key] += float(cost or 0.0)
-            cell[count_key] += int(calls or 0)
-    return out
-
-
-def costs_for(business_ids: list[int], costs: dict[int, dict[str, dict]], now: datetime) -> list[dict]:
-    months = []
-    for key in month_keys(now):
-        images = sum(costs.get(bid, {}).get(key, {}).get("images_usd", 0.0) for bid in business_ids)
-        models = sum(costs.get(bid, {}).get(key, {}).get("models_usd", 0.0) for bid in business_ids)
-        months.append({
-            "month": key,
-            "images_usd": round(images, 4),
-            "image_calls": sum(costs.get(bid, {}).get(key, {}).get("image_calls", 0) for bid in business_ids),
-            "models_usd": round(models, 4),
-            "model_calls": sum(costs.get(bid, {}).get(key, {}).get("model_calls", 0) for bid in business_ids),
-            "total_usd": round(images + models, 4),
-        })
-    return months
-
-
 # --- billing ----------------------------------------------------------------------------------
 
 
@@ -289,7 +243,7 @@ class Snapshot:
             for item in db.query(Integration).filter(Integration.business_id.in_(business_ids)).all():
                 self.integrations[item.business_id].append(item)
         self.subscriptions = {sub.user_id: sub for sub in db.query(Subscription).filter(Subscription.user_id.in_(ids)).all()}
-        self.costs = costs_by_business(db, business_ids, now)
+        self.costs = consumption.totals(db, ids, month_keys(now), now)
         self.admins = get_settings().admin_email_set()
 
     def row(self, user: User) -> dict:
@@ -298,7 +252,7 @@ class Snapshot:
         strategies = self.strategies.get(business.id, []) if business else []
         posts = post_facts(strategies)
         steps = timeline(user, business, strategies, posts)
-        costs = costs_for([b.id for b in businesses], self.costs, self.now)
+        costs = self.costs[user.id]
         return {
             "id": user.id,
             "email": user.email,
@@ -347,7 +301,14 @@ class Snapshot:
             ],
             "timeline": timeline(user, business, strategies, posts),
             "posts": {"total": posts["total"], "months": posts["months"], "by_lifecycle": posts["by_lifecycle"]},
-            "costs": costs_for([b.id for b in businesses], self.costs, self.now),
+            "costs": self.costs[user.id],
+            "budget": consumption.budgets(self.db, user, self.now),
+            "campaign_costs": consumption.campaigns(self.db, user, month_keys(self.now), self.now, {
+                (b.id, f"{st.year:04d}-{st.month:02d}", post.get("uid") or
+                 connected_posts.backfill_uid(b.id, st.year, st.month, index)): index+1
+                for b in businesses for st in self.strategies.get(b.id, [])
+                for index, post in enumerate(_posts_of(st)) if isinstance(post.get("uid"), (str, type(None)))
+            }),
             # Whether an unused link is out there, and until when. Never the link.
             "reset_link_expires_at": iso(reset.expires_at) if reset else None,
             "audit": audit_entries(self.db, target_user_id=user.id, not_before=user.created_at, limit=20),
@@ -389,7 +350,9 @@ def list_accounts(db: Session, *, q: str = "", stage: str = "", status: str = ""
         if status in STATUS_FILTERS and not _matches_status(row, status):
             continue
         rows.append(row)
-    if sort == "created":
+    if sort == "cost":
+        rows.sort(key=lambda r: (-r["cost_this_month_usd"], r["id"]))
+    elif sort == "created":
         rows.sort(key=lambda r: (r["created_at"] or "", r["id"]), reverse=True)
     else:
         # Most recently active first; never-seen accounts last, newest of them first.

@@ -50,6 +50,14 @@ export type CostMonth = {
   images_usd: number;
   image_calls: number;
   models_usd: number;
+  videos_usd: number;
+  audio_usd: number;
+  video_calls: number;
+  audio_calls: number;
+  held_usd: number;
+  ceiling_usd: number;
+  failed: number;
+  pending: number;
   model_calls: number;
   total_usd: number;
 };
@@ -66,6 +74,12 @@ export type AuditEntry = {
   created_at: string | null;
 };
 
+export type CostItem = {
+  month: string; post_uid: string; number: number | null; model: string; operation: string;
+  input_tokens: number; output_tokens: number; seconds: number;
+  calls: number; cost_usd: number; held_usd: number; ceiling_usd: number; state: string; basis: string;
+};
+
 export type AccountDetail = AccountRow & {
   suspended_at: string | null;
   suspended_reason: string;
@@ -73,6 +87,14 @@ export type AccountDetail = AccountRow & {
   timeline: { key: Stage; reached: boolean; reached_at: string | null }[];
   posts: { total: number; months: number; by_lifecycle: Record<Lifecycle, number> };
   costs: CostMonth[];
+  budget: {
+    tier: "regular" | "trial"; start: string; end: string;
+    buckets: {kind: "assistant" | "image" | "video"; included: number; used: number; reserved: number;
+      attempts: number; max_attempts: number; cap_usd: number; committed_usd: number;
+      held_usd: number; available_usd: number}[];
+  };
+  campaign_costs: {workspace_id: number; campaign: string; items: CostItem[];
+    total_usd: number; held_usd: number; ceiling_usd: number}[];
   /** An unused reset link exists until this moment. Never the link itself. */
   reset_link_expires_at: string | null;
   audit: AuditEntry[];
