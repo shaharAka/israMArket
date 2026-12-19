@@ -108,13 +108,13 @@ def route(
         ceiling = media_allowances.image_ceiling(provider_name, model_name, size)
         return media_allowances.reserve(db, business_id, kind="image",
             key=reservation_key, provider=provider_name,
-            model=model_name, ceiling=ceiling)
+            model=model_name, ceiling=ceiling, post_uid=post_uid)
 
     reservation_key = ""
 
     def record(**entry) -> None:
         attempts.append(entry)
-        log_attempt(db, business_id, post_uid=post_uid, task=task, **entry)
+        log_attempt(db, business_id, post_uid=post_uid, task=task, attempt_id=reservation, **entry)
 
     if provider == "muse":
         reservation = reserve("muse", settings.muse_image_model)
@@ -166,7 +166,9 @@ def route(
         raise
     size = result.get("image_size") or settings.gemini_image_size
     cost = estimate_cost("gemini", model, image_size=size, usage=result.get("usage"))
-    media_allowances.settle(db, reservation, state="succeeded", cost_usd=cost, expected_key=reservation_key)
+    media_allowances.settle(db, reservation, state="succeeded", cost_usd=cost, expected_key=reservation_key,
+                            numbers=result.get("usage"),
+                            basis="tokens" if (result.get("usage") or {}).get("output_tokens") else "estimate")
     record(provider="gemini", model=model, image_size=size, outcome="ok", fallback_reason=reason,
            cost_usd=cost, latency_ms=int((time.monotonic() - started) * 1000))
     return ImageOutcome(result["data"], result.get("mime") or "image/png", task, "gemini", model, size, cost,

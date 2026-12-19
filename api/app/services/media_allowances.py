@@ -20,7 +20,7 @@ from sqlalchemy.orm import Session
 
 from app.db import SessionLocal
 from app.errors import CodedError
-from app.models import Business, CampaignRevision, ImageUsage, MediaAllowance, MediaAttempt, User
+from app.models import Business, CampaignRevision, ImageUsage, MediaAllowance, MediaAttempt, ModelUsage, User
 from app.services import billing
 
 # Fixed bounded regular/trial policy; never supplied by the browser or disabled with
@@ -29,6 +29,16 @@ POLICY = {
     "regular": {"image": (60, 120, 5_000_000), "video": (2, 4, 3_000_000)},
     "trial": {"image": (20, 40, 2_000_000), "video": (0, 0, 0)},
 }
+# One shared pool for writing, planning, research, vision and transcription.
+# Count limits include unknown outcomes. A separate attempts limit bounds failures.
+ASSISTANT_POLICY = {"trial": (120, 180, 2_000_000), "regular": (400, 600, 4_000_000)}
+
+
+def assistant_limit():
+    return CodedError(429, "assistant_allowance_exhausted",
+                      "מכסת היצירה והניתוח לתקופה הזו נוצלה. אפשר להמשיך לערוך ידנית את התוכן ששמרתם.")
+
+
 IMAGE_MODELS = {"gemini-3.1-flash-image", "gemini-3.1-flash-lite-image", "gemini-3-pro-image"}
 IMAGE_OUTPUT_TOKENS = 4096
 IMAGE_INPUT_TOKENS = 12000
@@ -110,6 +120,18 @@ def _legacy_images(db: Session, user_id: int, start: datetime, end: datetime) ->
             math.ceil(float(rows.with_entities(func.sum(ImageUsage.est_cost_usd)).scalar() or 0) * 1_000_000))
 
 
+def historical(db, user_id, kind, start, end):
+    if kind == "image":
+        return _legacy_images(db, user_id, start, end)
+    if kind == "assistant":
+        count, total = db.query(func.count(ModelUsage.id), func.sum(ModelUsage.est_cost_usd)).filter(
+            ModelUsage.business_id.in_(db.query(Business.id).filter_by(user_id=user_id)),
+            ModelUsage.attempt_id.is_(None), ModelUsage.created_at >= start, ModelUsage.created_at < end,
+        ).one()
+        return count, count, round((total or 0) * 1_000_000)
+    return 0, 0, 0
+
+
 def status(db: Session, user: User, now: datetime | None = None) -> dict:
     now = now or datetime.utcnow()
     tier, start, end = window(db, user, now)
@@ -160,16 +182,22 @@ def image_ceiling(provider: str, model: str, size: str) -> int:
 
 
 def reserve(db: Session | None, business_id: int, *, kind: str, key: str,
-            provider: str, model: str, ceiling: int, now: datetime | None = None) -> int:
-    if kind not in {"image", "video"} or ceiling <= 0 or ceiling > (1_200_000 if kind == "video" else 600_000):
+            provider: str, model: str, ceiling: int, now: datetime | None = None,
+            owner_id: int | None = None, post_uid: str = "") -> int:
+    from app.services.model_usage import attribution
+    tags = attribution()
+    if kind not in {"image", "video", "assistant"} or ceiling <= 0 or ceiling > (600_000 if kind == "image" else 1_200_000):
         raise ValueError("Unbounded media reservation")
     # An independent session commits spend protection even if the post later rolls
     # back. Never commit unrelated editor writes or use the global DB in test workers.
     factory = SessionLocal if db is None else lambda: Session(bind=db.get_bind())
     with factory() as ledger:
         _write_transaction(ledger)
-        business = ledger.get(Business, business_id)
-        user = ledger.get(User, business.user_id) if business else None
+        business = ledger.get(Business, business_id) if business_id else None
+        user = ledger.get(User, business.user_id) if business else (
+            ledger.get(User, owner_id) if owner_id and not business_id and kind == "assistant" else None)
+        if user and owner_id and user.id != owner_id:
+            user = None
         if key.startswith("campaign:"):
             parts = key.split(":")
             job = ledger.get(CampaignRevision, parts[1]) if len(parts) >= 3 else None
@@ -181,13 +209,13 @@ def reserve(db: Session | None, business_id: int, *, kind: str, key: str,
         if billing.locked(ledger, user, now):
             raise billing.PlanRequiredError()
         tier, start, end = window(ledger, user, now)
-        limit, max_attempts, budget = POLICY[tier][kind]
+        limit, max_attempts, budget = ASSISTANT_POLICY[tier] if kind == "assistant" else POLICY[tier][kind]
         if limit == 0:
             raise limit_error()
         try:
             with ledger.begin_nested():
                 if _row(ledger, user.id, kind, start) is None:
-                    used, attempts, cost = _legacy_images(ledger, user.id, start, end) if kind == "image" else (0, 0, 0)
+                    used, attempts, cost = historical(ledger, user.id, kind, start, end)
                     ledger.add(MediaAllowance(user_id=user.id, kind=kind, period_start=start, period_end=end,
                                               used=used, attempts=attempts, committed_microusd=cost))
                     ledger.flush()
@@ -196,7 +224,10 @@ def reserve(db: Session | None, business_id: int, *, kind: str, key: str,
         row = _row(ledger, user.id, kind, start)
         attempt = MediaAttempt(user_id=user.id, workspace_id=business_id, allowance_id=row.id,
                                request_key=key[:150], kind=kind, provider=provider, model=model,
-                               reserved_microusd=ceiling)
+                               reserved_microusd=ceiling, created_at=now,
+                               campaign_month=tags.get("campaign_month", ""),
+                               operation=tags.get("operation") or kind,
+                               post_uid=(tags.get("post_uid") or post_uid or "")[:80])
         try:
             ledger.add(attempt)
             ledger.flush()  # uniqueness prevents a duplicate provider submission
@@ -212,6 +243,8 @@ def reserve(db: Session | None, business_id: int, *, kind: str, key: str,
                  reserved_microusd=MediaAllowance.reserved_microusd + ceiling))
         if updated.rowcount != 1:
             ledger.rollback()
+            if kind == "assistant":
+                raise assistant_limit()
             raise limit_error()
         attempt_id = attempt.id
         ledger.commit()
@@ -219,7 +252,8 @@ def reserve(db: Session | None, business_id: int, *, kind: str, key: str,
 
 
 def settle(db: Session | None, attempt_id: int, *, state: str, cost_usd: float | None = None,
-           provider_ref: str = "", expected_key: str | None = None) -> None:
+           provider_ref: str = "", expected_key: str | None = None,
+           numbers: dict | None = None, basis: str = "", seconds: int = 0) -> None:
     """Internal verified settlement, never a browser refund. Unknown keeps the hold.
 
     For definitive failures without token usage, conservatively keep the full cost
@@ -236,12 +270,24 @@ def settle(db: Session | None, attempt_id: int, *, state: str, cost_usd: float |
             # An account can disappear while the provider is responding. A recycled
             # integer id must never let that response settle somebody else's request.
             return
-        cost = attempt.reserved_microusd if cost_usd is None else math.ceil(max(0, cost_usd) * 1_000_000)
+        cost = attempt.reserved_microusd if cost_usd is None else math.ceil(round(max(0, cost_usd) * 1_000_000, 8))
+        counts = numbers or {}
         changed = ledger.execute(update(MediaAttempt).where(
             MediaAttempt.id == attempt_id, MediaAttempt.state.in_(["reserved", "unknown"])
         ).values(state=state, cost_microusd=None if state == "unknown" else cost,
+                 basis=basis or ("reserved" if state == "unknown" else "ceiling" if cost_usd is None else "estimate"),
+                 input_tokens=counts.get("prompt_tokens", 0), seconds=seconds,
+                 output_tokens=counts.get("output_tokens", 0) + counts.get("thinking_tokens", 0),
                  provider_ref=provider_ref[:150], completed_at=None if state == "unknown" else datetime.utcnow()))
         if changed.rowcount and state != "unknown":
+            if numbers and attempt.workspace_id and attempt.kind == "assistant":
+                business = ledger.get(Business, attempt.workspace_id)
+                if business and business.user_id == attempt.user_id:
+                    ledger.add(ModelUsage(attempt_id=attempt.id, business_id=attempt.workspace_id, model=attempt.model,
+                                          prompt_tokens=numbers.get("prompt_tokens", 0),
+                                          output_tokens=numbers.get("output_tokens", 0),
+                                          thinking_tokens=numbers.get("thinking_tokens", 0),
+                                          est_cost_usd=cost / 1e6, created_at=attempt.created_at))
             ledger.execute(update(MediaAllowance).where(MediaAllowance.id == attempt.allowance_id).values(
                 reserved=MediaAllowance.reserved - 1,
                 used=MediaAllowance.used + (1 if state == "succeeded" else 0),

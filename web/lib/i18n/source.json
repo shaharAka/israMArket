@@ -143,7 +143,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 207,
+        "line": 229,
         "kind": "template"
       }
     ]
@@ -345,7 +345,7 @@
     "references": [
       {
         "file": "api/app/services/gemini.py",
-        "line": 341,
+        "line": 348,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -1173,6 +1173,22 @@
       }
     ]
   },
+  "m_02594cf2cf20d3f5": {
+    "source": "תקרה בלבד",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 41,
+        "kind": "literal"
+      },
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 97,
+        "kind": "literal"
+      }
+    ]
+  },
   "m_025a6ea7f0eaa422": {
     "source": "שכתב את הפוסט הבא לפי בקשה אחת של בעל העסק. {arg_0}",
     "language": "he",
@@ -1214,7 +1230,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 730,
+        "line": 706,
         "kind": "literal"
       }
     ]
@@ -1661,7 +1677,7 @@
     "references": [
       {
         "file": "api/app/services/openai_text.py",
-        "line": 168,
+        "line": 177,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -1856,7 +1872,7 @@
       },
       {
         "file": "api/app/services/campaign_revisions.py",
-        "line": 359,
+        "line": 360,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -1868,7 +1884,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 537,
+        "line": 538,
         "kind": "jsx"
       }
     ]
@@ -2036,7 +2052,7 @@
     "references": [
       {
         "file": "api/app/services/analysis_jobs.py",
-        "line": 165,
+        "line": 166,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -2072,7 +2088,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1022,
+        "line": 1023,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -2732,7 +2748,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 527,
+        "line": 528,
         "kind": "template"
       }
     ]
@@ -2776,7 +2792,7 @@
       },
       {
         "file": "api/app/services/campaign_revisions.py",
-        "line": 396,
+        "line": 397,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -3062,12 +3078,12 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 361,
+        "line": 362,
         "kind": "jsx"
       },
       {
         "file": "web/app/admin/page.tsx",
-        "line": 439,
+        "line": 440,
         "kind": "jsx"
       }
     ]
@@ -3512,9 +3528,20 @@
       },
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 86,
+        "line": 87,
         "kind": "literal",
         "purpose": "copy"
+      }
+    ]
+  },
+  "m_06d8700f0786a3e5": {
+    "source": "מחוץ לסכום",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 95,
+        "kind": "literal"
       }
     ]
   },
@@ -3740,7 +3767,7 @@
     "references": [
       {
         "file": "api/app/services/analysis_jobs.py",
-        "line": 152,
+        "line": 153,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -3854,7 +3881,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1001,
+        "line": 1002,
         "kind": "template",
         "purpose": "copy"
       }
@@ -4100,7 +4127,7 @@
       },
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1173,
+        "line": 1174,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -4211,7 +4238,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 500,
+        "line": 501,
         "kind": "literal"
       }
     ]
@@ -4910,7 +4937,7 @@
       },
       {
         "file": "web/lib/admin.ts",
-        "line": 121,
+        "line": 143,
         "kind": "literal"
       }
     ]
@@ -5026,7 +5053,7 @@
       },
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 118,
+        "line": 119,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -5049,7 +5076,7 @@
     "references": [
       {
         "file": "api/app/services/openai_text.py",
-        "line": 140,
+        "line": 146,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -5128,6 +5155,11 @@
     "source": "חשבון",
     "language": "he",
     "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 114,
+        "kind": "literal"
+      },
       {
         "file": "web/lib/uxFlows.ts",
         "line": 60,
@@ -5209,7 +5241,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1403,
+        "line": 1404,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -6246,7 +6278,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1554,
+        "line": 1555,
         "kind": "template",
         "purpose": "copy"
       }
@@ -6482,13 +6514,13 @@
     "references": [
       {
         "file": "api/app/services/gemini.py",
-        "line": 215,
+        "line": 222,
         "kind": "literal",
         "purpose": "validation"
       },
       {
         "file": "api/app/services/openai_text.py",
-        "line": 104,
+        "line": 105,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -6724,7 +6756,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 155,
+        "line": 177,
         "kind": "literal",
         "purpose": "display"
       }
@@ -6935,7 +6967,7 @@
     "references": [
       {
         "file": "api/app/services/openai_text.py",
-        "line": 123,
+        "line": 124,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -7343,7 +7375,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 97,
+        "line": 98,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -7438,7 +7470,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1406,
+        "line": 1407,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -7655,7 +7687,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 527,
+        "line": 528,
         "kind": "literal"
       }
     ]
@@ -8535,6 +8567,17 @@
       }
     ]
   },
+  "m_11839755ecd89ab9": {
+    "source": "ניסוח",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 19,
+        "kind": "literal"
+      }
+    ]
+  },
   "m_11860b80277b5978": {
     "source": "בשירות מקצועי, קרבה וזמינות הן סיבה לבחור.",
     "language": "he",
@@ -8646,7 +8689,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 519,
+        "line": 520,
         "kind": "template",
         "purpose": "copy"
       }
@@ -9161,7 +9204,7 @@
     "references": [
       {
         "file": "api/app/services/preview.py",
-        "line": 209,
+        "line": 210,
         "kind": "template",
         "purpose": "copy"
       }
@@ -9206,7 +9249,7 @@
       },
       {
         "file": "web/lib/admin.ts",
-        "line": 170,
+        "line": 192,
         "kind": "literal"
       }
     ]
@@ -9285,7 +9328,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 141,
+        "line": 163,
         "kind": "literal"
       }
     ]
@@ -9296,7 +9339,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 698,
+        "line": 674,
         "kind": "literal",
         "purpose": "display"
       }
@@ -9330,7 +9373,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 515,
+        "line": 516,
         "kind": "template",
         "purpose": "copy"
       }
@@ -9405,12 +9448,12 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 592,
+        "line": 568,
         "kind": "jsx"
       },
       {
         "file": "web/app/admin/page.tsx",
-        "line": 703,
+        "line": 679,
         "kind": "literal",
         "purpose": "display"
       },
@@ -9622,6 +9665,11 @@
     "language": "he",
     "references": [
       {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 20,
+        "kind": "literal"
+      },
+      {
         "file": "web/components/landing-v2/ProductFeatureShowcase.tsx",
         "line": 24,
         "kind": "literal",
@@ -9733,7 +9781,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 213,
+        "line": 235,
         "kind": "template"
       }
     ]
@@ -10671,7 +10719,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 775,
+        "line": 751,
         "kind": "jsx"
       },
       {
@@ -11400,7 +11448,7 @@
     "references": [
       {
         "file": "api/app/routers/strategy.py",
-        "line": 876,
+        "line": 884,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -11489,7 +11537,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 162,
+        "line": 184,
         "kind": "template"
       }
     ]
@@ -11512,7 +11560,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 527,
+        "line": 528,
         "kind": "template",
         "purpose": "display"
       }
@@ -11983,7 +12031,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1031,
+        "line": 1032,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -12670,7 +12718,7 @@
     "references": [
       {
         "file": "api/app/routers/strategy.py",
-        "line": 804,
+        "line": 812,
         "kind": "template",
         "purpose": "validation"
       }
@@ -13089,7 +13137,7 @@
       },
       {
         "file": "web/lib/admin.ts",
-        "line": 131,
+        "line": 153,
         "kind": "literal"
       },
       {
@@ -13160,7 +13208,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 743,
+        "line": 719,
         "kind": "literal"
       }
     ]
@@ -13319,6 +13367,17 @@
       }
     ]
   },
+  "m_1af99ce4dfc05def": {
+    "source": "שניות",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 38,
+        "kind": "literal"
+      }
+    ]
+  },
   "m_1b03c010e4175ab1": {
     "source": "מהתלבטות על המידה להזמנה.",
     "language": "he",
@@ -13402,7 +13461,7 @@
     "references": [
       {
         "file": "api/app/routers/strategy.py",
-        "line": 550,
+        "line": 552,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -14025,7 +14084,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 570,
+        "line": 546,
         "kind": "literal",
         "purpose": "display"
       },
@@ -14201,7 +14260,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1671,
+        "line": 1672,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -14527,7 +14586,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 115,
+        "line": 137,
         "kind": "literal"
       }
     ]
@@ -14560,7 +14619,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 789,
+        "line": 765,
         "kind": "jsx"
       },
       {
@@ -15021,7 +15080,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 163,
+        "line": 164,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -15393,7 +15452,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 162,
+        "line": 184,
         "kind": "literal"
       }
     ]
@@ -15883,7 +15942,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 695,
+        "line": 696,
         "kind": "template",
         "purpose": "copy"
       }
@@ -16027,7 +16086,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 226,
+        "line": 248,
         "kind": "literal"
       }
     ]
@@ -16301,6 +16360,17 @@
       }
     ]
   },
+  "m_20e795caf7a09506": {
+    "source": "כתיבה, ניתוח ותמלול",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 51,
+        "kind": "literal"
+      }
+    ]
+  },
   "m_20f090ce2c5a6689": {
     "source": "לחזור לשבוע",
     "language": "he",
@@ -16341,7 +16411,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 209,
+        "line": 231,
         "kind": "template"
       }
     ]
@@ -17054,6 +17124,17 @@
       }
     ]
   },
+  "m_22566d7c27368bb4": {
+    "source": "טוקנים בקלט",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 36,
+        "kind": "literal"
+      }
+    ]
+  },
   "m_225bf9545f0de2af": {
     "source": "תוצאות מתוך דמו המערכת: נתוני אתר והצעה לשיפור הפוסט",
     "language": "he",
@@ -17185,7 +17266,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 872,
+        "line": 848,
         "kind": "jsx"
       }
     ]
@@ -17528,12 +17609,12 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 573,
+        "line": 549,
         "kind": "jsx"
       },
       {
         "file": "web/app/admin/page.tsx",
-        "line": 665,
+        "line": 641,
         "kind": "literal",
         "purpose": "display"
       }
@@ -17660,7 +17741,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1551,
+        "line": 1552,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -17943,7 +18024,7 @@
     "references": [
       {
         "file": "api/app/services/generation_jobs.py",
-        "line": 626,
+        "line": 630,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -18083,13 +18164,13 @@
     "references": [
       {
         "file": "api/app/services/campaign_video.py",
-        "line": 306,
+        "line": 311,
         "kind": "literal",
         "purpose": "validation"
       },
       {
         "file": "api/app/services/campaign_video.py",
-        "line": 325,
+        "line": 329,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -19396,7 +19477,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 137,
+        "line": 159,
         "kind": "literal"
       }
     ]
@@ -19959,7 +20040,7 @@
     "references": [
       {
         "file": "api/app/routers/strategy.py",
-        "line": 1400,
+        "line": 1412,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -20434,6 +20515,11 @@
     "source": "סרטון",
     "language": "he",
     "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 20,
+        "kind": "literal"
+      },
       {
         "file": "web/components/AssetCard.tsx",
         "line": 37,
@@ -21581,7 +21667,7 @@
     "references": [
       {
         "file": "api/app/services/openai_text.py",
-        "line": 95,
+        "line": 96,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -21891,7 +21977,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 96,
+        "line": 97,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -22187,12 +22273,12 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 583,
+        "line": 559,
         "kind": "jsx"
       },
       {
         "file": "web/app/admin/page.tsx",
-        "line": 687,
+        "line": 663,
         "kind": "literal"
       }
     ]
@@ -22507,7 +22593,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1294,
+        "line": 1295,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -22626,7 +22712,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1799,
+        "line": 1800,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -22677,7 +22763,7 @@
     "references": [
       {
         "file": "api/app/services/preview.py",
-        "line": 206,
+        "line": 207,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -22803,6 +22889,17 @@
       {
         "file": "web/lib/businessFields.ts",
         "line": 129,
+        "kind": "literal"
+      }
+    ]
+  },
+  "m_2e77fddb182f85af": {
+    "source": "עלות משוערת לפי חודש שימוש",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 81,
         "kind": "literal"
       }
     ]
@@ -23991,7 +24088,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1289,
+        "line": 1290,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -24089,7 +24186,7 @@
       },
       {
         "file": "api/app/routers/strategy.py",
-        "line": 1039,
+        "line": 1051,
         "kind": "literal",
         "purpose": "logic-reference"
       },
@@ -24468,6 +24565,17 @@
       }
     ]
   },
+  "m_31b2fbb08824e763": {
+    "source": "תמלול",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 92,
+        "kind": "literal"
+      }
+    ]
+  },
   "m_31bf1ddb4ea6cb5d": {
     "source": "לרשום את המספרים",
     "language": "he",
@@ -24507,7 +24615,7 @@
       },
       {
         "file": "api/app/routers/strategy.py",
-        "line": 1359,
+        "line": 1371,
         "kind": "template",
         "purpose": "copy"
       }
@@ -25534,7 +25642,7 @@
     "references": [
       {
         "file": "api/app/services/openai_text.py",
-        "line": 166,
+        "line": 175,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -25967,7 +26075,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 429,
+        "line": 430,
         "kind": "literal"
       },
       {
@@ -26019,17 +26127,6 @@
         "line": 46,
         "kind": "literal",
         "purpose": "copy"
-      }
-    ]
-  },
-  "m_346b021f46893e0c": {
-    "source": "סה״כ",
-    "language": "he",
-    "references": [
-      {
-        "file": "web/app/admin/page.tsx",
-        "line": 548,
-        "kind": "jsx"
       }
     ]
   },
@@ -26631,7 +26728,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 998,
+        "line": 999,
         "kind": "template",
         "purpose": "copy"
       }
@@ -27578,7 +27675,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 107,
+        "line": 108,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -27723,7 +27820,7 @@
     "references": [
       {
         "file": "api/app/services/generation_jobs.py",
-        "line": 669,
+        "line": 673,
         "kind": "template",
         "purpose": "copy"
       }
@@ -27809,7 +27906,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 151,
+        "line": 173,
         "kind": "literal",
         "purpose": "display"
       }
@@ -27922,7 +28019,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 455,
+        "line": 456,
         "kind": "literal",
         "purpose": "display"
       }
@@ -29307,7 +29404,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 885,
+        "line": 861,
         "kind": "template"
       }
     ]
@@ -29398,7 +29495,7 @@
     "references": [
       {
         "file": "api/app/services/generation_jobs.py",
-        "line": 542,
+        "line": 544,
         "kind": "template",
         "purpose": "copy"
       }
@@ -29833,7 +29930,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 685,
+        "line": 686,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -30075,7 +30172,7 @@
       },
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1015,
+        "line": 1016,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -30109,7 +30206,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1292,
+        "line": 1293,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -30144,7 +30241,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 494,
+        "line": 495,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -30819,6 +30916,18 @@
       }
     ]
   },
+  "m_3f03bbb8d3ca6922": {
+    "source": "No account tariff for this model",
+    "language": "en",
+    "references": [
+      {
+        "file": "api/app/services/post_model_router.py",
+        "line": 66,
+        "kind": "literal",
+        "purpose": "validation"
+      }
+    ]
+  },
   "m_3f0699298081d1ee": {
     "source": "הדרכה",
     "language": "he",
@@ -30894,7 +31003,7 @@
     "references": [
       {
         "file": "api/app/services/gemini.py",
-        "line": 77,
+        "line": 80,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -31381,7 +31490,7 @@
     "references": [
       {
         "file": "api/app/services/original_shots.py",
-        "line": 72,
+        "line": 75,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -31551,7 +31660,7 @@
     "references": [
       {
         "file": "api/app/services/generation_jobs.py",
-        "line": 543,
+        "line": 545,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -31665,7 +31774,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 773,
+        "line": 749,
         "kind": "literal"
       },
       {
@@ -32090,7 +32199,7 @@
     "references": [
       {
         "file": "api/app/services/campaign_revisions.py",
-        "line": 334,
+        "line": 335,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -32298,7 +32407,7 @@
     "references": [
       {
         "file": "api/app/services/preview.py",
-        "line": 211,
+        "line": 212,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -32494,12 +32603,12 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 437,
+        "line": 438,
         "kind": "literal"
       },
       {
         "file": "web/app/admin/page.tsx",
-        "line": 462,
+        "line": 463,
         "kind": "literal"
       }
     ]
@@ -32544,7 +32653,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1004,
+        "line": 1005,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -33357,7 +33466,7 @@
       },
       {
         "file": "web/lib/admin.ts",
-        "line": 130,
+        "line": 152,
         "kind": "literal"
       },
       {
@@ -33525,7 +33634,7 @@
     "references": [
       {
         "file": "api/app/services/openai_text.py",
-        "line": 116,
+        "line": 117,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -33585,6 +33694,11 @@
     "source": "סרטונים",
     "language": "he",
     "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 51,
+        "kind": "literal"
+      },
       {
         "file": "web/components/posts/preparation/PhotosStep.tsx",
         "line": 394,
@@ -33740,7 +33854,7 @@
       },
       {
         "file": "web/lib/admin.ts",
-        "line": 204,
+        "line": 226,
         "kind": "literal"
       }
     ]
@@ -34365,7 +34479,7 @@
       },
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1059,
+        "line": 1060,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -34553,7 +34667,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 757,
+        "line": 733,
         "kind": "literal",
         "purpose": "display"
       }
@@ -34724,7 +34838,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 693,
+        "line": 694,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -35367,9 +35481,9 @@
     "language": "he",
     "references": [
       {
-        "file": "web/app/admin/page.tsx",
-        "line": 546,
-        "kind": "jsx"
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 51,
+        "kind": "literal"
       },
       {
         "file": "web/components/posts/preparation/PhotosStep.tsx",
@@ -35723,7 +35837,7 @@
     "references": [
       {
         "file": "api/app/routers/strategy.py",
-        "line": 694,
+        "line": 698,
         "kind": "template",
         "purpose": "validation"
       }
@@ -36225,7 +36339,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 209,
+        "line": 231,
         "kind": "literal"
       }
     ]
@@ -36462,7 +36576,7 @@
     "references": [
       {
         "file": "api/app/services/generation_jobs.py",
-        "line": 662,
+        "line": 666,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -36941,7 +37055,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 749,
+        "line": 725,
         "kind": "literal"
       }
     ]
@@ -37128,7 +37242,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 505,
+        "line": 506,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -38196,7 +38310,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 913,
+        "line": 914,
         "kind": "template",
         "purpose": "copy"
       }
@@ -38888,7 +39002,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 533,
+        "line": 534,
         "kind": "template",
         "purpose": "copy"
       }
@@ -39512,7 +39626,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 675,
+        "line": 651,
         "kind": "literal"
       },
       {
@@ -39746,7 +39860,7 @@
     "references": [
       {
         "file": "api/app/services/post_model_router.py",
-        "line": 82,
+        "line": 86,
         "kind": "template",
         "purpose": "validation"
       }
@@ -39876,7 +39990,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 726,
+        "line": 702,
         "kind": "literal"
       }
     ]
@@ -40640,7 +40754,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 770,
+        "line": 746,
         "kind": "jsx"
       }
     ]
@@ -40789,7 +40903,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1597,
+        "line": 1598,
         "kind": "template",
         "purpose": "copy"
       }
@@ -40852,7 +40966,7 @@
       },
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1889,
+        "line": 1890,
         "kind": "literal",
         "purpose": "generation-instruction"
       }
@@ -40886,7 +41000,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 116,
+        "line": 138,
         "kind": "literal"
       }
     ]
@@ -40968,6 +41082,18 @@
         "file": "web/components/PostEditor.tsx",
         "line": 612,
         "kind": "literal"
+      }
+    ]
+  },
+  "m_54a3fdaf406d2d90": {
+    "source": "עלות השימוש ומכסות",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/page.tsx",
+        "line": 542,
+        "kind": "literal",
+        "purpose": "display"
       }
     ]
   },
@@ -41173,7 +41299,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 831,
+        "line": 807,
         "kind": "literal"
       }
     ]
@@ -41229,7 +41355,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1295,
+        "line": 1296,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -41429,6 +41555,17 @@
         "line": 15,
         "kind": "literal",
         "purpose": "display"
+      }
+    ]
+  },
+  "m_55afdf66655f947e": {
+    "source": "בפלט",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 36,
+        "kind": "literal"
       }
     ]
   },
@@ -42509,7 +42646,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 124,
+        "line": 146,
         "kind": "literal"
       }
     ]
@@ -42570,7 +42707,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 674,
+        "line": 650,
         "kind": "template"
       }
     ]
@@ -44011,7 +44148,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 666,
+        "line": 642,
         "kind": "template"
       }
     ]
@@ -44156,7 +44293,7 @@
     "references": [
       {
         "file": "api/app/services/preview.py",
-        "line": 202,
+        "line": 203,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -44484,7 +44621,7 @@
       },
       {
         "file": "api/app/services/post_model_router.py",
-        "line": 82,
+        "line": 86,
         "kind": "template",
         "purpose": "validation"
       }
@@ -45151,7 +45288,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 456,
+        "line": 457,
         "kind": "literal",
         "purpose": "display"
       }
@@ -45732,7 +45869,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 969,
+        "line": 970,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -45821,7 +45958,7 @@
       },
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 130,
+        "line": 131,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -46334,7 +46471,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 693,
+        "line": 669,
         "kind": "literal",
         "purpose": "display"
       }
@@ -46346,7 +46483,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 482,
+        "line": 483,
         "kind": "literal",
         "purpose": "display"
       }
@@ -46517,7 +46654,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 228,
+        "line": 250,
         "kind": "template"
       }
     ]
@@ -46657,6 +46794,17 @@
       }
     ]
   },
+  "m_607a9d3ae1408e1a": {
+    "source": "ניתוח וכתיבה",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 21,
+        "kind": "literal"
+      }
+    ]
+  },
   "m_607e977041d4a938": {
     "source": "הצבעים והסגנון מהאתר",
     "language": "he",
@@ -46669,7 +46817,7 @@
       },
       {
         "file": "api/app/routers/strategy.py",
-        "line": 1367,
+        "line": 1379,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -46748,7 +46896,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 112,
+        "line": 134,
         "kind": "literal"
       }
     ]
@@ -46897,7 +47045,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 122,
+        "line": 144,
         "kind": "literal"
       }
     ]
@@ -47196,7 +47344,7 @@
     "references": [
       {
         "file": "api/app/services/preview.py",
-        "line": 216,
+        "line": 217,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -47264,7 +47412,7 @@
     "references": [
       {
         "file": "api/app/routers/strategy.py",
-        "line": 541,
+        "line": 543,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -47837,7 +47985,7 @@
       },
       {
         "file": "web/lib/admin.ts",
-        "line": 225,
+        "line": 247,
         "kind": "literal"
       },
       {
@@ -47894,6 +48042,17 @@
       {
         "file": "web/lib/uxFlows.ts",
         "line": 83,
+        "kind": "literal"
+      }
+    ]
+  },
+  "m_634de4f0eed254a1": {
+    "source": "לא כלול",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 64,
         "kind": "literal"
       }
     ]
@@ -48293,7 +48452,7 @@
       },
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1182,
+        "line": 1183,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -48441,7 +48600,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1564,
+        "line": 1565,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -48492,7 +48651,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 129,
+        "line": 151,
         "kind": "literal"
       },
       {
@@ -49173,6 +49332,11 @@
     "language": "he",
     "references": [
       {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 20,
+        "kind": "literal"
+      },
+      {
         "file": "web/components/AssetCard.tsx",
         "line": 37,
         "kind": "literal"
@@ -49347,7 +49511,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 846,
+        "line": 847,
         "kind": "template",
         "purpose": "copy"
       }
@@ -50114,7 +50278,7 @@
       },
       {
         "file": "api/app/services/campaign_video.py",
-        "line": 322,
+        "line": 326,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -50316,7 +50480,7 @@
     "references": [
       {
         "file": "api/app/routers/strategy.py",
-        "line": 1000,
+        "line": 1012,
         "kind": "template",
         "purpose": "validation"
       }
@@ -50991,7 +51155,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 681,
+        "line": 657,
         "kind": "literal"
       }
     ]
@@ -51793,7 +51957,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 125,
+        "line": 126,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -51891,6 +52055,17 @@
         "line": 494,
         "kind": "literal",
         "purpose": "display"
+      }
+    ]
+  },
+  "m_6bb08332ac0891e3": {
+    "source": "ללא שיוך לפוסט",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 27,
+        "kind": "literal"
       }
     ]
   },
@@ -52151,7 +52326,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 773,
+        "line": 749,
         "kind": "literal"
       }
     ]
@@ -52208,7 +52383,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 150,
+        "line": 172,
         "kind": "literal",
         "purpose": "display"
       }
@@ -52479,7 +52654,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 520,
+        "line": 521,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -52896,7 +53071,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 844,
+        "line": 845,
         "kind": "template",
         "purpose": "copy"
       }
@@ -53043,7 +53218,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 813,
+        "line": 789,
         "kind": "literal"
       },
       {
@@ -53299,17 +53474,17 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 440,
+        "line": 441,
         "kind": "jsx"
       },
       {
         "file": "web/lib/admin.ts",
-        "line": 144,
+        "line": 166,
         "kind": "literal"
       },
       {
         "file": "web/lib/admin.ts",
-        "line": 159,
+        "line": 181,
         "kind": "literal"
       }
     ]
@@ -53326,7 +53501,7 @@
       },
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 519,
+        "line": 520,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -54207,7 +54382,7 @@
     "references": [
       {
         "file": "api/app/services/gemini.py",
-        "line": 388,
+        "line": 395,
         "kind": "template",
         "purpose": "validation"
       }
@@ -54326,7 +54501,7 @@
       },
       {
         "file": "api/app/routers/strategy.py",
-        "line": 722,
+        "line": 726,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -54442,7 +54617,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 114,
+        "line": 136,
         "kind": "literal"
       }
     ]
@@ -54952,7 +55127,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 758,
+        "line": 734,
         "kind": "jsx"
       }
     ]
@@ -55223,7 +55398,7 @@
     "references": [
       {
         "file": "api/app/services/openai_text.py",
-        "line": 40,
+        "line": 41,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -55662,7 +55837,7 @@
       },
       {
         "file": "api/app/routers/strategy.py",
-        "line": 1376,
+        "line": 1388,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -56352,7 +56527,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 497,
+        "line": 498,
         "kind": "jsx"
       }
     ]
@@ -56666,7 +56841,7 @@
       },
       {
         "file": "web/lib/admin.ts",
-        "line": 123,
+        "line": 145,
         "kind": "literal"
       }
     ]
@@ -56799,7 +56974,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 738,
+        "line": 714,
         "kind": "literal"
       }
     ]
@@ -56844,7 +57019,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 833,
+        "line": 809,
         "kind": "template"
       }
     ]
@@ -56855,7 +57030,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 457,
+        "line": 458,
         "kind": "literal"
       }
     ]
@@ -57092,12 +57267,12 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 576,
+        "line": 552,
         "kind": "jsx"
       },
       {
         "file": "web/app/admin/page.tsx",
-        "line": 673,
+        "line": 649,
         "kind": "literal",
         "purpose": "display"
       }
@@ -57279,7 +57454,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 738,
+        "line": 714,
         "kind": "literal"
       }
     ]
@@ -57364,12 +57539,12 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 587,
+        "line": 563,
         "kind": "jsx"
       },
       {
         "file": "web/app/admin/page.tsx",
-        "line": 679,
+        "line": 655,
         "kind": "literal",
         "purpose": "display"
       }
@@ -57969,7 +58144,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 493,
+        "line": 494,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -58026,24 +58201,12 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 579,
+        "line": 555,
         "kind": "literal"
       },
       {
         "file": "web/app/admin/page.tsx",
-        "line": 697,
-        "kind": "literal",
-        "purpose": "display"
-      }
-    ]
-  },
-  "m_782694bad5efc140": {
-    "source": "עלות AI (הערכה, בדולרים)",
-    "language": "he",
-    "references": [
-      {
-        "file": "web/app/admin/page.tsx",
-        "line": 541,
+        "line": 673,
         "kind": "literal",
         "purpose": "display"
       }
@@ -58244,7 +58407,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1793,
+        "line": 1794,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -58837,7 +59000,7 @@
       },
       {
         "file": "api/app/services/generation_jobs.py",
-        "line": 669,
+        "line": 673,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -59531,7 +59694,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 142,
+        "line": 164,
         "kind": "literal"
       }
     ]
@@ -59888,7 +60051,7 @@
     "references": [
       {
         "file": "api/app/services/generation_jobs.py",
-        "line": 626,
+        "line": 630,
         "kind": "template",
         "purpose": "copy"
       }
@@ -59951,7 +60114,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 140,
+        "line": 162,
         "kind": "literal"
       }
     ]
@@ -59962,7 +60125,7 @@
     "references": [
       {
         "file": "api/app/services/generation_jobs.py",
-        "line": 673,
+        "line": 677,
         "kind": "template",
         "purpose": "copy"
       }
@@ -61009,7 +61172,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 132,
+        "line": 154,
         "kind": "literal"
       },
       {
@@ -61556,9 +61719,9 @@
     "language": "he",
     "references": [
       {
-        "file": "web/app/admin/page.tsx",
-        "line": 547,
-        "kind": "jsx"
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 89,
+        "kind": "literal"
       },
       {
         "file": "web/app/brand/page.tsx",
@@ -61782,7 +61945,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 94,
+        "line": 95,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -62200,6 +62363,17 @@
       }
     ]
   },
+  "m_80f2559cac81ff63": {
+    "source": "נתונים קודמים",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 21,
+        "kind": "literal"
+      }
+    ]
+  },
   "m_80f7b040b8d398b2": {
     "source": "מספר",
     "language": "he",
@@ -62217,7 +62391,7 @@
     "references": [
       {
         "file": "api/app/services/gemini.py",
-        "line": 359,
+        "line": 366,
         "kind": "template",
         "purpose": "validation"
       }
@@ -62601,7 +62775,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 511,
+        "line": 512,
         "kind": "literal"
       }
     ]
@@ -62678,7 +62852,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 166,
+        "line": 188,
         "kind": "literal"
       }
     ]
@@ -62752,7 +62926,7 @@
     "references": [
       {
         "file": "api/app/services/generation_jobs.py",
-        "line": 470,
+        "line": 469,
         "kind": "literal",
         "purpose": "validation"
       },
@@ -62888,7 +63062,7 @@
       },
       {
         "file": "web/lib/admin.ts",
-        "line": 152,
+        "line": 174,
         "kind": "literal",
         "purpose": "display"
       }
@@ -62972,7 +63146,7 @@
     "references": [
       {
         "file": "api/app/services/campaign_revisions.py",
-        "line": 376,
+        "line": 377,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -63768,7 +63942,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1444,
+        "line": 1445,
         "kind": "template",
         "purpose": "copy"
       }
@@ -63912,6 +64086,17 @@
         "file": "web/components/start/steps.tsx",
         "line": 678,
         "kind": "jsx"
+      }
+    ]
+  },
+  "m_8470a496c4fcd1c5": {
+    "source": "עריכת סרטון",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 21,
+        "kind": "literal"
       }
     ]
   },
@@ -64067,7 +64252,7 @@
     "references": [
       {
         "file": "api/app/services/generation_jobs.py",
-        "line": 662,
+        "line": 666,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -64392,7 +64577,7 @@
     "references": [
       {
         "file": "api/app/services/media_allowances.py",
-        "line": 205,
+        "line": 236,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -64743,7 +64928,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 168,
+        "line": 190,
         "kind": "literal"
       }
     ]
@@ -65930,7 +66115,7 @@
     "references": [
       {
         "file": "api/app/routers/strategy.py",
-        "line": 1368,
+        "line": 1380,
         "kind": "template",
         "purpose": "copy"
       }
@@ -66647,7 +66832,7 @@
     "references": [
       {
         "file": "api/app/services/openai_text.py",
-        "line": 100,
+        "line": 101,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -66754,7 +66939,7 @@
       },
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 85,
+        "line": 86,
         "kind": "literal",
         "purpose": "copy"
       },
@@ -67090,7 +67275,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 211,
+        "line": 233,
         "kind": "literal"
       }
     ]
@@ -67780,7 +67965,7 @@
     "references": [
       {
         "file": "api/app/services/gemini.py",
-        "line": 77,
+        "line": 80,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -68378,13 +68563,25 @@
       }
     ]
   },
+  "m_8dafeacef2afe61b": {
+    "source": "לא ניתן לחשב את העלות לבקשה הזו. נסו לצמצם את החומרים.",
+    "language": "he",
+    "references": [
+      {
+        "file": "api/app/services/model_usage.py",
+        "line": 272,
+        "kind": "literal",
+        "purpose": "validation"
+      }
+    ]
+  },
   "m_8db5a9e3ff59cbe2": {
     "source": "הכותרת על הכרטיס, עד 6 מילים",
     "language": "he",
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1293,
+        "line": 1294,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -68588,7 +68785,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 761,
+        "line": 737,
         "kind": "jsx"
       },
       {
@@ -69783,7 +69980,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 459,
+        "line": 460,
         "kind": "literal",
         "purpose": "display"
       },
@@ -69977,7 +70174,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 474,
+        "line": 475,
         "kind": "jsx"
       }
     ]
@@ -70317,7 +70514,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 941,
+        "line": 942,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -70486,7 +70683,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 507,
+        "line": 508,
         "kind": "template",
         "purpose": "copy"
       }
@@ -70656,7 +70853,7 @@
       },
       {
         "file": "api/app/routers/strategy.py",
-        "line": 1379,
+        "line": 1391,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -70844,7 +71041,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 685,
+        "line": 661,
         "kind": "literal",
         "purpose": "display"
       }
@@ -70906,7 +71103,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 832,
+        "line": 808,
         "kind": "template"
       }
     ]
@@ -70923,7 +71120,7 @@
       },
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 687,
+        "line": 688,
         "kind": "template",
         "purpose": "copy"
       }
@@ -70946,7 +71143,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 124,
+        "line": 125,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -71417,7 +71614,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 131,
+        "line": 132,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -73501,6 +73698,17 @@
       }
     ]
   },
+  "m_97b4d5f6f18beb59": {
+    "source": "העלות מחושבת לפי השימוש ותעריפי הספקים. המכסה משותפת לכל העסקים בחשבון.",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 99,
+        "kind": "literal"
+      }
+    ]
+  },
   "m_97b784e76063b3ee": {
     "source": "חשבון פרסום",
     "language": "he",
@@ -74270,7 +74478,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1430,
+        "line": 1431,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -74304,7 +74512,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 512,
+        "line": 513,
         "kind": "literal"
       },
       {
@@ -74530,7 +74738,7 @@
       },
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1788,
+        "line": 1789,
         "kind": "template",
         "purpose": "copy"
       }
@@ -75626,7 +75834,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 78,
+        "line": 79,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -75968,7 +76176,7 @@
     "references": [
       {
         "file": "api/app/services/media_allowances.py",
-        "line": 47,
+        "line": 57,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -76090,7 +76298,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 206,
+        "line": 228,
         "kind": "literal"
       }
     ]
@@ -76755,7 +76963,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 344,
+        "line": 345,
         "kind": "jsx"
       }
     ]
@@ -76838,7 +77046,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 133,
+        "line": 155,
         "kind": "literal"
       },
       {
@@ -77432,7 +77640,7 @@
       },
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 87,
+        "line": 88,
         "kind": "literal",
         "purpose": "copy"
       },
@@ -77473,7 +77681,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1043,
+        "line": 1044,
         "kind": "template",
         "purpose": "copy"
       }
@@ -77722,7 +77930,7 @@
     "references": [
       {
         "file": "api/app/services/preview.py",
-        "line": 189,
+        "line": 190,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -77820,7 +78028,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 891,
+        "line": 867,
         "kind": "jsx"
       }
     ]
@@ -77936,7 +78144,7 @@
     "references": [
       {
         "file": "api/app/services/media_allowances.py",
-        "line": 230,
+        "line": 264,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -78980,7 +79188,7 @@
     "references": [
       {
         "file": "api/app/services/preview.py",
-        "line": 214,
+        "line": 215,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -79060,6 +79268,17 @@
       {
         "file": "web/lib/quarterPlanMock.ts",
         "line": 446,
+        "kind": "literal"
+      }
+    ]
+  },
+  "m_a42340340e6beb57": {
+    "source": "פוסט {arg_0}",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 26,
         "kind": "literal"
       }
     ]
@@ -79381,7 +79600,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 77,
+        "line": 78,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -79421,7 +79640,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1448,
+        "line": 1449,
         "kind": "template",
         "purpose": "copy"
       }
@@ -79958,7 +80177,7 @@
     "references": [
       {
         "file": "api/app/routers/public_onboarding.py",
-        "line": 380,
+        "line": 381,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -79981,7 +80200,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 899,
+        "line": 875,
         "kind": "jsx"
       }
     ]
@@ -80137,7 +80356,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 699,
+        "line": 675,
         "kind": "literal"
       }
     ]
@@ -80595,7 +80814,7 @@
     "references": [
       {
         "file": "api/app/routers/strategy.py",
-        "line": 1378,
+        "line": 1390,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -80704,7 +80923,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 831,
+        "line": 807,
         "kind": "literal"
       }
     ]
@@ -81186,7 +81405,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 549,
+        "line": 550,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -81440,7 +81659,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 376,
+        "line": 377,
         "kind": "literal"
       },
       {
@@ -81535,7 +81754,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 457,
+        "line": 458,
         "kind": "literal"
       },
       {
@@ -81575,7 +81794,7 @@
       },
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1447,
+        "line": 1448,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -82234,6 +82453,11 @@
     "language": "he",
     "references": [
       {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 114,
+        "kind": "literal"
+      },
+      {
         "file": "web/components/AppShell.tsx",
         "line": 41,
         "kind": "literal",
@@ -82455,7 +82679,7 @@
     "references": [
       {
         "file": "api/app/routers/strategy.py",
-        "line": 1389,
+        "line": 1401,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -82683,7 +82907,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 508,
+        "line": 509,
         "kind": "template",
         "purpose": "copy"
       }
@@ -83082,7 +83306,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 119,
+        "line": 120,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -83294,6 +83518,17 @@
       }
     ]
   },
+  "m_acb10ecce011db71": {
+    "source": "לפי עלות החודש",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/page.tsx",
+        "line": 325,
+        "kind": "jsx"
+      }
+    ]
+  },
   "m_acb3bd12c2b60d33": {
     "source": "לא קיבלנו תוכנית מלאה.",
     "language": "he",
@@ -83318,13 +83553,13 @@
     "references": [
       {
         "file": "api/app/services/preview.py",
-        "line": 197,
+        "line": 198,
         "kind": "literal",
         "purpose": "copy"
       },
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1512,
+        "line": 1513,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -83698,7 +83933,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 538,
+        "line": 539,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -83848,7 +84083,7 @@
       },
       {
         "file": "api/app/routers/strategy.py",
-        "line": 1156,
+        "line": 1168,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -84012,7 +84247,7 @@
       },
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1787,
+        "line": 1788,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -84167,7 +84402,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 139,
+        "line": 161,
         "kind": "literal"
       }
     ]
@@ -84333,7 +84568,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 667,
+        "line": 643,
         "kind": "literal"
       }
     ]
@@ -84394,7 +84629,7 @@
       },
       {
         "file": "api/app/routers/strategy.py",
-        "line": 1369,
+        "line": 1381,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -85050,12 +85285,6 @@
     "language": "he",
     "references": [
       {
-        "file": "web/app/admin/page.tsx",
-        "line": 555,
-        "kind": "template",
-        "purpose": "display"
-      },
-      {
         "file": "web/components/posts/CampaignTimeline.tsx",
         "line": 269,
         "kind": "literal"
@@ -85305,7 +85534,7 @@
       },
       {
         "file": "api/app/routers/strategy.py",
-        "line": 1360,
+        "line": 1372,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -85523,7 +85752,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1792,
+        "line": 1793,
         "kind": "template",
         "purpose": "copy"
       }
@@ -85958,7 +86187,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 154,
+        "line": 176,
         "kind": "literal",
         "purpose": "display"
       }
@@ -86337,7 +86566,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 76,
+        "line": 77,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -87999,7 +88228,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 669,
+        "line": 645,
         "kind": "literal"
       }
     ]
@@ -88068,12 +88297,12 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 579,
+        "line": 555,
         "kind": "literal"
       },
       {
         "file": "web/app/admin/page.tsx",
-        "line": 692,
+        "line": 668,
         "kind": "literal",
         "purpose": "display"
       }
@@ -88135,7 +88364,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 930,
+        "line": 931,
         "kind": "template",
         "purpose": "copy"
       }
@@ -88347,7 +88576,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 530,
+        "line": 531,
         "kind": "template",
         "purpose": "copy"
       }
@@ -88941,7 +89170,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 149,
+        "line": 171,
         "kind": "literal",
         "purpose": "display"
       }
@@ -89228,7 +89457,7 @@
     "references": [
       {
         "file": "api/app/services/media_allowances.py",
-        "line": 165,
+        "line": 190,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -90074,6 +90303,17 @@
       }
     ]
   },
+  "m_bb2f7cc78647bb34": {
+    "source": "ללא שיוך לקמפיין",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 114,
+        "kind": "literal"
+      }
+    ]
+  },
   "m_bb328ba726c633d8": {
     "source": "ריזורט",
     "language": "he",
@@ -90228,6 +90468,27 @@
       {
         "file": "web/app/performance/page.tsx",
         "line": 427,
+        "kind": "literal"
+      }
+    ]
+  },
+  "m_bba91848e0c18f20": {
+    "source": "בהמתנה",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 40,
+        "kind": "literal"
+      },
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 75,
+        "kind": "literal"
+      },
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 96,
         "kind": "literal"
       }
     ]
@@ -90402,7 +90663,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 375,
+        "line": 376,
         "kind": "jsx"
       }
     ]
@@ -90595,7 +90856,7 @@
       },
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 689,
+        "line": 690,
         "kind": "template",
         "purpose": "copy"
       }
@@ -91053,12 +91314,12 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 851,
+        "line": 827,
         "kind": "literal"
       },
       {
         "file": "web/app/admin/page.tsx",
-        "line": 865,
+        "line": 841,
         "kind": "literal"
       }
     ]
@@ -91882,7 +92143,7 @@
       },
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 904,
+        "line": 905,
         "kind": "template",
         "purpose": "copy"
       }
@@ -92273,7 +92534,7 @@
     "references": [
       {
         "file": "api/app/services/media_allowances.py",
-        "line": 179,
+        "line": 207,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -92382,7 +92643,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 507,
+        "line": 508,
         "kind": "literal",
         "purpose": "display"
       },
@@ -92818,13 +93079,13 @@
     "references": [
       {
         "file": "api/app/services/preview.py",
-        "line": 231,
+        "line": 232,
         "kind": "literal",
         "purpose": "generation-instruction"
       },
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1441,
+        "line": 1442,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -93254,7 +93515,7 @@
     "references": [
       {
         "file": "api/app/services/gemini.py",
-        "line": 372,
+        "line": 379,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -93649,7 +93910,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 138,
+        "line": 160,
         "kind": "literal"
       }
     ]
@@ -93838,7 +94099,7 @@
     "references": [
       {
         "file": "api/app/routers/strategy.py",
-        "line": 508,
+        "line": 510,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -94358,7 +94619,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 113,
+        "line": 114,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -94522,7 +94783,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 939,
+        "line": 940,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -94630,7 +94891,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1168,
+        "line": 1169,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -95215,7 +95476,7 @@
     "references": [
       {
         "file": "api/app/services/campaign_revisions.py",
-        "line": 371,
+        "line": 372,
         "kind": "literal",
         "purpose": "validation"
       },
@@ -95240,18 +95501,6 @@
         "file": "web/lib/businessFields.ts",
         "line": 241,
         "kind": "literal"
-      }
-    ]
-  },
-  "m_c59f3d2f533474d2": {
-    "source": "{arg_0} קריאות",
-    "language": "he",
-    "references": [
-      {
-        "file": "web/app/admin/page.tsx",
-        "line": 558,
-        "kind": "template",
-        "purpose": "display"
       }
     ]
   },
@@ -95411,6 +95660,17 @@
       {
         "file": "web/components/landing-v2/PlanCycleHero.tsx",
         "line": 108,
+        "kind": "literal"
+      }
+    ]
+  },
+  "m_c5ff3f92d713afc0": {
+    "source": "לפי דיווח הספק",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 36,
         "kind": "literal"
       }
     ]
@@ -96132,7 +96392,7 @@
     "references": [
       {
         "file": "api/app/services/campaign_revisions.py",
-        "line": 325,
+        "line": 326,
         "kind": "literal",
         "purpose": "validation"
       },
@@ -97522,13 +97782,13 @@
     "references": [
       {
         "file": "api/app/services/campaign_revisions.py",
-        "line": 350,
+        "line": 351,
         "kind": "literal",
         "purpose": "validation"
       },
       {
         "file": "api/app/services/campaign_revisions.py",
-        "line": 353,
+        "line": 354,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -97604,7 +97864,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1559,
+        "line": 1560,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -97939,7 +98199,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 734,
+        "line": 710,
         "kind": "literal"
       }
     ]
@@ -98145,7 +98405,7 @@
     "references": [
       {
         "file": "api/app/services/generation_jobs.py",
-        "line": 451,
+        "line": 450,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -98257,7 +98517,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 113,
+        "line": 135,
         "kind": "literal"
       },
       {
@@ -98472,6 +98732,17 @@
         "file": "web/components/motion/MotionGallery.tsx",
         "line": 54,
         "kind": "template"
+      }
+    ]
+  },
+  "m_cc012d8ab9409a9c": {
+    "source": "מכסת ניסיון",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 59,
+        "kind": "literal"
       }
     ]
   },
@@ -99003,6 +99274,17 @@
       }
     ]
   },
+  "m_cd4911725fc0926e": {
+    "source": "תכנון",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 20,
+        "kind": "literal"
+      }
+    ]
+  },
   "m_cd547ee1df4d4b07": {
     "source": "חיפוש",
     "language": "he",
@@ -99301,7 +99583,7 @@
     "references": [
       {
         "file": "api/app/services/gemini.py",
-        "line": 385,
+        "line": 392,
         "kind": "template",
         "purpose": "validation"
       }
@@ -99324,7 +99606,7 @@
     "references": [
       {
         "file": "api/app/routers/strategy.py",
-        "line": 1368,
+        "line": 1380,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -99517,7 +99799,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1802,
+        "line": 1803,
         "kind": "template",
         "purpose": "copy"
       }
@@ -99947,7 +100229,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1290,
+        "line": 1291,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -100661,7 +100943,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 474,
+        "line": 475,
         "kind": "jsx"
       }
     ]
@@ -100787,7 +101069,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 704,
+        "line": 680,
         "kind": "template"
       }
     ]
@@ -100959,7 +101241,7 @@
     "references": [
       {
         "file": "api/app/services/openai_text.py",
-        "line": 153,
+        "line": 159,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -101253,7 +101535,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 117,
+        "line": 139,
         "kind": "literal"
       }
     ]
@@ -101484,12 +101766,12 @@
       },
       {
         "file": "web/app/admin/page.tsx",
-        "line": 342,
+        "line": 343,
         "kind": "jsx"
       },
       {
         "file": "web/app/admin/page.tsx",
-        "line": 870,
+        "line": 846,
         "kind": "jsx"
       },
       {
@@ -101746,7 +102028,7 @@
     "references": [
       {
         "file": "api/app/routers/public_onboarding.py",
-        "line": 408,
+        "line": 409,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -101864,7 +102146,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1789,
+        "line": 1790,
         "kind": "template",
         "purpose": "copy"
       }
@@ -102040,7 +102322,7 @@
       },
       {
         "file": "api/app/routers/strategy.py",
-        "line": 1379,
+        "line": 1391,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -102319,7 +102601,7 @@
     "references": [
       {
         "file": "api/app/routers/strategy.py",
-        "line": 649,
+        "line": 651,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -102416,7 +102698,7 @@
       },
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1068,
+        "line": 1069,
         "kind": "template",
         "purpose": "copy"
       }
@@ -102787,7 +103069,7 @@
     "references": [
       {
         "file": "api/app/services/generation_jobs.py",
-        "line": 545,
+        "line": 549,
         "kind": "template",
         "purpose": "copy"
       }
@@ -102915,7 +103197,7 @@
       },
       {
         "file": "web/lib/admin.ts",
-        "line": 143,
+        "line": 165,
         "kind": "literal"
       }
     ]
@@ -102937,7 +103219,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1433,
+        "line": 1434,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -103000,7 +103282,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 509,
+        "line": 510,
         "kind": "template",
         "purpose": "copy"
       }
@@ -103587,7 +103869,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 602,
+        "line": 578,
         "kind": "literal",
         "purpose": "display"
       }
@@ -104384,7 +104666,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 770,
+        "line": 746,
         "kind": "jsx"
       }
     ]
@@ -104640,7 +104922,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1433,
+        "line": 1434,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -105375,13 +105657,13 @@
     "references": [
       {
         "file": "api/app/routers/public_onboarding.py",
-        "line": 448,
+        "line": 449,
         "kind": "literal",
         "purpose": "copy"
       },
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 178,
+        "line": 179,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -105443,12 +105725,12 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 362,
+        "line": 363,
         "kind": "jsx"
       },
       {
         "file": "web/app/admin/page.tsx",
-        "line": 441,
+        "line": 442,
         "kind": "jsx"
       }
     ]
@@ -105612,55 +105894,55 @@
       },
       {
         "file": "api/app/routers/strategy.py",
-        "line": 590,
+        "line": 592,
         "kind": "literal",
         "purpose": "validation"
       },
       {
         "file": "api/app/routers/strategy.py",
-        "line": 644,
+        "line": 646,
         "kind": "literal",
         "purpose": "validation"
       },
       {
         "file": "api/app/routers/strategy.py",
-        "line": 728,
+        "line": 732,
         "kind": "literal",
         "purpose": "validation"
       },
       {
         "file": "api/app/routers/strategy.py",
-        "line": 787,
+        "line": 791,
         "kind": "literal",
         "purpose": "validation"
       },
       {
         "file": "api/app/routers/strategy.py",
-        "line": 853,
+        "line": 861,
         "kind": "literal",
         "purpose": "validation"
       },
       {
         "file": "api/app/routers/strategy.py",
-        "line": 940,
+        "line": 948,
         "kind": "literal",
         "purpose": "validation"
       },
       {
         "file": "api/app/routers/strategy.py",
-        "line": 1085,
+        "line": 1097,
         "kind": "literal",
         "purpose": "validation"
       },
       {
         "file": "api/app/routers/strategy.py",
-        "line": 1121,
+        "line": 1133,
         "kind": "literal",
         "purpose": "validation"
       },
       {
         "file": "api/app/routers/strategy.py",
-        "line": 1151,
+        "line": 1163,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -106247,7 +106529,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 377,
+        "line": 378,
         "kind": "literal"
       },
       {
@@ -107136,7 +107418,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 783,
+        "line": 759,
         "kind": "jsx"
       }
     ]
@@ -107575,7 +107857,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 804,
+        "line": 780,
         "kind": "jsx"
       },
       {
@@ -108468,7 +108750,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 705,
+        "line": 681,
         "kind": "literal"
       },
       {
@@ -108951,7 +109233,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 148,
+        "line": 170,
         "kind": "literal",
         "purpose": "display"
       }
@@ -109375,13 +109657,13 @@
       },
       {
         "file": "web/lib/admin.ts",
-        "line": 153,
+        "line": 175,
         "kind": "literal",
         "purpose": "display"
       },
       {
         "file": "web/lib/admin.ts",
-        "line": 164,
+        "line": 186,
         "kind": "literal"
       }
     ]
@@ -109751,6 +110033,18 @@
         "file": "web/components/PostEditor.tsx",
         "line": 1417,
         "kind": "literal"
+      }
+    ]
+  },
+  "m_e2d1cf93e6b0efe9": {
+    "source": "מכסת היצירה והניתוח לתקופה הזו נוצלה. אפשר להמשיך לערוך ידנית את התוכן ששמרתם.",
+    "language": "he",
+    "references": [
+      {
+        "file": "api/app/services/media_allowances.py",
+        "line": 39,
+        "kind": "literal",
+        "purpose": "copy"
       }
     ]
   },
@@ -110193,7 +110487,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 448,
+        "line": 449,
         "kind": "jsx"
       }
     ]
@@ -110470,7 +110764,7 @@
     "references": [
       {
         "file": "api/app/services/openai_text.py",
-        "line": 114,
+        "line": 115,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -110527,7 +110821,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 477,
+        "line": 478,
         "kind": "literal"
       }
     ]
@@ -111222,7 +111516,7 @@
       },
       {
         "file": "api/app/routers/strategy.py",
-        "line": 1358,
+        "line": 1370,
         "kind": "template",
         "purpose": "copy"
       }
@@ -111690,6 +111984,11 @@
     "language": "he",
     "references": [
       {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 34,
+        "kind": "literal"
+      },
+      {
         "file": "web/components/posts/preparation/PhotosStep.tsx",
         "line": 376,
         "kind": "literal"
@@ -111946,7 +112245,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 457,
+        "line": 458,
         "kind": "literal",
         "purpose": "display"
       },
@@ -112269,6 +112568,17 @@
       {
         "file": "web/components/start/StepQuarter.tsx",
         "line": 438,
+        "kind": "literal"
+      }
+    ]
+  },
+  "m_e81fd7702ea7720c": {
+    "source": "ניסיונות",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 74,
         "kind": "literal"
       }
     ]
@@ -113015,7 +113325,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 93,
+        "line": 94,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -113658,7 +113968,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 597,
+        "line": 573,
         "kind": "jsx"
       }
     ]
@@ -113997,7 +114307,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1048,
+        "line": 1049,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -114901,7 +115211,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 458,
+        "line": 459,
         "kind": "literal",
         "purpose": "display"
       }
@@ -116263,7 +116573,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 92,
+        "line": 93,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -116330,7 +116640,7 @@
     "references": [
       {
         "file": "api/app/services/generation_jobs.py",
-        "line": 671,
+        "line": 675,
         "kind": "template",
         "purpose": "copy"
       }
@@ -116589,6 +116899,17 @@
       }
     ]
   },
+  "m_ef9be115da22193d": {
+    "source": "ארבעת החודשים האחרונים",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 83,
+        "kind": "literal"
+      }
+    ]
+  },
   "m_ef9be5142fdf7702": {
     "source": "עמוד Meta",
     "language": "he",
@@ -116606,7 +116927,7 @@
     "references": [
       {
         "file": "api/app/services/gemini.py",
-        "line": 44,
+        "line": 45,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -117644,13 +117965,24 @@
       }
     ]
   },
+  "m_f254635c3813af69": {
+    "source": "יתרה",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 68,
+        "kind": "literal"
+      }
+    ]
+  },
   "m_f26138208cc19908": {
     "source": "לבטל",
     "language": "he",
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 694,
+        "line": 670,
         "kind": "literal"
       },
       {
@@ -117722,6 +118054,17 @@
       }
     ]
   },
+  "m_f264ffa97f64996d": {
+    "source": "מכסת מנוי",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 59,
+        "kind": "literal"
+      }
+    ]
+  },
   "m_f2712f02c3d95ec2": {
     "source": "נבנה את הפוסט סביב מה שצילמתם. נציע נוסח וכיתוב שמתאימים לקהל ולמטרה, ונשמור על הצילום המקורי.",
     "language": "he",
@@ -117739,7 +118082,7 @@
     "references": [
       {
         "file": "api/app/services/gemini.py",
-        "line": 139,
+        "line": 143,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -117917,7 +118260,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1437,
+        "line": 1438,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -117929,7 +118272,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 685,
+        "line": 686,
         "kind": "template",
         "purpose": "copy"
       }
@@ -118292,7 +118635,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 227,
+        "line": 249,
         "kind": "literal"
       }
     ]
@@ -118742,7 +119085,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 680,
+        "line": 656,
         "kind": "template"
       }
     ]
@@ -118843,7 +119186,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 212,
+        "line": 234,
         "kind": "literal"
       }
     ]
@@ -118915,7 +119258,7 @@
       },
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1172,
+        "line": 1173,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -119282,7 +119625,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 1570,
+        "line": 1571,
         "kind": "template",
         "purpose": "copy"
       }
@@ -120302,13 +120645,13 @@
     "references": [
       {
         "file": "api/app/routers/strategy.py",
-        "line": 1190,
+        "line": 1202,
         "kind": "literal",
         "purpose": "validation"
       },
       {
         "file": "api/app/routers/strategy.py",
-        "line": 1302,
+        "line": 1314,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -120691,7 +121034,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 521,
+        "line": 522,
         "kind": "jsx"
       },
       {
@@ -121281,13 +121624,13 @@
     "references": [
       {
         "file": "api/app/services/gemini.py",
-        "line": 315,
+        "line": 322,
         "kind": "literal",
         "purpose": "validation"
       },
       {
         "file": "api/app/services/gemini.py",
-        "line": 338,
+        "line": 345,
         "kind": "literal",
         "purpose": "validation"
       },
@@ -121672,7 +122015,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 525,
+        "line": 526,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -121873,7 +122216,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 95,
+        "line": 96,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -122069,6 +122412,17 @@
       }
     ]
   },
+  "m_fb5d8b8f767942d9": {
+    "source": "ליטוש",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 19,
+        "kind": "literal"
+      }
+    ]
+  },
   "m_fb61ebaa13cee0d3": {
     "source": "חזרנו לשגרה: מחמצת, מאפים חמים וקפה, כל בוקר מ-07:00.",
     "language": "he",
@@ -122123,6 +122477,17 @@
       {
         "file": "web/components/landing-v2/QuestionnaireDemo.tsx",
         "line": 78,
+        "kind": "literal"
+      }
+    ]
+  },
+  "m_fb76597681c2bb39": {
+    "source": "עיצוב",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/admin/Consumption.tsx",
+        "line": 19,
         "kind": "literal"
       }
     ]
@@ -122761,7 +123126,7 @@
     "references": [
       {
         "file": "web/app/admin/page.tsx",
-        "line": 686,
+        "line": 662,
         "kind": "template"
       }
     ]
@@ -123849,7 +124214,7 @@
     "references": [
       {
         "file": "api/app/services/strategy_reveal.py",
-        "line": 519,
+        "line": 520,
         "kind": "template",
         "purpose": "copy"
       }
@@ -123975,7 +124340,7 @@
     "references": [
       {
         "file": "web/lib/admin.ts",
-        "line": 209,
+        "line": 231,
         "kind": "literal"
       }
     ]
@@ -123984,11 +124349,6 @@
     "source": "חודש",
     "language": "he",
     "references": [
-      {
-        "file": "web/app/admin/page.tsx",
-        "line": 545,
-        "kind": "jsx"
-      },
       {
         "file": "web/components/plan/QuarterPlanView.tsx",
         "line": 725,
@@ -124109,13 +124469,13 @@
     "references": [
       {
         "file": "api/app/services/media_allowances.py",
-        "line": 156,
+        "line": 178,
         "kind": "literal",
         "purpose": "validation"
       },
       {
         "file": "api/app/services/media_allowances.py",
-        "line": 153,
+        "line": 175,
         "kind": "literal",
         "purpose": "validation"
       }

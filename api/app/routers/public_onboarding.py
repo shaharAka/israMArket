@@ -150,7 +150,8 @@ class _Gate:
             if future is not None:
                 self.slots.release()
                 return future
-            future = self.pool.submit(run)
+            from contextvars import copy_context
+            future = self.pool.submit(copy_context().run, run)
             self.inflight[key] = future
             return future
 

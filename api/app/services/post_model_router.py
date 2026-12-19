@@ -12,12 +12,12 @@ explicitly. The legacy `gemini` alias follows TEXT_PROVIDER; `openai` pins Sol.
 from __future__ import annotations
 
 import logging
-from concurrent.futures import ThreadPoolExecutor
-from concurrent.futures import TimeoutError as FutureTimeout
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
+from contextvars import copy_context
 from typing import Any, Callable
 
 from app.config import get_settings
-from app.services import gemini, meta_model
+from app.services import gemini, meta_model, model_usage
 from app.services.jsonutil import dumps
 
 log = logging.getLogger(__name__)
@@ -60,6 +60,10 @@ def write_posts_with(
     meta_id = _meta_model_for(name)
     if meta_id is None:
         raise ValueError(f"Unknown post model {model_name!r}. Use one of: {', '.join(MODEL_NAMES)}.")
+    if model_usage.scoped_account():
+        # Unpriced experiments stay offline. post_json can use its priced fallback.
+        meta_model.assert_allowed_model(meta_id)
+        raise meta_model.ModelError("No account tariff for this model", code="unpriced_request")
     parsed = meta_model.chat_json(prompt, schema, model=meta_id, system=system or gemini.SYSTEM_HE, timeout=timeout)
     return dumps(parsed)
 
@@ -74,7 +78,7 @@ GUARD_GRACE_SECONDS = 2.0
 
 def _within(seconds: float, fn: Callable[[], str]) -> str:
     """`fn()`, or ModelTimeout once `seconds` have passed, whatever the call is doing."""
-    future = _guard_pool.submit(fn)
+    future = _guard_pool.submit(copy_context().run, fn)
     try:
         return future.result(timeout=seconds)
     except FutureTimeout as exc:

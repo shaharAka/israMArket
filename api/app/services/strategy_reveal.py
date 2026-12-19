@@ -43,6 +43,7 @@ import json
 import logging
 import re
 import time
+from contextvars import copy_context
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from typing import Any, Literal
@@ -1655,7 +1656,7 @@ def build_sample_posts(draft: OnboardingDraft, direction: dict, strategy: dict, 
 
     pool = ThreadPoolExecutor(max_workers=3, thread_name_prefix="sample-post")
     try:
-        futures = [pool.submit(write, slot) for slot in range(3)]
+        futures = [pool.submit(copy_context().run, write, slot) for slot in range(3)]
         results, errors = [], []
         for future in futures:
             try:

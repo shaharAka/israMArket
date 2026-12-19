@@ -319,6 +319,7 @@ def run(bind, revision_id):
         items = loads(row.items_json, [])
         with model_usage.attributed(business.id, bind=bind):
             for item in items:
+                model_usage.tag(row.kind, strategy, item["uid"])
                 try:
                     fresh = next((p for p in posts_of(strategy) if p.get("uid") == item["uid"]), None)
                     if not fresh or protected(fresh) or fingerprint(fresh) != item["base_hash"]:

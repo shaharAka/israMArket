@@ -360,6 +360,14 @@ class MediaAttempt(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
     # Attribution only: deleting a workspace must not replenish account allowance.
     workspace_id: Mapped[int] = mapped_column(Integer)
+    campaign_month: Mapped[str] = mapped_column(String(7), default="")
+    post_uid: Mapped[str] = mapped_column(String(80), default="")
+    operation: Mapped[str] = mapped_column(String(32), default="")
+    basis: Mapped[str] = mapped_column(String(16), default="")
+    # Output includes reasoning. Duration is billable seconds (source + output for edits).
+    input_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    output_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    seconds: Mapped[int] = mapped_column(Integer, default=0)
     allowance_id: Mapped[int] = mapped_column(ForeignKey("media_allowances.id"), index=True)
     request_key: Mapped[str] = mapped_column(String(150))
     kind: Mapped[str] = mapped_column(String(10))
@@ -384,6 +392,7 @@ class ImageUsage(Base):
 
     __tablename__ = "image_usage"
 
+    attempt_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     business_id: Mapped[int] = mapped_column(ForeignKey("businesses.id"), index=True)
     post_uid: Mapped[str] = mapped_column(String(40), default="")
@@ -413,6 +422,7 @@ class ModelUsage(Base):
 
     __tablename__ = "model_usage"
 
+    attempt_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     business_id: Mapped[int] = mapped_column(ForeignKey("businesses.id"), index=True)
     model: Mapped[str] = mapped_column(String(80), default="")

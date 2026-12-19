@@ -42,6 +42,15 @@ class MuseTest(unittest.TestCase):
         return video.generate(None, SimpleNamespace(id=1, user_id=29), {"creative_brief": {"assets":[{"description":"private"}]}},
                               {}, "quiet", "job", seconds=8, **kw)
 
+    def test_local_export_failure_keeps_the_provider_charge(self):
+        with patch.object(muse_video, "render", return_value=(b"video", "job_1")), \
+                patch.object(video, "finish_bytes", side_effect=HTTPException(502, "export failed")), \
+                self.assertRaises(HTTPException):
+            self.generate()
+        self.settle.assert_called_once()
+        self.assertEqual(self.settle.call_args.kwargs["state"], "succeeded")
+        self.assertAlmostEqual(self.settle.call_args.kwargs["cost_usd"], .64)
+
     def test_defaults_and_ceiling(self):
         self.assertEqual(Settings.model_fields["muse_image_model"].default, "muse-image-2.0")
         self.assertEqual(Settings.model_fields["video_model"].default, muse_video.MODEL)

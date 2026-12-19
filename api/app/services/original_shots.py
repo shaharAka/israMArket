@@ -61,12 +61,15 @@ def transcribe(path, start, duration):
             raise ValueError()
         audio = extract(path, start, duration, ["-vn", "-map", "0:a:0", "-ac", "1", "-ar", "16000",
                                                  "-f", "wav", "pipe:1"]).stdout
-        response = httpx.post("https://api.openai.com/v1/audio/transcriptions",
-                              headers={"Authorization": "Bearer " + key}, timeout=45,
-                              files={"file": ("excerpt.wav", audio, "audio/wav")},
-                              data={"model": "whisper-1", "response_format": "verbose_json",
-                                    "timestamp_granularities[]": "word"})
-        response.raise_for_status()
+        from app.services import model_usage
+        with model_usage.metered("whisper-1", audio_seconds=duration) as receipt:
+            response = httpx.post("https://api.openai.com/v1/audio/transcriptions",
+                                  headers={"Authorization": "Bearer " + key}, timeout=45,
+                                  files={"file": ("excerpt.wav", audio, "audio/wav")},
+                                  data={"model": "whisper-1", "response_format": "verbose_json",
+                                        "timestamp_granularities[]": "word"})
+            response.raise_for_status()
+            receipt["audio"] = True
         return subtitles(response.json()["words"], duration)
     except (httpx.HTTPError, subprocess.SubprocessError, ValueError, TypeError, KeyError, AttributeError):
         raise HTTPException(422, "לא הצלחנו לתמלל את הקטע. בדקו ששומעים דיבור או נסו שוב בלי כתוביות.") from None
