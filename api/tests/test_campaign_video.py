@@ -18,6 +18,19 @@ from app.services import campaign_video as video
 
 
 class VideoTest(unittest.TestCase):
+    def test_looped_titles_and_music_end_at_the_clip_boundary(self):
+        from app.services import reel_finish
+        command = []
+        with tempfile.TemporaryDirectory() as root, \
+                mock.patch.object(reel_finish, "plate", return_value=b"png"), \
+                mock.patch.object(subprocess, "run", return_value=SimpleNamespace(stdout=b"")):
+            reel_finish.compose(command, Path(root), "null", 1.5, ["a", "b", "c"],
+                                "minimal", {}, "brand", None, 0, False, "editorial")
+        inputs = [i for i, arg in enumerate(command) if arg == "-i"]
+        self.assertEqual(len(inputs), 4)
+        for i in inputs:
+            self.assertEqual(command[i-2:i], ["-t", "1.5"])
+
     def test_portrait_crop_follows_second_shot_without_covering_wide_outro(self):
         if not shutil.which("ffmpeg"):
             self.skipTest("ffmpeg unavailable")

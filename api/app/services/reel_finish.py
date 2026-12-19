@@ -117,7 +117,9 @@ def compose(command, root, scale, duration, titles, music, colors, brand, overla
         for i, title in enumerate(titles):
             path = root / f"title{i}.png"
             path.write_bytes(plate(title, brand, colors, i == 2, title_style))
-            command += ["-loop", "1", "-framerate", "24", "-i", str(path)]
+            # Bound each loop at the input too. An output-only -t can leave
+            # FFmpeg waiting on the other overlays when mixing short clips.
+            command += ["-loop", "1", "-framerate", "24", "-t", str(duration), "-i", str(path)]
             begin, end = stops[i:i+2]
             alpha = f"fade=t=in:st={begin}:d={fade}:alpha=1," if i else ""
             if i < 2:
@@ -128,7 +130,7 @@ def compose(command, root, scale, duration, titles, music, colors, brand, overla
             index += 1
     audio_map = [] if mute else ["-map", f"{audio_index}:a:0?"]
     if music in TRACKS and not mute:
-        command += ["-stream_loop", "-1", "-i", str(ASSETS / (music + ".m4a"))]
+        command += ["-stream_loop", "-1", "-t", str(duration), "-i", str(ASSETS / (music + ".m4a"))]
         source = root / ("audio-source.mp4" if audio_index else "source.mp4")
         audio = subprocess.run(["ffprobe", "-v", "error", "-protocol_whitelist", "file,pipe",
                                 "-select_streams", "a:0", "-show_entries", "stream=index", "-of", "csv=p=0",
