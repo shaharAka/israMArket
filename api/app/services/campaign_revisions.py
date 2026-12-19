@@ -101,6 +101,7 @@ def create(db, business, strategy, *, request_id, uids, kind, instruction, optio
         if len(selected) != 1:
             raise HTTPException(422, "בחרו פוסט אחד לעריכה.")
         asset, path = original_creative.selected(db, business, options.get("asset_id"))
+        original_creative.reference(db, business, options)
         if asset.kind == "video":
             original_creative.excerpt(path, options)
     if kind in {"image", "video", "video_edit"}:
@@ -148,7 +149,7 @@ def propose(db, business, strategy, post, kind, instruction, request_key, option
     target["creative_brief"] = creative_brief.for_post(target, business, strategy, db)
     extra = loads(strategy.roadmap_json, {})
     scraped = loads(business.scraped_profile_json, {})
-    brand = extra.get("brand_language") or scraped.get("brand_language") or {}
+    brand = creative_brief.current_brand(extra, scraped)
     dna = design_dna.dna_for_posts(business)
     if kind == "polish":
         from app.services import original_creative
@@ -197,8 +198,10 @@ def propose(db, business, strategy, post, kind, instruction, request_key, option
         raw_asset_id = options.get("asset_id") or post.get("video_raw_asset_id") or post.get("video_asset_id")
         if kind in {"video_edit", "finish"}:
             source_asset, path = video.own_asset(db, business, raw_asset_id)
-            source_data = video.finish_bytes(path.read_bytes(), start=options.get("start",0), end=options.get("end"),
-                                            max_duration=5 if kind == "video_edit" else 30)
+            source_data = path.read_bytes()
+            if kind == "video_edit":
+                source_data = video.finish_bytes(source_data, start=options.get("start", 0),
+                                                 end=options.get("end"), max_duration=5)
         if kind == "video":
             from app.services.designer import plan_post_design
             from app.services.creative_director import apply_layout
@@ -232,7 +235,23 @@ def propose(db, business, strategy, post, kind, instruction, request_key, option
         style = options.get("title_style", "auto")
         if style == "auto":
             style = direction.get("title_style") or "clean"
+        saved = post.get("video_finish") or {}
+        same_excerpt = (kind == "finish" and direction.get("source") == "original"
+                        and direction.get("asset_ids") == [raw_asset_id]
+                        and options.get("start", 0) == saved.get("start", 0)
+                        and options.get("end") == saved.get("end") and titles)
+        edit = direction.get("edit") if same_excerpt else None
+        if options.get("subtitles") is not None:
+            lines = options["subtitles"]
+            if not edit or len(lines) != len(edit["subtitles"]) or any(not s.strip() for s in lines):
+                raise HTTPException(422, "בדקו שהכתוביות מתאימות לקטע שבחרתם.")
+            for segment, line in zip(edit["subtitles"], lines):
+                segment["text"] = line.strip()
+        if not edit:
+            direction.pop("edit", None)
+        trim = {"start": options.get("start", 0), "end": options.get("end")} if kind == "finish" else {}
         finished = video.finish_bytes(source_data, title_style=style, overlay=None if titles else overlay, titles=titles,
+                                      edit=edit, **trim,
                                       music=music, colors=(dna or {}).get("colors"), brand=business.name)
         target["video_finish"] = {"titles": titles or [], "music": music, "title_style": style,
                                   "start": options.get("start", 0) if kind == "finish" else 0,
@@ -250,6 +269,7 @@ def propose(db, business, strategy, post, kind, instruction, request_key, option
             target.pop(field, None)
     all_posts[index] = target
     if kind == "layout":
+        (target.get("creative_direction") or {}).pop("artwork", None)
         choices = dna_compositions(dna)
         current = (target.get("design") or {}).get("composition")
         alternatives = [c for c in choices if c != current]

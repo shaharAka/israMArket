@@ -5,6 +5,13 @@
 // Message: connect Instagram, paste the Story link, and see the count with its read date.
 export const RELEASES = [
   {
+    id: "2026-12-19-direction", date: "2026-12-19",
+    title: "הצילום שלכם, בסגנון שלכם",
+    summary: "אפשר לבחור תמונה להשראה ולשמור דוגמאות מסגנון הכתיבה שלכם. העריכה מתחשבת במותג ובמה שרואים בכל שוט.",
+    detail: "בסרטון עם דיבור אפשר להוסיף כתוביות ולתקן אותן בעורך הסרטון.",
+    href: "/campaign", action: "לקמפיין",
+  },
+  {
     id: "2026-12-19-originals", date: "2026-12-19",
     title: "הפוסט מתחיל בצילום שלכם",
     summary: "בוחרים פוסט בקמפיין ומעלים תמונה או סרטון. המערכת מציעה נוסח וכיתובים לפי מה שרואים בצילום.",

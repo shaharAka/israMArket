@@ -5,7 +5,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 51,
+        "line": 58,
         "kind": "literal",
         "purpose": "display"
       }
@@ -231,6 +231,18 @@
         "file": "web/components/design/FindingRehearsal.tsx",
         "line": 44,
         "kind": "literal"
+      }
+    ]
+  },
+  "m_0062e2cbab8b3a01": {
+    "source": "בחרו תמונה אחרת להשראה.",
+    "language": "he",
+    "references": [
+      {
+        "file": "api/app/services/original_creative.py",
+        "line": 69,
+        "kind": "literal",
+        "purpose": "validation"
       }
     ]
   },
@@ -767,7 +779,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 60,
+        "line": 67,
         "kind": "literal"
       }
     ]
@@ -1081,7 +1093,7 @@
     "references": [
       {
         "file": "web/components/CardCanvas.tsx",
-        "line": 47,
+        "line": 48,
         "kind": "literal"
       }
     ]
@@ -1838,13 +1850,13 @@
     "references": [
       {
         "file": "api/app/routers/campaign.py",
-        "line": 75,
+        "line": 78,
         "kind": "literal",
         "purpose": "validation"
       },
       {
         "file": "api/app/services/campaign_revisions.py",
-        "line": 339,
+        "line": 359,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -2698,7 +2710,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 107,
+        "line": 110,
         "kind": "literal"
       }
     ]
@@ -2764,7 +2776,7 @@
       },
       {
         "file": "api/app/services/campaign_revisions.py",
-        "line": 376,
+        "line": 396,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -2967,12 +2979,12 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 93,
+        "line": 96,
         "kind": "literal"
       },
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 266,
+        "line": 275,
         "kind": "literal"
       }
     ]
@@ -3066,7 +3078,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 52,
+        "line": 59,
         "kind": "literal"
       }
     ]
@@ -3597,7 +3609,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 308,
+        "line": 317,
         "kind": "literal"
       }
     ]
@@ -4344,7 +4356,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 404,
+        "line": 434,
         "kind": "literal"
       }
     ]
@@ -4448,7 +4460,7 @@
     "references": [
       {
         "file": "api/app/services/creative_director.py",
-        "line": 195,
+        "line": 196,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -5522,7 +5534,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 227,
+        "line": 234,
         "kind": "literal"
       }
     ]
@@ -6400,7 +6412,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 101,
+        "line": 108,
         "kind": "literal"
       }
     ]
@@ -6604,12 +6616,12 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 89,
+        "line": 96,
         "kind": "literal"
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 110,
+        "line": 117,
         "kind": "literal"
       }
     ]
@@ -7013,7 +7025,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 257,
+        "line": 264,
         "kind": "literal"
       }
     ]
@@ -7576,7 +7588,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 290,
+        "line": 297,
         "kind": "literal"
       }
     ]
@@ -8157,7 +8169,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 88,
+        "line": 95,
         "kind": "literal"
       }
     ]
@@ -8375,7 +8387,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 200,
+        "line": 207,
         "kind": "literal"
       }
     ]
@@ -8685,19 +8697,19 @@
     "references": [
       {
         "file": "api/app/services/creative_director.py",
-        "line": 178,
+        "line": 179,
         "kind": "literal",
         "purpose": "validation"
       },
       {
         "file": "api/app/services/creative_director.py",
-        "line": 190,
+        "line": 191,
         "kind": "literal",
         "purpose": "validation"
       },
       {
         "file": "api/app/services/original_creative.py",
-        "line": 125,
+        "line": 184,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -9755,7 +9767,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 255,
+        "line": 262,
         "kind": "literal"
       }
     ]
@@ -9922,7 +9934,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 411,
+        "line": 441,
         "kind": "literal"
       }
     ]
@@ -10151,7 +10163,7 @@
     "references": [
       {
         "file": "api/app/services/creative_director.py",
-        "line": 180,
+        "line": 181,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -10962,7 +10974,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 312,
+        "line": 319,
         "kind": "literal"
       }
     ]
@@ -11563,6 +11575,17 @@
       }
     ]
   },
+  "m_180611634b86b9dd": {
+    "source": "בסרטון עם דיבור אפשר להוסיף כתוביות ולתקן אותן בעורך הסרטון.",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/lib/releases.ts",
+        "line": 11,
+        "kind": "literal"
+      }
+    ]
+  },
   "m_180df967b42254e1": {
     "source": "תושבי יפו, נווה צדק ופלורנטין, בעיקר זוגות עם ילדים בגיל בית ספר. קונים פעם-פעמיים בשבוע, מכירים בשם את מי שעומד מאחורי הדלפק, ומתכננים את השישי מראש. הם שמים לב למחיר של מארז שלם, פחות למחיר של לחם אחד.",
     "language": "he",
@@ -11710,7 +11733,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 278,
+        "line": 285,
         "kind": "literal"
       }
     ]
@@ -12052,7 +12075,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 86,
+        "line": 93,
         "kind": "literal",
         "purpose": "display"
       }
@@ -12832,7 +12855,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 275,
+        "line": 284,
         "kind": "literal"
       }
     ]
@@ -12900,7 +12923,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 399,
+        "line": 429,
         "kind": "literal"
       }
     ]
@@ -14026,7 +14049,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 412,
+        "line": 442,
         "kind": "literal"
       }
     ]
@@ -15149,7 +15172,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 59,
+        "line": 66,
         "kind": "literal"
       }
     ]
@@ -16460,7 +16483,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 199,
+        "line": 206,
         "kind": "literal"
       }
     ]
@@ -16665,7 +16688,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 215,
+        "line": 222,
         "kind": "literal"
       }
     ]
@@ -16732,7 +16755,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 360,
+        "line": 382,
         "kind": "literal"
       }
     ]
@@ -17398,7 +17421,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 268,
+        "line": 275,
         "kind": "literal",
         "purpose": "display"
       }
@@ -18326,7 +18349,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 322,
+        "line": 331,
         "kind": "literal"
       }
     ]
@@ -18383,7 +18406,7 @@
     "references": [
       {
         "file": "web/components/CardCanvas.tsx",
-        "line": 43,
+        "line": 44,
         "kind": "literal",
         "purpose": "display"
       }
@@ -19077,7 +19100,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 128,
+        "line": 135,
         "kind": "literal",
         "purpose": "display"
       }
@@ -19100,7 +19123,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 65,
+        "line": 72,
         "kind": "literal",
         "purpose": "display"
       }
@@ -19180,7 +19203,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 415,
+        "line": 445,
         "kind": "literal"
       },
       {
@@ -19384,7 +19407,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 296,
+        "line": 303,
         "kind": "literal",
         "purpose": "display"
       }
@@ -19581,7 +19604,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 130,
+        "line": 137,
         "kind": "literal"
       }
     ]
@@ -19778,7 +19801,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 388,
+        "line": 410,
         "kind": "literal"
       }
     ]
@@ -19813,7 +19836,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 169,
+        "line": 176,
         "kind": "literal"
       }
     ]
@@ -20397,12 +20420,12 @@
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 96,
+        "line": 103,
         "kind": "literal"
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 138,
+        "line": 145,
         "kind": "literal"
       }
     ]
@@ -21364,7 +21387,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 184,
+        "line": 191,
         "kind": "literal",
         "purpose": "display"
       }
@@ -21685,7 +21708,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 311,
+        "line": 318,
         "kind": "literal"
       }
     ]
@@ -22768,7 +22791,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 364,
+        "line": 386,
         "kind": "literal"
       }
     ]
@@ -22903,17 +22926,17 @@
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 222,
+        "line": 229,
         "kind": "literal"
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 250,
+        "line": 257,
         "kind": "literal"
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 292,
+        "line": 299,
         "kind": "literal"
       }
     ]
@@ -23038,7 +23061,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 269,
+        "line": 278,
         "kind": "literal"
       }
     ]
@@ -26421,12 +26444,12 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 299,
+        "line": 308,
         "kind": "literal"
       },
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 308,
+        "line": 317,
         "kind": "literal"
       }
     ]
@@ -27106,7 +27129,7 @@
       },
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 277,
+        "line": 286,
         "kind": "literal"
       },
       {
@@ -27128,7 +27151,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 362,
+        "line": 384,
         "kind": "literal"
       },
       {
@@ -27625,7 +27648,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 214,
+        "line": 221,
         "kind": "literal"
       }
     ]
@@ -28758,7 +28781,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 193,
+        "line": 200,
         "kind": "literal"
       }
     ]
@@ -28819,7 +28842,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 380,
+        "line": 402,
         "kind": "literal"
       }
     ]
@@ -28968,7 +28991,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 10,
+        "line": 17,
         "kind": "literal"
       }
     ]
@@ -29025,7 +29048,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 263,
+        "line": 272,
         "kind": "literal"
       }
     ]
@@ -29206,7 +29229,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 324,
+        "line": 333,
         "kind": "literal"
       }
     ]
@@ -30726,7 +30749,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 226,
+        "line": 233,
         "kind": "literal",
         "purpose": "display"
       }
@@ -30814,7 +30837,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 392,
+        "line": 414,
         "kind": "literal"
       }
     ]
@@ -30895,7 +30918,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 326,
+        "line": 335,
         "kind": "literal"
       }
     ]
@@ -30978,7 +31001,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 108,
+        "line": 115,
         "kind": "literal"
       }
     ]
@@ -31341,6 +31364,18 @@
       }
     ]
   },
+  "m_3fe6695421c409c0": {
+    "source": "לא הצלחנו לתמלל את הקטע. בדקו ששומעים דיבור או נסו שוב בלי כתוביות.",
+    "language": "he",
+    "references": [
+      {
+        "file": "api/app/services/original_shots.py",
+        "line": 72,
+        "kind": "literal",
+        "purpose": "validation"
+      }
+    ]
+  },
   "m_3ff265de4c30cd6c": {
     "source": "קנייה מפרסום עולה {arg_0}-{arg_1} ₪ (Kan Media, חנויות אונליין בישראל, בלי פילוח לפי תחום).",
     "language": "he",
@@ -31415,7 +31450,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 282,
+        "line": 291,
         "kind": "literal"
       },
       {
@@ -31810,7 +31845,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 213,
+        "line": 220,
         "kind": "literal"
       }
     ]
@@ -32044,7 +32079,7 @@
     "references": [
       {
         "file": "api/app/services/campaign_revisions.py",
-        "line": 314,
+        "line": 334,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -32106,7 +32141,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 17,
+        "line": 24,
         "kind": "literal"
       }
     ]
@@ -32241,7 +32276,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 74,
+        "line": 81,
         "kind": "literal"
       }
     ]
@@ -32359,7 +32394,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 387,
+        "line": 409,
         "kind": "literal"
       }
     ]
@@ -32666,7 +32701,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 384,
+        "line": 406,
         "kind": "literal"
       }
     ]
@@ -33058,7 +33093,7 @@
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 40,
+        "line": 47,
         "kind": "literal"
       }
     ]
@@ -33496,7 +33531,7 @@
       },
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 255,
+        "line": 264,
         "kind": "literal"
       }
     ]
@@ -33890,7 +33925,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 271,
+        "line": 278,
         "kind": "literal"
       }
     ]
@@ -34026,6 +34061,18 @@
         "file": "web/app/performance/page.tsx",
         "line": 324,
         "kind": "literal"
+      }
+    ]
+  },
+  "m_4577cbeb2f90c7c0": {
+    "source": "בדקו שהכתוביות מתאימות לקטע שבחרתם.",
+    "language": "he",
+    "references": [
+      {
+        "file": "api/app/services/campaign_revisions.py",
+        "line": 247,
+        "kind": "literal",
+        "purpose": "validation"
       }
     ]
   },
@@ -34420,7 +34467,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 207,
+        "line": 214,
         "kind": "literal"
       }
     ]
@@ -34717,7 +34764,7 @@
       },
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 269,
+        "line": 278,
         "kind": "literal"
       }
     ]
@@ -35045,7 +35092,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 248,
+        "line": 255,
         "kind": "literal"
       }
     ]
@@ -35361,12 +35408,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 277,
-        "kind": "literal"
-      },
-      {
-        "file": "web/lib/releases.ts",
-        "line": 124,
+        "line": 286,
         "kind": "literal"
       },
       {
@@ -35376,7 +35418,7 @@
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 180,
+        "line": 138,
         "kind": "literal"
       },
       {
@@ -35387,6 +35429,11 @@
       {
         "file": "web/lib/releases.ts",
         "line": 194,
+        "kind": "literal"
+      },
+      {
+        "file": "web/lib/releases.ts",
+        "line": 201,
         "kind": "literal"
       },
       {
@@ -35575,17 +35622,17 @@
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 117,
+        "line": 124,
         "kind": "literal"
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 145,
+        "line": 152,
         "kind": "literal"
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 171,
+        "line": 178,
         "kind": "literal"
       }
     ]
@@ -36212,7 +36259,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 412,
+        "line": 442,
         "kind": "literal"
       }
     ]
@@ -36661,7 +36708,7 @@
     "references": [
       {
         "file": "web/app/brand/page.tsx",
-        "line": 79,
+        "line": 87,
         "kind": "literal"
       }
     ]
@@ -36954,7 +37001,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 170,
+        "line": 177,
         "kind": "literal"
       }
     ]
@@ -37104,7 +37151,7 @@
     "references": [
       {
         "file": "web/components/CardCanvas.tsx",
-        "line": 45,
+        "line": 46,
         "kind": "literal"
       }
     ]
@@ -37713,7 +37760,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 38,
+        "line": 45,
         "kind": "literal"
       }
     ]
@@ -38455,7 +38502,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 392,
+        "line": 414,
         "kind": "literal"
       }
     ]
@@ -38796,7 +38843,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 310,
+        "line": 317,
         "kind": "literal",
         "purpose": "display"
       }
@@ -39083,7 +39130,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 262,
+        "line": 271,
         "kind": "literal"
       }
     ]
@@ -39094,7 +39141,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 53,
+        "line": 60,
         "kind": "literal"
       }
     ]
@@ -39195,7 +39242,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 153,
+        "line": 160,
         "kind": "literal"
       }
     ]
@@ -39218,7 +39265,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 412,
+        "line": 442,
         "kind": "literal"
       }
     ]
@@ -39269,7 +39316,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 45,
+        "line": 52,
         "kind": "literal"
       }
     ]
@@ -39464,7 +39511,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 234,
+        "line": 241,
         "kind": "literal"
       }
     ]
@@ -39631,7 +39678,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 282,
+        "line": 289,
         "kind": "literal",
         "purpose": "display"
       }
@@ -41346,7 +41393,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 279,
+        "line": 288,
         "kind": "literal"
       }
     ]
@@ -41514,7 +41561,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 410,
+        "line": 440,
         "kind": "literal"
       }
     ]
@@ -41808,7 +41855,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 296,
+        "line": 305,
         "kind": "literal"
       }
     ]
@@ -41954,7 +42001,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 304,
+        "line": 311,
         "kind": "literal"
       }
     ]
@@ -42451,7 +42498,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 73,
+        "line": 80,
         "kind": "literal"
       }
     ]
@@ -43361,13 +43408,13 @@
     "references": [
       {
         "file": "api/app/services/campaign_revisions.py",
-        "line": 127,
+        "line": 128,
         "kind": "literal",
         "purpose": "validation"
       },
       {
         "file": "api/app/services/original_creative.py",
-        "line": 72,
+        "line": 107,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -43593,7 +43640,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 67,
+        "line": 74,
         "kind": "literal"
       }
     ]
@@ -43953,7 +44000,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 178,
+        "line": 185,
         "kind": "literal"
       }
     ]
@@ -44472,7 +44519,7 @@
     "references": [
       {
         "file": "web/app/brand/page.tsx",
-        "line": 81,
+        "line": 89,
         "kind": "literal"
       }
     ]
@@ -44698,7 +44745,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 305,
+        "line": 312,
         "kind": "literal"
       }
     ]
@@ -44744,7 +44791,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 152,
+        "line": 159,
         "kind": "literal"
       }
     ]
@@ -44871,7 +44918,7 @@
       },
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 256,
+        "line": 265,
         "kind": "literal"
       }
     ]
@@ -45509,7 +45556,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 18,
+        "line": 25,
         "kind": "literal"
       }
     ]
@@ -46317,7 +46364,7 @@
       },
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 363,
+        "line": 385,
         "kind": "literal"
       }
     ]
@@ -46601,7 +46648,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 115,
+        "line": 122,
         "kind": "literal"
       }
     ]
@@ -47060,7 +47107,7 @@
     "references": [
       {
         "file": "web/components/CardCanvas.tsx",
-        "line": 45,
+        "line": 46,
         "kind": "literal",
         "purpose": "display"
       }
@@ -47150,7 +47197,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 283,
+        "line": 290,
         "kind": "literal"
       }
     ]
@@ -47580,7 +47627,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 285,
+        "line": 292,
         "kind": "literal"
       }
     ]
@@ -47612,7 +47659,7 @@
       },
       {
         "file": "api/app/services/original_creative.py",
-        "line": 36,
+        "line": 60,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -47670,7 +47717,7 @@
     "references": [
       {
         "file": "web/components/CardCanvas.tsx",
-        "line": 43,
+        "line": 44,
         "kind": "literal"
       }
     ]
@@ -47791,7 +47838,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 406,
+        "line": 436,
         "kind": "literal"
       }
     ]
@@ -48048,7 +48095,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 236,
+        "line": 243,
         "kind": "literal"
       }
     ]
@@ -48174,7 +48221,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 405,
+        "line": 435,
         "kind": "literal"
       }
     ]
@@ -48327,7 +48374,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 44,
+        "line": 51,
         "kind": "literal",
         "purpose": "display"
       }
@@ -48761,7 +48808,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 80,
+        "line": 87,
         "kind": "literal"
       }
     ]
@@ -48806,7 +48853,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 72,
+        "line": 79,
         "kind": "literal",
         "purpose": "display"
       }
@@ -50057,7 +50104,7 @@
     "references": [
       {
         "file": "web/components/CardCanvas.tsx",
-        "line": 44,
+        "line": 45,
         "kind": "literal"
       }
     ]
@@ -50525,7 +50572,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 337,
+        "line": 346,
         "kind": "literal"
       }
     ]
@@ -51423,7 +51470,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 219,
+        "line": 226,
         "kind": "literal",
         "purpose": "display"
       }
@@ -51499,7 +51546,18 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 303,
+        "line": 312,
+        "kind": "literal"
+      }
+    ]
+  },
+  "m_6ac220a07ed879ed": {
+    "source": "להוסיף כתוביות לדיבור. השמע מהקטע יישלח לתמלול ב־OpenAI.",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/components/posts/CampaignTimeline.tsx",
+        "line": 374,
         "kind": "literal"
       }
     ]
@@ -51567,7 +51625,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 298,
+        "line": 305,
         "kind": "literal"
       }
     ]
@@ -51622,7 +51680,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 297,
+        "line": 304,
         "kind": "literal"
       }
     ]
@@ -51769,7 +51827,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 303,
+        "line": 310,
         "kind": "literal",
         "purpose": "display"
       }
@@ -51809,7 +51867,7 @@
     "references": [
       {
         "file": "web/app/brand/page.tsx",
-        "line": 81,
+        "line": 89,
         "kind": "literal"
       }
     ]
@@ -52094,7 +52152,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 66,
+        "line": 73,
         "kind": "literal"
       }
     ]
@@ -52873,7 +52931,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 310,
+        "line": 319,
         "kind": "literal"
       }
     ]
@@ -53269,7 +53327,7 @@
     "references": [
       {
         "file": "api/app/services/original_creative.py",
-        "line": 44,
+        "line": 77,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -53509,7 +53567,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 277,
+        "line": 286,
         "kind": "literal"
       }
     ]
@@ -53875,7 +53933,7 @@
     "references": [
       {
         "file": "api/app/services/campaign_revisions.py",
-        "line": 260,
+        "line": 280,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -54001,7 +54059,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 289,
+        "line": 296,
         "kind": "literal",
         "purpose": "display"
       }
@@ -54315,7 +54373,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 100,
+        "line": 107,
         "kind": "literal",
         "purpose": "display"
       }
@@ -54545,6 +54603,17 @@
       }
     ]
   },
+  "m_70d3413e1917c19e": {
+    "source": "אפשר לבחור תמונה להשראה ולשמור דוגמאות מסגנון הכתיבה שלכם. העריכה מתחשבת במותג ובמה שרואים בכל שוט.",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/lib/releases.ts",
+        "line": 10,
+        "kind": "literal"
+      }
+    ]
+  },
   "m_70d580e8daa88ff9": {
     "source": "יום צום. בלי מבצעים ובלי לחץ למכור. מסר שקט, סגירה מוקדמת, קהילה.",
     "language": "he",
@@ -54585,12 +54654,12 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 162,
+        "line": 169,
         "kind": "literal"
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 208,
+        "line": 215,
         "kind": "literal"
       }
     ]
@@ -54601,7 +54670,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 142,
+        "line": 149,
         "kind": "literal",
         "purpose": "display"
       }
@@ -54646,7 +54715,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 242,
+        "line": 249,
         "kind": "literal"
       }
     ]
@@ -55087,7 +55156,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 151,
+        "line": 158,
         "kind": "literal",
         "purpose": "display"
       }
@@ -57273,17 +57342,6 @@
       }
     ]
   },
-  "m_76b6f5d5dd421660": {
-    "source": "ננתח את התמונה או שלושה פריימים מהסרטון בעזרת AI. העריכה לא מנצלת את מכסת התמונות והסרטונים.",
-    "language": "he",
-    "references": [
-      {
-        "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 412,
-        "kind": "literal"
-      }
-    ]
-  },
   "m_76b9e660f2ff816b": {
     "source": "- שם העסק: {arg_0}",
     "language": "he",
@@ -57324,7 +57382,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 94,
+        "line": 101,
         "kind": "literal"
       }
     ]
@@ -58231,7 +58289,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 261,
+        "line": 268,
         "kind": "literal",
         "purpose": "display"
       }
@@ -58730,12 +58788,12 @@
       },
       {
         "file": "web/lib/api.ts",
-        "line": 5726,
+        "line": 5731,
         "kind": "literal"
       },
       {
         "file": "web/lib/api.ts",
-        "line": 5727,
+        "line": 5732,
         "kind": "literal"
       },
       {
@@ -58802,7 +58860,7 @@
     "references": [
       {
         "file": "api/app/services/campaign_revisions.py",
-        "line": 115,
+        "line": 116,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -59026,7 +59084,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 241,
+        "line": 248,
         "kind": "literal"
       }
     ]
@@ -59719,7 +59777,7 @@
     "references": [
       {
         "file": "web/app/brand/page.tsx",
-        "line": 78,
+        "line": 86,
         "kind": "literal"
       }
     ]
@@ -59939,7 +59997,7 @@
     "references": [
       {
         "file": "web/components/CardCanvas.tsx",
-        "line": 91,
+        "line": 92,
         "kind": "literal",
         "purpose": "display"
       }
@@ -60327,7 +60385,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 398,
+        "line": 428,
         "kind": "literal"
       }
     ]
@@ -60571,7 +60629,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 9,
+        "line": 16,
         "kind": "literal",
         "purpose": "display"
       }
@@ -60712,6 +60770,17 @@
         "line": 92,
         "kind": "literal",
         "purpose": "copy"
+      }
+    ]
+  },
+  "m_7e3154dc7b25e223": {
+    "source": "ניקח מהדוגמה את הסגנון ונשמור על הצילום, הצבעים והשפה שלכם.",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/components/posts/CampaignTimeline.tsx",
+        "line": 361,
+        "kind": "literal"
       }
     ]
   },
@@ -60968,7 +61037,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 371,
+        "line": 393,
         "kind": "literal"
       }
     ]
@@ -61194,7 +61263,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 372,
+        "line": 394,
         "kind": "literal"
       }
     ]
@@ -61208,6 +61277,17 @@
         "line": 79,
         "kind": "literal",
         "purpose": "copy"
+      }
+    ]
+  },
+  "m_7f602fd9f63f4cc2": {
+    "source": "בדיקה ותיקון של הכתוביות",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/components/posts/CampaignTimeline.tsx",
+        "line": 418,
+        "kind": "literal"
       }
     ]
   },
@@ -61607,7 +61687,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 256,
+        "line": 263,
         "kind": "literal"
       }
     ]
@@ -62859,7 +62939,7 @@
     "references": [
       {
         "file": "api/app/services/campaign_revisions.py",
-        "line": 356,
+        "line": 376,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -63082,7 +63162,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 249,
+        "line": 256,
         "kind": "literal"
       }
     ]
@@ -63372,7 +63452,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 271,
+        "line": 280,
         "kind": "literal"
       }
     ]
@@ -64051,7 +64131,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 300,
+        "line": 309,
         "kind": "literal"
       }
     ]
@@ -64215,19 +64295,19 @@
     "references": [
       {
         "file": "api/app/services/campaign_revisions.py",
-        "line": 119,
+        "line": 120,
         "kind": "literal",
         "purpose": "validation"
       },
       {
         "file": "api/app/services/creative_director.py",
-        "line": 187,
+        "line": 188,
         "kind": "literal",
         "purpose": "validation"
       },
       {
         "file": "api/app/services/original_creative.py",
-        "line": 113,
+        "line": 171,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -64985,7 +65065,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 275,
+        "line": 284,
         "kind": "literal"
       }
     ]
@@ -65068,17 +65148,17 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 54,
-        "kind": "literal"
-      },
-      {
-        "file": "web/lib/releases.ts",
         "line": 61,
         "kind": "literal"
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 75,
+        "line": 68,
+        "kind": "literal"
+      },
+      {
+        "file": "web/lib/releases.ts",
+        "line": 82,
         "kind": "literal"
       }
     ]
@@ -65274,7 +65354,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 341,
+        "line": 350,
         "kind": "literal"
       }
     ]
@@ -65378,7 +65458,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 419,
+        "line": 449,
         "kind": "literal"
       }
     ]
@@ -65389,7 +65469,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 205,
+        "line": 212,
         "kind": "literal",
         "purpose": "display"
       }
@@ -66359,7 +66439,7 @@
     "references": [
       {
         "file": "api/app/services/creative_director.py",
-        "line": 171,
+        "line": 172,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -66785,7 +66865,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 135,
+        "line": 142,
         "kind": "literal",
         "purpose": "display"
       }
@@ -67140,7 +67220,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 329,
+        "line": 338,
         "kind": "literal"
       }
     ]
@@ -67634,7 +67714,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 25,
+        "line": 32,
         "kind": "literal"
       }
     ]
@@ -67736,7 +67816,7 @@
     "references": [
       {
         "file": "api/app/services/creative_director.py",
-        "line": 176,
+        "line": 177,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -67816,7 +67896,7 @@
     "references": [
       {
         "file": "api/app/services/creative_director.py",
-        "line": 183,
+        "line": 184,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -68064,7 +68144,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 276,
+        "line": 285,
         "kind": "literal"
       }
     ]
@@ -68086,7 +68166,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 32,
+        "line": 39,
         "kind": "literal"
       }
     ]
@@ -68953,7 +69033,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 247,
+        "line": 254,
         "kind": "literal",
         "purpose": "display"
       }
@@ -69221,7 +69301,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 16,
+        "line": 23,
         "kind": "literal",
         "purpose": "display"
       }
@@ -69340,7 +69420,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 240,
+        "line": 247,
         "kind": "literal",
         "purpose": "display"
       }
@@ -69480,7 +69560,7 @@
       },
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 281,
+        "line": 290,
         "kind": "literal"
       },
       {
@@ -69833,6 +69913,17 @@
         "line": 144,
         "kind": "literal",
         "purpose": "copy"
+      }
+    ]
+  },
+  "m_90c9930fa634701b": {
+    "source": "עד שמונה דוגמאות, אחת בכל שורה. נשתמש בהן כהשראה לפוסטים הבאים.",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/brand/page.tsx",
+        "line": 78,
+        "kind": "literal"
       }
     ]
   },
@@ -70292,7 +70383,7 @@
     "references": [
       {
         "file": "api/app/services/creative_director.py",
-        "line": 169,
+        "line": 170,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -70544,7 +70635,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 412,
+        "line": 442,
         "kind": "literal"
       }
     ]
@@ -70948,7 +71039,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 281,
+        "line": 290,
         "kind": "literal"
       }
     ]
@@ -71129,7 +71220,7 @@
     "references": [
       {
         "file": "api/app/routers/campaign.py",
-        "line": 52,
+        "line": 55,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -71199,6 +71290,17 @@
       }
     ]
   },
+  "m_93a4d8385ade0139": {
+    "source": "ננתח את התמונות שבחרתם או פריימים מהסרטון בעזרת AI. העריכה לא מנצלת את מכסת התמונות והסרטונים.",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/components/posts/CampaignTimeline.tsx",
+        "line": 442,
+        "kind": "literal"
+      }
+    ]
+  },
   "m_93a56ddbf9229ac6": {
     "source": "לבדוק כיוון אחר",
     "language": "he",
@@ -71238,7 +71340,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 371,
+        "line": 393,
         "kind": "literal"
       }
     ]
@@ -72114,7 +72216,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 266,
+        "line": 275,
         "kind": "literal"
       },
       {
@@ -72130,7 +72232,7 @@
     "references": [
       {
         "file": "api/app/services/original_creative.py",
-        "line": 122,
+        "line": 181,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -72621,7 +72723,7 @@
     "references": [
       {
         "file": "web/app/brand/page.tsx",
-        "line": 83,
+        "line": 91,
         "kind": "literal"
       }
     ]
@@ -73030,7 +73132,7 @@
     "references": [
       {
         "file": "api/app/services/campaign_revisions.py",
-        "line": 117,
+        "line": 118,
         "kind": "template",
         "purpose": "validation"
       },
@@ -73221,7 +73323,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 185,
+        "line": 192,
         "kind": "literal"
       }
     ]
@@ -73558,7 +73660,7 @@
     "references": [
       {
         "file": "web/components/CardCanvas.tsx",
-        "line": 47,
+        "line": 48,
         "kind": "literal",
         "purpose": "display"
       }
@@ -74090,7 +74192,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 352,
+        "line": 372,
         "kind": "literal"
       }
     ]
@@ -74226,6 +74328,18 @@
         "file": "web/lib/quarterPlan.ts",
         "line": 228,
         "kind": "literal"
+      }
+    ]
+  },
+  "m_999b2130f17a5c27": {
+    "source": "לא התקבלו כותרות לסרטון. נסו שוב או בחרו קטע אחר.",
+    "language": "he",
+    "references": [
+      {
+        "file": "api/app/services/original_creative.py",
+        "line": 165,
+        "kind": "literal",
+        "purpose": "validation"
       }
     ]
   },
@@ -74784,7 +74898,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 291,
+        "line": 298,
         "kind": "literal"
       }
     ]
@@ -74958,7 +75072,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 282,
+        "line": 291,
         "kind": "literal"
       },
       {
@@ -74991,7 +75105,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 306,
+        "line": 313,
         "kind": "literal"
       }
     ]
@@ -75093,12 +75207,12 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 397,
+        "line": 427,
         "kind": "literal"
       },
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 403,
+        "line": 433,
         "kind": "literal"
       }
     ]
@@ -75208,6 +75322,11 @@
       {
         "file": "web/lib/releases.ts",
         "line": 19,
+        "kind": "literal"
+      },
+      {
+        "file": "web/lib/releases.ts",
+        "line": 26,
         "kind": "literal"
       }
     ]
@@ -76170,7 +76289,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 47,
+        "line": 54,
         "kind": "literal"
       }
     ]
@@ -76514,7 +76633,7 @@
     "references": [
       {
         "file": "web/app/brand/page.tsx",
-        "line": 83,
+        "line": 91,
         "kind": "literal"
       }
     ]
@@ -77379,7 +77498,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 206,
+        "line": 213,
         "kind": "literal"
       }
     ]
@@ -77938,7 +78057,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 398,
+        "line": 428,
         "kind": "literal"
       }
     ]
@@ -78287,7 +78406,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 122,
+        "line": 129,
         "kind": "literal"
       }
     ]
@@ -78711,12 +78830,12 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 33,
+        "line": 40,
         "kind": "literal"
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 313,
+        "line": 320,
         "kind": "literal"
       }
     ]
@@ -79379,7 +79498,7 @@
     "references": [
       {
         "file": "web/components/CardCanvas.tsx",
-        "line": 48,
+        "line": 49,
         "kind": "literal",
         "purpose": "display"
       },
@@ -79940,7 +80059,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 350,
+        "line": 370,
         "kind": "literal"
       }
     ]
@@ -80156,7 +80275,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 386,
+        "line": 408,
         "kind": "literal"
       }
     ]
@@ -80371,7 +80490,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 297,
+        "line": 306,
         "kind": "literal"
       }
     ]
@@ -80879,7 +80998,7 @@
       },
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 331,
+        "line": 340,
         "kind": "literal"
       }
     ]
@@ -81664,7 +81783,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 275,
+        "line": 284,
         "kind": "literal"
       }
     ]
@@ -81710,7 +81829,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 31,
+        "line": 38,
         "kind": "literal"
       }
     ]
@@ -82159,7 +82278,7 @@
       },
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 228,
+        "line": 237,
         "kind": "literal"
       },
       {
@@ -82527,7 +82646,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 275,
+        "line": 282,
         "kind": "literal",
         "purpose": "display"
       }
@@ -83076,7 +83195,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 116,
+        "line": 123,
         "kind": "literal"
       }
     ]
@@ -83531,7 +83650,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 192,
+        "line": 199,
         "kind": "literal"
       }
     ]
@@ -83669,7 +83788,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 374,
+        "line": 396,
         "kind": "literal"
       }
     ]
@@ -83867,7 +83986,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 46,
+        "line": 53,
         "kind": "literal"
       }
     ]
@@ -84771,7 +84890,7 @@
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 299,
+        "line": 306,
         "kind": "literal"
       }
     ]
@@ -84866,7 +84985,7 @@
       },
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 260,
+        "line": 269,
         "kind": "literal"
       }
     ]
@@ -84933,7 +85052,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 179,
+        "line": 186,
         "kind": "literal"
       }
     ]
@@ -85172,12 +85291,12 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 320,
+        "line": 329,
         "kind": "literal"
       },
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 341,
+        "line": 350,
         "kind": "literal"
       }
     ]
@@ -85813,7 +85932,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 191,
+        "line": 198,
         "kind": "literal",
         "purpose": "display"
       }
@@ -86038,7 +86157,7 @@
     "references": [
       {
         "file": "api/app/services/creative_director.py",
-        "line": 164,
+        "line": 165,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -86442,7 +86561,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 168,
+        "line": 175,
         "kind": "literal",
         "purpose": "display"
       }
@@ -86734,12 +86853,12 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 354,
+        "line": 376,
         "kind": "literal"
       },
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 376,
+        "line": 398,
         "kind": "literal"
       }
     ]
@@ -88308,7 +88427,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 242,
+        "line": 251,
         "kind": "literal"
       }
     ]
@@ -88830,7 +88949,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 410,
+        "line": 440,
         "kind": "literal"
       }
     ]
@@ -89401,6 +89520,17 @@
       }
     ]
   },
+  "m_ba20ba1243fe7a93": {
+    "source": "תמונה להשראה (לא חובה)",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/components/posts/CampaignTimeline.tsx",
+        "line": 360,
+        "kind": "literal"
+      }
+    ]
+  },
   "m_ba286deb418937b0": {
     "source": "אימוג׳ים",
     "language": "he",
@@ -89582,7 +89712,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 413,
+        "line": 443,
         "kind": "literal"
       }
     ]
@@ -89821,7 +89951,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 143,
+        "line": 150,
         "kind": "literal"
       }
     ]
@@ -90166,7 +90296,7 @@
     "references": [
       {
         "file": "api/app/services/creative_director.py",
-        "line": 160,
+        "line": 161,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -90299,7 +90429,7 @@
     "references": [
       {
         "file": "api/app/services/original_creative.py",
-        "line": 116,
+        "line": 174,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -90322,7 +90452,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 325,
+        "line": 334,
         "kind": "literal"
       }
     ]
@@ -90687,7 +90817,7 @@
     "references": [
       {
         "file": "api/app/services/campaign_revisions.py",
-        "line": 113,
+        "line": 114,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -90828,7 +90958,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 198,
+        "line": 205,
         "kind": "literal",
         "purpose": "display"
       }
@@ -91183,7 +91313,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 304,
+        "line": 313,
         "kind": "literal"
       },
       {
@@ -91739,7 +91869,7 @@
     "references": [
       {
         "file": "web/components/CardCanvas.tsx",
-        "line": 48,
+        "line": 49,
         "kind": "literal"
       }
     ]
@@ -91873,7 +92003,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 276,
+        "line": 283,
         "kind": "literal"
       }
     ]
@@ -92003,7 +92133,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 263,
+        "line": 270,
         "kind": "literal"
       }
     ]
@@ -92473,7 +92603,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 419,
+        "line": 449,
         "kind": "literal"
       }
     ]
@@ -92733,7 +92863,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 413,
+        "line": 443,
         "kind": "literal"
       }
     ]
@@ -92899,7 +93029,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 93,
+        "line": 100,
         "kind": "literal",
         "purpose": "display"
       }
@@ -93172,7 +93302,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 68,
+        "line": 75,
         "kind": "literal"
       }
     ]
@@ -94190,7 +94320,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 269,
+        "line": 278,
         "kind": "literal"
       }
     ]
@@ -94234,7 +94364,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 374,
+        "line": 396,
         "kind": "literal"
       }
     ]
@@ -94726,12 +94856,12 @@
       },
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 313,
+        "line": 322,
         "kind": "literal"
       },
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 382,
+        "line": 404,
         "kind": "literal"
       }
     ]
@@ -94809,7 +94939,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 24,
+        "line": 31,
         "kind": "literal"
       }
     ]
@@ -94820,7 +94950,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 405,
+        "line": 435,
         "kind": "literal"
       }
     ]
@@ -95002,7 +95132,7 @@
     "references": [
       {
         "file": "api/app/services/campaign_revisions.py",
-        "line": 351,
+        "line": 371,
         "kind": "literal",
         "purpose": "validation"
       },
@@ -95175,7 +95305,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 246,
+        "line": 255,
         "kind": "literal"
       }
     ]
@@ -95919,13 +96049,13 @@
     "references": [
       {
         "file": "api/app/services/campaign_revisions.py",
-        "line": 305,
+        "line": 325,
         "kind": "literal",
         "purpose": "validation"
       },
       {
         "file": "api/app/services/original_creative.py",
-        "line": 134,
+        "line": 193,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -96028,12 +96158,12 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 353,
+        "line": 375,
         "kind": "literal"
       },
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 375,
+        "line": 397,
         "kind": "literal"
       }
     ]
@@ -96572,7 +96702,7 @@
       },
       {
         "file": "api/app/services/original_creative.py",
-        "line": 61,
+        "line": 96,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -96606,7 +96736,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 395,
+        "line": 425,
         "kind": "literal"
       }
     ]
@@ -96842,7 +96972,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 123,
+        "line": 130,
         "kind": "literal"
       }
     ]
@@ -97016,7 +97146,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 79,
+        "line": 86,
         "kind": "literal",
         "purpose": "display"
       }
@@ -97119,7 +97249,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 103,
+        "line": 110,
         "kind": "literal"
       }
     ]
@@ -97309,13 +97439,13 @@
     "references": [
       {
         "file": "api/app/services/campaign_revisions.py",
-        "line": 330,
+        "line": 350,
         "kind": "literal",
         "purpose": "validation"
       },
       {
         "file": "api/app/services/campaign_revisions.py",
-        "line": 333,
+        "line": 353,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -97610,7 +97740,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 262,
+        "line": 269,
         "kind": "literal"
       }
     ]
@@ -97737,7 +97867,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 114,
+        "line": 121,
         "kind": "literal",
         "purpose": "display"
       }
@@ -98313,7 +98443,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 243,
+        "line": 250,
         "kind": "literal"
       }
     ]
@@ -98368,7 +98498,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 136,
+        "line": 143,
         "kind": "literal"
       }
     ]
@@ -98500,7 +98630,7 @@
     "references": [
       {
         "file": "api/app/services/creative_director.py",
-        "line": 198,
+        "line": 199,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -98722,7 +98852,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 23,
+        "line": 30,
         "kind": "literal",
         "purpose": "display"
       }
@@ -98746,7 +98876,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 30,
+        "line": 37,
         "kind": "literal",
         "purpose": "display"
       }
@@ -98843,7 +98973,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 109,
+        "line": 116,
         "kind": "literal"
       }
     ]
@@ -98865,7 +98995,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 87,
+        "line": 94,
         "kind": "literal"
       }
     ]
@@ -100996,7 +101126,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 406,
+        "line": 436,
         "kind": "literal"
       }
     ]
@@ -101103,7 +101233,7 @@
     "references": [
       {
         "file": "web/components/CardCanvas.tsx",
-        "line": 46,
+        "line": 47,
         "kind": "literal"
       }
     ]
@@ -101215,7 +101345,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 277,
+        "line": 284,
         "kind": "literal"
       }
     ]
@@ -101372,17 +101502,17 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 272,
+        "line": 281,
         "kind": "literal"
       },
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 302,
+        "line": 311,
         "kind": "literal"
       },
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 320,
+        "line": 329,
         "kind": "literal"
       }
     ]
@@ -101799,7 +101929,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 121,
+        "line": 128,
         "kind": "literal",
         "purpose": "display"
       }
@@ -102005,7 +102135,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 102,
+        "line": 109,
         "kind": "literal"
       }
     ]
@@ -102713,7 +102843,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 228,
+        "line": 235,
         "kind": "literal"
       }
     ]
@@ -102918,7 +103048,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 414,
+        "line": 444,
         "kind": "literal"
       }
     ]
@@ -103168,7 +103298,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 259,
+        "line": 268,
         "kind": "literal"
       }
     ]
@@ -103481,7 +103611,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 212,
+        "line": 219,
         "kind": "literal",
         "purpose": "display"
       }
@@ -103678,7 +103808,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 399,
+        "line": 429,
         "kind": "literal"
       }
     ]
@@ -105038,7 +105168,7 @@
     "references": [
       {
         "file": "api/app/services/creative_director.py",
-        "line": 167,
+        "line": 168,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -105286,7 +105416,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 154,
+        "line": 161,
         "kind": "literal"
       }
     ]
@@ -105334,6 +105464,18 @@
         "file": "web/components/integrations/PixelSetupGuide.tsx",
         "line": 25,
         "kind": "literal"
+      }
+    ]
+  },
+  "m_daf2cb1bc8a6e19b": {
+    "source": "הצילום שלכם, בסגנון שלכם",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/lib/releases.ts",
+        "line": 9,
+        "kind": "literal",
+        "purpose": "display"
       }
     ]
   },
@@ -105542,7 +105684,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 11,
+        "line": 18,
         "kind": "literal"
       }
     ]
@@ -105764,7 +105906,7 @@
     "references": [
       {
         "file": "web/components/CardCanvas.tsx",
-        "line": 46,
+        "line": 47,
         "kind": "literal",
         "purpose": "display"
       }
@@ -105843,7 +105985,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 331,
+        "line": 340,
         "kind": "literal"
       }
     ]
@@ -106899,7 +107041,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 177,
+        "line": 184,
         "kind": "literal",
         "purpose": "display"
       }
@@ -106933,7 +107075,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 235,
+        "line": 242,
         "kind": "literal"
       }
     ]
@@ -107113,7 +107255,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 274,
+        "line": 283,
         "kind": "literal"
       }
     ]
@@ -107215,7 +107357,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 220,
+        "line": 227,
         "kind": "literal"
       }
     ]
@@ -107888,7 +108030,7 @@
     "references": [
       {
         "file": "web/app/brand/page.tsx",
-        "line": 78,
+        "line": 86,
         "kind": "literal"
       }
     ]
@@ -107969,7 +108111,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 284,
+        "line": 291,
         "kind": "literal"
       }
     ]
@@ -108180,7 +108322,7 @@
       },
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 411,
+        "line": 441,
         "kind": "literal"
       },
       {
@@ -108946,7 +109088,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 160,
+        "line": 167,
         "kind": "literal"
       }
     ]
@@ -109400,7 +109542,7 @@
       },
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 411,
+        "line": 441,
         "kind": "literal"
       },
       {
@@ -109593,7 +109735,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 325,
+        "line": 334,
         "kind": "literal"
       }
     ]
@@ -109774,7 +109916,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 137,
+        "line": 144,
         "kind": "literal"
       }
     ]
@@ -109930,7 +110072,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 392,
+        "line": 414,
         "kind": "literal"
       }
     ]
@@ -110001,7 +110143,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 321,
+        "line": 330,
         "kind": "literal"
       }
     ]
@@ -110069,7 +110211,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 412,
+        "line": 442,
         "kind": "literal"
       }
     ]
@@ -110268,7 +110410,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 269,
+        "line": 278,
         "kind": "literal"
       }
     ]
@@ -110759,7 +110901,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 95,
+        "line": 102,
         "kind": "literal"
       }
     ]
@@ -111172,7 +111314,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 272,
+        "line": 281,
         "kind": "literal"
       }
     ]
@@ -111206,7 +111348,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 186,
+        "line": 193,
         "kind": "literal"
       }
     ]
@@ -111228,17 +111370,17 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 26,
+        "line": 33,
         "kind": "literal"
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 82,
+        "line": 89,
         "kind": "literal"
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 229,
+        "line": 236,
         "kind": "literal"
       }
     ]
@@ -111283,7 +111425,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 81,
+        "line": 88,
         "kind": "literal"
       }
     ]
@@ -111834,7 +111976,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 331,
+        "line": 340,
         "kind": "literal"
       }
     ]
@@ -112200,7 +112342,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 159,
+        "line": 166,
         "kind": "literal",
         "purpose": "display"
       }
@@ -112264,7 +112406,7 @@
     "references": [
       {
         "file": "web/components/CardCanvas.tsx",
-        "line": 89,
+        "line": 90,
         "kind": "literal",
         "purpose": "display"
       }
@@ -113319,7 +113461,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 267,
+        "line": 276,
         "kind": "literal"
       }
     ]
@@ -113478,7 +113620,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 316,
+        "line": 325,
         "kind": "literal"
       }
     ]
@@ -113649,7 +113791,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 270,
+        "line": 277,
         "kind": "literal"
       }
     ]
@@ -113806,7 +113948,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 37,
+        "line": 44,
         "kind": "literal",
         "purpose": "display"
       }
@@ -113927,7 +114069,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 129,
+        "line": 136,
         "kind": "literal"
       }
     ]
@@ -114309,7 +114451,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 370,
+        "line": 392,
         "kind": "literal"
       }
     ]
@@ -114734,7 +114876,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 144,
+        "line": 151,
         "kind": "literal"
       }
     ]
@@ -114810,7 +114952,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 367,
+        "line": 389,
         "kind": "literal"
       }
     ]
@@ -114867,7 +115009,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 273,
+        "line": 282,
         "kind": "literal"
       }
     ]
@@ -115117,7 +115259,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 332,
+        "line": 341,
         "kind": "literal"
       }
     ]
@@ -115230,7 +115372,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 410,
+        "line": 440,
         "kind": "literal"
       }
     ]
@@ -115743,7 +115885,7 @@
     "references": [
       {
         "file": "web/components/CardCanvas.tsx",
-        "line": 44,
+        "line": 45,
         "kind": "literal",
         "purpose": "display"
       },
@@ -116562,7 +116704,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 261,
+        "line": 270,
         "kind": "literal"
       }
     ]
@@ -117231,7 +117373,7 @@
     "references": [
       {
         "file": "api/app/services/creative_director.py",
-        "line": 200,
+        "line": 201,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -117481,7 +117623,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 336,
+        "line": 345,
         "kind": "literal"
       }
     ]
@@ -117812,7 +117954,7 @@
     "references": [
       {
         "file": "api/app/services/original_creative.py",
-        "line": 109,
+        "line": 167,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -118713,7 +118855,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 39,
+        "line": 46,
         "kind": "literal"
       }
     ]
@@ -119224,7 +119366,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 269,
+        "line": 276,
         "kind": "literal"
       }
     ]
@@ -119298,7 +119440,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 343,
+        "line": 352,
         "kind": "literal"
       }
     ]
@@ -119439,7 +119581,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 401,
+        "line": 431,
         "kind": "literal"
       }
     ]
@@ -119645,7 +119787,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 377,
+        "line": 399,
         "kind": "literal"
       }
     ]
@@ -119667,7 +119809,7 @@
     "references": [
       {
         "file": "web/components/CardCanvas.tsx",
-        "line": 90,
+        "line": 91,
         "kind": "literal",
         "purpose": "display"
       }
@@ -119679,7 +119821,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 368,
+        "line": 390,
         "kind": "literal"
       }
     ]
@@ -119817,7 +119959,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 233,
+        "line": 240,
         "kind": "literal",
         "purpose": "display"
       }
@@ -120107,7 +120249,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 351,
+        "line": 371,
         "kind": "literal"
       }
     ]
@@ -120590,7 +120732,12 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 346,
+        "line": 355,
+        "kind": "literal"
+      },
+      {
+        "file": "web/components/posts/CampaignTimeline.tsx",
+        "line": 364,
         "kind": "literal"
       }
     ]
@@ -121535,7 +121682,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 217,
+        "line": 226,
         "kind": "literal"
       }
     ]
@@ -121812,7 +121959,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 264,
+        "line": 271,
         "kind": "literal"
       }
     ]
@@ -122254,7 +122401,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 58,
+        "line": 65,
         "kind": "literal",
         "purpose": "display"
       }
@@ -122277,7 +122424,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 327,
+        "line": 336,
         "kind": "literal"
       }
     ]
@@ -122349,7 +122496,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 221,
+        "line": 228,
         "kind": "literal"
       }
     ]
@@ -122375,6 +122522,17 @@
         "line": 12,
         "kind": "literal",
         "purpose": "display"
+      }
+    ]
+  },
+  "m_fcaf5776e68896b7": {
+    "source": "אפשר לשמור עד שמונה דוגמאות.",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/brand/page.tsx",
+        "line": 82,
+        "kind": "literal"
       }
     ]
   },
@@ -122633,7 +122791,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 107,
+        "line": 114,
         "kind": "literal",
         "purpose": "display"
       }
@@ -123012,7 +123170,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 254,
+        "line": 261,
         "kind": "literal",
         "purpose": "display"
       }
@@ -123285,7 +123443,7 @@
     "references": [
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 181,
+        "line": 189,
         "kind": "literal"
       }
     ]
@@ -123334,7 +123492,7 @@
       },
       {
         "file": "web/components/posts/CampaignTimeline.tsx",
-        "line": 411,
+        "line": 441,
         "kind": "literal"
       },
       {
@@ -123362,7 +123520,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 201,
+        "line": 208,
         "kind": "literal"
       }
     ]
@@ -123755,6 +123913,17 @@
       }
     ]
   },
+  "m_ff80111fd5c3bf31": {
+    "source": "דוגמאות לסגנון הכתיבה שלכם",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/app/brand/page.tsx",
+        "line": 77,
+        "kind": "literal"
+      }
+    ]
+  },
   "m_ff810094adc17008": {
     "source": "כל פוסט מתפרסם עם קישור משלו, כדי שנדע מאיזה פוסט הגיעה כל לחיצה וכל פנייה.",
     "language": "he",
@@ -123974,7 +124143,7 @@
     "references": [
       {
         "file": "web/app/brand/page.tsx",
-        "line": 81,
+        "line": 89,
         "kind": "literal"
       }
     ]

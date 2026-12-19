@@ -23,6 +23,9 @@ class VideoOptions(BaseModel):
     titles: list[Annotated[str, Field(min_length=1, max_length=42)]] | None = Field(default=None, min_length=3, max_length=3)
     directed: bool = False
     caption_only: bool = False
+    transcribe: bool = False
+    inspiration_id: int | None = Field(default=None, gt=0)
+    subtitles: list[Annotated[str, Field(min_length=1, max_length=55)]] | None = Field(default=None, max_length=30)
     title_style: Literal["auto", "clean", "editorial", "block", "cutout"] = "auto"
     music: Literal["none", "auto", "pulse", "minimal", "bright", "warm"] = "none"
     overlay_png: str = Field(default="", max_length=4_000_000)

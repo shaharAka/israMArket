@@ -18,6 +18,26 @@ from app.services import campaign_video as video
 
 
 class VideoTest(unittest.TestCase):
+    def test_portrait_crop_follows_second_shot_without_covering_wide_outro(self):
+        if not shutil.which("ffmpeg"):
+            self.skipTest("ffmpeg unavailable")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "two.mp4"
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                            "color=red:s=640x360:d=2,drawbox=x=320:w=320:h=360:c=blue:t=fill",
+                            "-pix_fmt","yuv420p", str(path)], check=True)
+            shots = [dict(at=0,focus_x=20,wide=False),dict(at=.65,focus_x=80,wide=False),
+                     dict(at=1.35,focus_x=50,wide=True)]
+            path.write_bytes(video.finish_bytes(path.read_bytes(), brand="Studio", titles=["One","Two","Three"],
+                             edit={"shots": shots, "subtitles": [], "beats": [.65,1.35]}))
+            def pixel(t, x):
+                return subprocess.check_output(["ffmpeg","-v","error","-ss",str(t),"-i",str(path),
+                        "-frames:v","1","-vf",f"crop=2:2:{x}:600,scale=1:1","-f","rawvideo","-pix_fmt","rgb24","-"])
+            self.assertGreater(pixel(.35,360)[0],200)
+            self.assertGreater(pixel(.98,360)[2],200)
+            self.assertGreater(pixel(1.7,100)[0],200)
+            self.assertGreater(pixel(1.7,600)[2],200)
+
     @classmethod
     def setUpClass(cls):
         cls.clip = b""

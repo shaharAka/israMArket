@@ -336,7 +336,7 @@ class BrandLanguageIn(BaseModel):
     visual_style: str = Field(min_length=4, max_length=800)
     photography: str = Field(min_length=4, max_length=800)
     voice: str = Field(min_length=4, max_length=800)
-    voice_examples: list[str] = Field(min_length=1, max_length=8)
+    voice_examples: list[str] = Field(max_length=8)
     do_say: list[str] = Field(min_length=1, max_length=16)
     dont_say: list[str] = Field(min_length=1, max_length=16)
     messaging: list[str] = Field(min_length=1, max_length=12)

@@ -4680,7 +4680,12 @@ export type RoadmapPost = {
   video_asset_id?: number;
   video_raw_asset_id?: number;
   video_finish?: { titles: string[]; music: import("./campaign").Music; title_style: import("./campaign").TitleStyle; start: number; end?: number | null };
-  creative_direction?: { caption_only?: boolean; distinctiveness?: string; platform_treatment?: string; asset_notes?: string; shots?: { start: number; end: number; action: string }[] };
+  creative_direction?: {
+    source?: string; asset_ids?: number[];
+    artwork?: { layout: "detail" | "profile" | "full"; focus_x: number; focus_y: number;
+      detail_x: number; detail_y: number; label: string; support: string };
+    edit?: { subtitles: { start: number; end: number; text: string }[] };
+    caption_only?: boolean; distinctiveness?: string; platform_treatment?: string; asset_notes?: string; shots?: { start: number; end: number; action: string }[] };
   video_source?: "asset" | "generated";
   image_url?: string;
   primary_outlet?: "instagram" | "facebook" | "whatsapp" | "tiktok";

@@ -81,6 +81,7 @@ def plan(post, brand, business, dna=None, *, instruction="", vibe="", duration=0
     Metadata descriptions are not visual inspection. Original media is attached later
     by the tenant-scoped image/video path; no URLs supplied by the model are fetched.
     """
+    from app.services.creative_brief import STYLE_PROMPT
     language = content_language.post_language(post)
     choices = layout_choices(post, dna, locked=lock_layout or bool(vibe))
     channel = str(post.get("channel") or post.get("primary_outlet") or "instagram").lower()
@@ -96,7 +97,7 @@ def plan(post, brand, business, dna=None, *, instruction="", vibe="", duration=0
         "layouts": {key: {"label": COMPOSITIONS[key].label_he, "positions": COMPOSITIONS[key].text_positions,
                            "modes": COMPOSITIONS[key].text_modes} for key in choices},
     }
-    prompt = """אתה המנהל הקריאייטיבי של צוות השיווק של העסק.
+    prompt = STYLE_PROMPT + """אתה המנהל הקריאייטיבי של צוות השיווק של העסק.
 המטרה שלך היא ליצור פוסט מסוים עם רעיון ברור ומקורי, שמתאים לקהל, למטרה ולפעולה
 שמצפים מהצופה לעשות. קודם בחר קונספט, אחר כך קומפוזיציה, שימוש בחומרי העסק ותסריט.
 אל תסתפק בתמונה יפה עם פסי טקסט למעלה ולמטה. מקוריות נובעת מהמסר, נקודת המבט,

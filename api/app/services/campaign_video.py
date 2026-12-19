@@ -109,7 +109,7 @@ def own_asset(db, business, asset_id, kind="video"):
     return asset, path
 
 
-def finish_bytes(data, *, start=0.0, end=None, overlay=None, max_duration=30.0, mute=False, audio_source=None, provider_download=False, titles=None, music=None, colors=None, brand="", title_style="clean"):
+def finish_bytes(data, *, start=0.0, end=None, overlay=None, max_duration=30.0, mute=False, audio_source=None, provider_download=False, titles=None, music=None, colors=None, brand="", title_style="clean", edit=None):
     if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
         raise HTTPException(503, "עריכת הסרטונים לא זמינה כרגע. הסרטון המקורי נשאר שמור.")
     if not data or len(data) > (muse_video.DOWNLOAD_LIMIT if provider_download else MAX_UPLOAD_BYTES):
@@ -133,7 +133,7 @@ def finish_bytes(data, *, start=0.0, end=None, overlay=None, max_duration=30.0, 
             command += ["-i", str(audio)]
             audio_index = 2 if overlay else 1
         from app.services.reel_finish import compose
-        compose(command, root, scale, end-start, titles, music, colors, brand, overlay, audio_index, mute, title_style)
+        compose(command, root, scale, end-start, titles, music, colors, brand, overlay, audio_index, mute, title_style, edit)
         command += ["-t", str(end-start), "-c:v", "libx264", "-threads", "2", "-preset", "veryfast", "-crf", "18",
                     "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-fs", str(MAX_BYTES), "-y", str(output)]
         try:

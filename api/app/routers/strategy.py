@@ -105,7 +105,7 @@ def serialize_strategy(
         "management_and_checkpoints": roadmap.get("management_and_checkpoints") or {},
         "weekly_breakdown": roadmap.get("weekly_breakdown") or [],
         "competitors": extra.get("competitors"),
-        "brand_language": extra.get("brand_language") or scraped.get("brand_language"),
+        "brand_language": creative_brief.current_brand(extra, scraped),
         "created_at": strategy.created_at.isoformat(),
         # Onboarding v2 revision 5 (additive): the 3-month plan saved at signup.
         "quarter_plan": (scraped or {}).get("quarter_plan"),
@@ -480,7 +480,7 @@ NO_BRAND_FOR_IMAGES_HE = (
 def _brand_of(business: Business, strategy: Strategy) -> dict:
     extra = loads(strategy.roadmap_json, {}) or {}
     scraped = loads(business.scraped_profile_json, {}) or {}
-    return extra.get("brand_language") or scraped.get("brand_language") or {}
+    return creative_brief.current_brand(extra, scraped) or {}
 
 
 def _run_image_item(db: Session, business: Business, strategy: Strategy, posts: list, index: int, item: dict) -> dict:
@@ -644,7 +644,7 @@ def design_post_endpoint(
         raise HTTPException(status_code=404, detail="הפוסט לא נמצא בתוכנית")
 
     scraped = loads(business.scraped_profile_json, {}) or {}
-    brand = extra.get("brand_language") or scraped.get("brand_language") or {}
+    brand = creative_brief.current_brand(extra, scraped) or {}
     if not brand:
         raise HTTPException(status_code=400, detail="עוד לא קראנו את האתר, ולכן אין לנו את הצבעים והסגנון שלכם. קראו את האתר לפני שמעצבים פוסטים.")
 
@@ -940,7 +940,7 @@ def rewrite_post_endpoint(
         raise HTTPException(status_code=404, detail="הפוסט לא נמצא בתוכנית")
 
     stored = loads(business.scraped_profile_json, {}) or {}
-    brand = extra.get("brand_language") or stored.get("brand_language") or {}
+    brand = creative_brief.current_brand(extra, stored) or {}
     target = posts[body.post_index]
     before = copy.deepcopy(target)
     instruction = post_rewrite.clean_instruction(body.instruction)

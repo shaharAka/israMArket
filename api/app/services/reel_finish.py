@@ -98,7 +98,7 @@ def plate(title, brand, colors, closing, style):
     return resvg_py.svg_to_bytes(svg_string="".join(elements) + "</svg>", font_files=FONTS)
 
 
-def compose(command, root, scale, duration, titles, music, colors, brand, overlay, audio_index, mute, title_style):
+def compose(command, root, scale, duration, titles, music, colors, brand, overlay, audio_index, mute, title_style, edit=None):
     filters = [f"[0:v]{scale}[base]"]
     last = "base"
     index = 1
@@ -108,7 +108,10 @@ def compose(command, root, scale, duration, titles, music, colors, brand, overla
         index += 1
     if audio_index:
         index += 1
-    if titles:
+    if edit and titles and not overlay and not audio_index:
+        from app.services.directed_reel import layers
+        filters, last, index = layers(command, root, duration, edit, titles, colors, brand, title_style)
+    elif titles:
         stops = (0, duration*.3125, duration*.625, duration)
         fade = min(.15, duration*.04)
         for i, title in enumerate(titles):
