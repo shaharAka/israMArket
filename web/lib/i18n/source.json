@@ -5,7 +5,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 65,
+        "line": 72,
         "kind": "literal",
         "purpose": "display"
       }
@@ -779,7 +779,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 74,
+        "line": 81,
         "kind": "literal"
       }
     ]
@@ -3094,7 +3094,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 66,
+        "line": 73,
         "kind": "literal"
       }
     ]
@@ -5566,7 +5566,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 241,
+        "line": 248,
         "kind": "literal"
       }
     ]
@@ -6444,7 +6444,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 115,
+        "line": 122,
         "kind": "literal"
       }
     ]
@@ -6648,12 +6648,12 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 103,
+        "line": 110,
         "kind": "literal"
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 124,
+        "line": 131,
         "kind": "literal"
       }
     ]
@@ -7057,7 +7057,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 271,
+        "line": 278,
         "kind": "literal"
       }
     ]
@@ -7620,7 +7620,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 304,
+        "line": 311,
         "kind": "literal"
       }
     ]
@@ -8201,7 +8201,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 102,
+        "line": 109,
         "kind": "literal"
       }
     ]
@@ -8419,7 +8419,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 214,
+        "line": 221,
         "kind": "literal"
       }
     ]
@@ -9815,7 +9815,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 269,
+        "line": 276,
         "kind": "literal"
       }
     ]
@@ -11022,7 +11022,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 326,
+        "line": 333,
         "kind": "literal"
       }
     ]
@@ -11781,7 +11781,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 292,
+        "line": 299,
         "kind": "literal"
       }
     ]
@@ -12123,7 +12123,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 100,
+        "line": 107,
         "kind": "literal",
         "purpose": "display"
       }
@@ -15231,7 +15231,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 73,
+        "line": 80,
         "kind": "literal"
       }
     ]
@@ -16553,7 +16553,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 213,
+        "line": 220,
         "kind": "literal"
       }
     ]
@@ -16758,7 +16758,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 229,
+        "line": 236,
         "kind": "literal"
       }
     ]
@@ -17502,7 +17502,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 282,
+        "line": 289,
         "kind": "literal",
         "purpose": "display"
       }
@@ -19181,7 +19181,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 142,
+        "line": 149,
         "kind": "literal",
         "purpose": "display"
       }
@@ -19204,7 +19204,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 79,
+        "line": 86,
         "kind": "literal",
         "purpose": "display"
       }
@@ -19488,7 +19488,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 310,
+        "line": 317,
         "kind": "literal",
         "purpose": "display"
       }
@@ -19685,7 +19685,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 144,
+        "line": 151,
         "kind": "literal"
       }
     ]
@@ -19917,7 +19917,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 183,
+        "line": 190,
         "kind": "literal"
       }
     ]
@@ -20501,12 +20501,12 @@
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 110,
+        "line": 117,
         "kind": "literal"
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 152,
+        "line": 159,
         "kind": "literal"
       }
     ]
@@ -21473,7 +21473,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 198,
+        "line": 205,
         "kind": "literal",
         "purpose": "display"
       }
@@ -21794,7 +21794,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 325,
+        "line": 332,
         "kind": "literal"
       }
     ]
@@ -23023,17 +23023,17 @@
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 236,
+        "line": 243,
         "kind": "literal"
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 264,
+        "line": 271,
         "kind": "literal"
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 306,
+        "line": 313,
         "kind": "literal"
       }
     ]
@@ -27756,7 +27756,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 228,
+        "line": 235,
         "kind": "literal"
       }
     ]
@@ -28889,7 +28889,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 207,
+        "line": 214,
         "kind": "literal"
       }
     ]
@@ -30857,7 +30857,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 240,
+        "line": 247,
         "kind": "literal",
         "purpose": "display"
       }
@@ -31121,7 +31121,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 122,
+        "line": 129,
         "kind": "literal"
       }
     ]
@@ -31564,6 +31564,17 @@
       }
     ]
   },
+  "m_402483eb70a7cc82": {
+    "source": "מכסת הכתיבה והניתוח משותפת לכל העסקים בחשבון, כמו מכסת התמונות.",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/lib/releases.ts",
+        "line": 38,
+        "kind": "literal"
+      }
+    ]
+  },
   "m_4028539adbb0a64c": {
     "source": "פוסט אחד",
     "language": "he",
@@ -31965,7 +31976,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 227,
+        "line": 234,
         "kind": "literal"
       }
     ]
@@ -32396,7 +32407,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 88,
+        "line": 95,
         "kind": "literal"
       }
     ]
@@ -33213,7 +33224,7 @@
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 54,
+        "line": 61,
         "kind": "literal"
       }
     ]
@@ -34050,7 +34061,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 285,
+        "line": 292,
         "kind": "literal"
       }
     ]
@@ -34592,7 +34603,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 221,
+        "line": 228,
         "kind": "literal"
       }
     ]
@@ -35217,7 +35228,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 262,
+        "line": 269,
         "kind": "literal"
       }
     ]
@@ -35538,17 +35549,12 @@
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 138,
-        "kind": "literal"
-      },
-      {
-        "file": "web/lib/releases.ts",
         "line": 145,
         "kind": "literal"
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 194,
+        "line": 152,
         "kind": "literal"
       },
       {
@@ -35559,6 +35565,11 @@
       {
         "file": "web/lib/releases.ts",
         "line": 208,
+        "kind": "literal"
+      },
+      {
+        "file": "web/lib/releases.ts",
+        "line": 215,
         "kind": "literal"
       },
       {
@@ -35747,17 +35758,17 @@
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 131,
+        "line": 138,
         "kind": "literal"
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 159,
+        "line": 166,
         "kind": "literal"
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 185,
+        "line": 192,
         "kind": "literal"
       }
     ]
@@ -37137,7 +37148,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 184,
+        "line": 191,
         "kind": "literal"
       }
     ]
@@ -37896,7 +37907,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 52,
+        "line": 59,
         "kind": "literal"
       }
     ]
@@ -38979,7 +38990,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 324,
+        "line": 331,
         "kind": "literal",
         "purpose": "display"
       }
@@ -39277,7 +39288,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 67,
+        "line": 74,
         "kind": "literal"
       }
     ]
@@ -39378,7 +39389,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 167,
+        "line": 174,
         "kind": "literal"
       }
     ]
@@ -39452,7 +39463,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 59,
+        "line": 66,
         "kind": "literal"
       }
     ]
@@ -39647,7 +39658,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 248,
+        "line": 255,
         "kind": "literal"
       }
     ]
@@ -39814,7 +39825,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 296,
+        "line": 303,
         "kind": "literal",
         "purpose": "display"
       }
@@ -42171,7 +42182,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 318,
+        "line": 325,
         "kind": "literal"
       }
     ]
@@ -42668,7 +42679,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 87,
+        "line": 94,
         "kind": "literal"
       }
     ]
@@ -43810,7 +43821,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 81,
+        "line": 88,
         "kind": "literal"
       }
     ]
@@ -44170,7 +44181,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 192,
+        "line": 199,
         "kind": "literal"
       }
     ]
@@ -44915,7 +44926,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 319,
+        "line": 326,
         "kind": "literal"
       }
     ]
@@ -44961,7 +44972,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 166,
+        "line": 173,
         "kind": "literal"
       }
     ]
@@ -46829,7 +46840,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 129,
+        "line": 136,
         "kind": "literal"
       }
     ]
@@ -47378,7 +47389,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 297,
+        "line": 304,
         "kind": "literal"
       }
     ]
@@ -47808,7 +47819,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 299,
+        "line": 306,
         "kind": "literal"
       }
     ]
@@ -48287,7 +48298,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 250,
+        "line": 257,
         "kind": "literal"
       }
     ]
@@ -48566,7 +48577,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 58,
+        "line": 65,
         "kind": "literal",
         "purpose": "display"
       }
@@ -49000,7 +49011,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 94,
+        "line": 101,
         "kind": "literal"
       }
     ]
@@ -49045,7 +49056,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 86,
+        "line": 93,
         "kind": "literal",
         "purpose": "display"
       }
@@ -50100,6 +50111,17 @@
       {
         "file": "web/components/start/StepSoftware.tsx",
         "line": 18,
+        "kind": "literal"
+      }
+    ]
+  },
+  "m_67171740daa40468": {
+    "source": "יצירת סרטונים זמינה במינוי בתשלום, אחרי התשלום הראשון. בינתיים אפשר לערוך סרטון משלכם.",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/components/posts/CampaignTimeline.tsx",
+        "line": 389,
         "kind": "literal"
       }
     ]
@@ -51667,7 +51689,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 233,
+        "line": 240,
         "kind": "literal",
         "purpose": "display"
       }
@@ -51694,6 +51716,18 @@
         "line": 47,
         "kind": "literal",
         "purpose": "validation"
+      }
+    ]
+  },
+  "m_6aafd1438ec78da5": {
+    "source": "מכסה אחת לכל העסקים בחשבון",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/lib/releases.ts",
+        "line": 37,
+        "kind": "literal",
+        "purpose": "display"
       }
     ]
   },
@@ -51822,7 +51856,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 312,
+        "line": 319,
         "kind": "literal"
       }
     ]
@@ -51877,7 +51911,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 311,
+        "line": 318,
         "kind": "literal"
       }
     ]
@@ -52024,7 +52058,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 317,
+        "line": 324,
         "kind": "literal",
         "purpose": "display"
       }
@@ -52360,7 +52394,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 80,
+        "line": 87,
         "kind": "literal"
       }
     ]
@@ -54267,7 +54301,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 303,
+        "line": 310,
         "kind": "literal",
         "purpose": "display"
       }
@@ -54581,7 +54615,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 114,
+        "line": 121,
         "kind": "literal",
         "purpose": "display"
       }
@@ -54862,12 +54896,12 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 176,
+        "line": 183,
         "kind": "literal"
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 222,
+        "line": 229,
         "kind": "literal"
       }
     ]
@@ -54878,7 +54912,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 156,
+        "line": 163,
         "kind": "literal",
         "purpose": "display"
       }
@@ -54923,7 +54957,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 256,
+        "line": 263,
         "kind": "literal"
       }
     ]
@@ -55364,7 +55398,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 165,
+        "line": 172,
         "kind": "literal",
         "purpose": "display"
       }
@@ -57590,7 +57624,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 108,
+        "line": 115,
         "kind": "literal"
       }
     ]
@@ -58485,7 +58519,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 275,
+        "line": 282,
         "kind": "literal",
         "purpose": "display"
       }
@@ -59280,7 +59314,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 255,
+        "line": 262,
         "kind": "literal"
       }
     ]
@@ -61453,6 +61487,17 @@
       }
     ]
   },
+  "m_7f3388afdb91cc4f": {
+    "source": "לפוסטים שלי",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/lib/releases.ts",
+        "line": 40,
+        "kind": "literal"
+      }
+    ]
+  },
   "m_7f46beb8cc376a6e": {
     "source": "סרטון {arg_0}",
     "language": "he",
@@ -61883,7 +61928,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 270,
+        "line": 277,
         "kind": "literal"
       }
     ]
@@ -63369,7 +63414,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 263,
+        "line": 270,
         "kind": "literal"
       }
     ]
@@ -64577,7 +64622,7 @@
     "references": [
       {
         "file": "api/app/services/media_allowances.py",
-        "line": 236,
+        "line": 275,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -65366,17 +65411,17 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 68,
-        "kind": "literal"
-      },
-      {
-        "file": "web/lib/releases.ts",
         "line": 75,
         "kind": "literal"
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 89,
+        "line": 82,
+        "kind": "literal"
+      },
+      {
+        "file": "web/lib/releases.ts",
+        "line": 96,
         "kind": "literal"
       }
     ]
@@ -65687,7 +65732,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 219,
+        "line": 226,
         "kind": "literal",
         "purpose": "display"
       }
@@ -67083,7 +67128,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 149,
+        "line": 156,
         "kind": "literal",
         "purpose": "display"
       }
@@ -67932,7 +67977,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 39,
+        "line": 46,
         "kind": "literal"
       }
     ]
@@ -68384,7 +68429,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 46,
+        "line": 53,
         "kind": "literal"
       }
     ]
@@ -69263,7 +69308,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 261,
+        "line": 268,
         "kind": "literal",
         "purpose": "display"
       }
@@ -69650,7 +69695,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 254,
+        "line": 261,
         "kind": "literal",
         "purpose": "display"
       }
@@ -73553,7 +73598,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 199,
+        "line": 206,
         "kind": "literal"
       }
     ]
@@ -75139,7 +75184,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 305,
+        "line": 312,
         "kind": "literal"
       }
     ]
@@ -75346,7 +75391,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 320,
+        "line": 327,
         "kind": "literal"
       }
     ]
@@ -76176,7 +76221,7 @@
     "references": [
       {
         "file": "api/app/services/media_allowances.py",
-        "line": 57,
+        "line": 58,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -76541,7 +76586,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 61,
+        "line": 68,
         "kind": "literal"
       }
     ]
@@ -77750,7 +77795,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 220,
+        "line": 227,
         "kind": "literal"
       }
     ]
@@ -78144,7 +78189,7 @@
     "references": [
       {
         "file": "api/app/services/media_allowances.py",
-        "line": 264,
+        "line": 303,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -78658,7 +78703,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 136,
+        "line": 143,
         "kind": "literal"
       }
     ]
@@ -79082,12 +79127,12 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 47,
+        "line": 54,
         "kind": "literal"
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 327,
+        "line": 334,
         "kind": "literal"
       }
     ]
@@ -82109,7 +82154,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 45,
+        "line": 52,
         "kind": "literal"
       }
     ]
@@ -82942,7 +82987,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 289,
+        "line": 296,
         "kind": "literal",
         "purpose": "display"
       }
@@ -83491,7 +83536,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 130,
+        "line": 137,
         "kind": "literal"
       }
     ]
@@ -83957,7 +84002,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 206,
+        "line": 213,
         "kind": "literal"
       }
     ]
@@ -84293,7 +84338,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 60,
+        "line": 67,
         "kind": "literal"
       }
     ]
@@ -85197,7 +85242,7 @@
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 313,
+        "line": 320,
         "kind": "literal"
       }
     ]
@@ -85353,7 +85398,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 193,
+        "line": 200,
         "kind": "literal"
       }
     ]
@@ -86244,7 +86289,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 205,
+        "line": 212,
         "kind": "literal",
         "purpose": "display"
       }
@@ -86873,7 +86918,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 182,
+        "line": 189,
         "kind": "literal",
         "purpose": "display"
       }
@@ -89457,7 +89502,7 @@
     "references": [
       {
         "file": "api/app/services/media_allowances.py",
-        "line": 190,
+        "line": 227,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -90263,7 +90308,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 157,
+        "line": 164,
         "kind": "literal"
       }
     ]
@@ -91302,7 +91347,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 212,
+        "line": 219,
         "kind": "literal",
         "purpose": "display"
       }
@@ -92347,7 +92392,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 290,
+        "line": 297,
         "kind": "literal"
       }
     ]
@@ -92477,7 +92522,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 277,
+        "line": 284,
         "kind": "literal"
       }
     ]
@@ -92534,7 +92579,7 @@
     "references": [
       {
         "file": "api/app/services/media_allowances.py",
-        "line": 207,
+        "line": 244,
         "kind": "literal",
         "purpose": "validation"
       }
@@ -93373,7 +93418,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 107,
+        "line": 114,
         "kind": "literal",
         "purpose": "display"
       }
@@ -93646,7 +93691,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 82,
+        "line": 89,
         "kind": "literal"
       }
     ]
@@ -95283,7 +95328,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 38,
+        "line": 45,
         "kind": "literal"
       }
     ]
@@ -97315,7 +97360,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 137,
+        "line": 144,
         "kind": "literal"
       }
     ]
@@ -97489,7 +97534,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 93,
+        "line": 100,
         "kind": "literal",
         "purpose": "display"
       }
@@ -97592,7 +97637,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 117,
+        "line": 124,
         "kind": "literal"
       }
     ]
@@ -98083,7 +98128,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 276,
+        "line": 283,
         "kind": "literal"
       }
     ]
@@ -98210,7 +98255,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 128,
+        "line": 135,
         "kind": "literal",
         "purpose": "display"
       }
@@ -98797,7 +98842,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 257,
+        "line": 264,
         "kind": "literal"
       }
     ]
@@ -98852,7 +98897,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 150,
+        "line": 157,
         "kind": "literal"
       }
     ]
@@ -99206,7 +99251,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 37,
+        "line": 44,
         "kind": "literal",
         "purpose": "display"
       }
@@ -99230,7 +99275,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 44,
+        "line": 51,
         "kind": "literal",
         "purpose": "display"
       }
@@ -99338,7 +99383,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 123,
+        "line": 130,
         "kind": "literal"
       }
     ]
@@ -99360,7 +99405,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 101,
+        "line": 108,
         "kind": "literal"
       }
     ]
@@ -101710,7 +101755,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 291,
+        "line": 298,
         "kind": "literal"
       }
     ]
@@ -102294,7 +102339,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 135,
+        "line": 142,
         "kind": "literal",
         "purpose": "display"
       }
@@ -102500,7 +102545,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 116,
+        "line": 123,
         "kind": "literal"
       }
     ]
@@ -103208,7 +103253,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 242,
+        "line": 249,
         "kind": "literal"
       }
     ]
@@ -103947,6 +103992,17 @@
       }
     ]
   },
+  "m_d6e3d1fde5efec09": {
+    "source": "גם כשהמכסה נגמרת, אפשר להמשיך לערוך ידנית את הפוסטים שכבר שמרתם.",
+    "language": "he",
+    "references": [
+      {
+        "file": "web/lib/releases.ts",
+        "line": 39,
+        "kind": "literal"
+      }
+    ]
+  },
   "m_d6e445ec04e33c78": {
     "source": "- עונות עמוסות ושקטות: לא ענו.",
     "language": "he",
@@ -103976,7 +104032,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 226,
+        "line": 233,
         "kind": "literal",
         "purpose": "display"
       }
@@ -105781,7 +105837,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 168,
+        "line": 175,
         "kind": "literal"
       }
     ]
@@ -107406,7 +107462,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 191,
+        "line": 198,
         "kind": "literal",
         "purpose": "display"
       }
@@ -107440,7 +107496,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 249,
+        "line": 256,
         "kind": "literal"
       }
     ]
@@ -107722,7 +107778,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 234,
+        "line": 241,
         "kind": "literal"
       }
     ]
@@ -108476,7 +108532,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 298,
+        "line": 305,
         "kind": "literal"
       }
     ]
@@ -109453,7 +109509,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 174,
+        "line": 181,
         "kind": "literal"
       }
     ]
@@ -110042,7 +110098,7 @@
     "references": [
       {
         "file": "api/app/services/media_allowances.py",
-        "line": 39,
+        "line": 40,
         "kind": "literal",
         "purpose": "copy"
       }
@@ -110293,7 +110349,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 151,
+        "line": 158,
         "kind": "literal"
       }
     ]
@@ -111278,7 +111334,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 109,
+        "line": 116,
         "kind": "literal"
       }
     ]
@@ -111725,7 +111781,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 200,
+        "line": 207,
         "kind": "literal"
       }
     ]
@@ -111747,17 +111803,17 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 40,
+        "line": 47,
         "kind": "literal"
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 96,
+        "line": 103,
         "kind": "literal"
       },
       {
         "file": "web/lib/releases.ts",
-        "line": 243,
+        "line": 250,
         "kind": "literal"
       }
     ]
@@ -111802,7 +111858,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 95,
+        "line": 102,
         "kind": "literal"
       }
     ]
@@ -112735,7 +112791,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 173,
+        "line": 180,
         "kind": "literal",
         "purpose": "display"
       }
@@ -114184,7 +114240,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 284,
+        "line": 291,
         "kind": "literal"
       }
     ]
@@ -114341,7 +114397,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 51,
+        "line": 58,
         "kind": "literal",
         "purpose": "display"
       }
@@ -114462,7 +114518,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 143,
+        "line": 150,
         "kind": "literal"
       }
     ]
@@ -115269,7 +115325,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 158,
+        "line": 165,
         "kind": "literal"
       }
     ]
@@ -119303,7 +119359,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 53,
+        "line": 60,
         "kind": "literal"
       }
     ]
@@ -119814,7 +119870,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 283,
+        "line": 290,
         "kind": "literal"
       }
     ]
@@ -120407,7 +120463,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 247,
+        "line": 254,
         "kind": "literal",
         "purpose": "display"
       }
@@ -122407,7 +122463,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 278,
+        "line": 285,
         "kind": "literal"
       }
     ]
@@ -122871,7 +122927,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 72,
+        "line": 79,
         "kind": "literal",
         "purpose": "display"
       }
@@ -122966,7 +123022,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 235,
+        "line": 242,
         "kind": "literal"
       }
     ]
@@ -123261,7 +123317,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 121,
+        "line": 128,
         "kind": "literal",
         "purpose": "display"
       }
@@ -123640,7 +123696,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 268,
+        "line": 275,
         "kind": "literal",
         "purpose": "display"
       }
@@ -123990,7 +124046,7 @@
     "references": [
       {
         "file": "web/lib/releases.ts",
-        "line": 215,
+        "line": 222,
         "kind": "literal"
       }
     ]
@@ -124469,13 +124525,13 @@
     "references": [
       {
         "file": "api/app/services/media_allowances.py",
-        "line": 178,
+        "line": 215,
         "kind": "literal",
         "purpose": "validation"
       },
       {
         "file": "api/app/services/media_allowances.py",
-        "line": 175,
+        "line": 212,
         "kind": "literal",
         "purpose": "validation"
       }

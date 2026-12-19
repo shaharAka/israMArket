@@ -48,7 +48,7 @@ class ConsumptionTest(unittest.TestCase):
         with self.engine.begin() as conn:
             for table, fields in {
                 "media_attempts": ("campaign_month", "post_uid", "operation", "basis", "input_tokens", "output_tokens", "seconds"),
-                "model_usage": ("attempt_id",), "image_usage": ("attempt_id",),
+                "model_usage": ("attempt_id",), "image_usage": ("attempt_id",), "payments": ("live",),
             }.items():
                 for field in fields:
                     conn.exec_driver_sql(f"ALTER TABLE {table} DROP COLUMN {field}")
@@ -161,7 +161,12 @@ class ConsumptionTest(unittest.TestCase):
 
     def test_signed_in_without_business_and_unconfirmed_video(self):
         self.user.trial_started_at = datetime.utcnow() - timedelta(days=45)
-        self.user.billing_exempt = True
+        from app.models import Subscription, Payment
+        self.enterContext(patch.multiple(caps.paypal.settings(), paypal_env="live", paypal_plan_id="P-TEST"))
+        self.db.add(Subscription(user_id=self.user.id, provider_subscription_id="I-TEST", plan_id="P-TEST",
+                                 status="ACTIVE", next_billing_time=datetime.utcnow()+timedelta(days=12)))
+        self.db.add(Payment(user_id=self.user.id, provider_subscription_id="I-TEST", live=True,
+                            provider_payment_id="TEST-01", amount="99.00", raw_status="completed"))
         self.db.commit()
         with usage.scoped():
             usage.note_user(self.user.id, self.engine)

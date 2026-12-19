@@ -548,6 +548,7 @@ class WebhookTest(BillingTestCase):
         db = self.Session()
         payment = db.query(Payment).one()
         self.assertEqual(payment.user_id, user_id)
+        self.assertFalse(payment.live)
         self.assertEqual(payment.amount, "99.00")
         self.assertEqual(payment.currency, "ILS")
         self.assertEqual(payment.provider_subscription_id, "I-SUBWEB001")

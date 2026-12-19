@@ -130,7 +130,7 @@ class VideoTest(unittest.TestCase):
         value = "data:image/png;base64,"+base64.b64encode(self.overlay()).decode()
         self.assertTrue(video.clean_overlay(value).startswith(b"\x89PNG"))
 
-    def run_provider(self, payload=None, error=None, status=200, post=None):
+    def run_provider(self, payload=None, error=None, status=200, post=None, finish=None):
         business = SimpleNamespace(id=1)
         response = SimpleNamespace(status_code=status, json=lambda: payload)
         client = mock.MagicMock(); client.__enter__.return_value.post.return_value = response
@@ -138,7 +138,7 @@ class VideoTest(unittest.TestCase):
         with mock.patch.object(video,"available",return_value=True), mock.patch.object(video.httpx,"Client",return_value=client), \
              mock.patch.object(video.media_allowances,"reserve",return_value="attempt") as reserve, \
              mock.patch.object(video.media_allowances,"settle") as settle, \
-             mock.patch.object(video,"finish_bytes",side_effect=lambda data,**kw:data):
+             mock.patch.object(video,"finish_bytes",side_effect=finish or (lambda data,**kw:data)):
             try:
                 result=video.generate(None,business,post or {"title":"Verified product"},None,"Quiet scene","request-1")
                 exc=None
@@ -156,6 +156,16 @@ class VideoTest(unittest.TestCase):
         self.assertIn("ידיים מבצעות", body["input"][-1]["text"])
         self.assertIn("CREATIVE DIRECTOR SHOT PLAN", body["input"][-1]["text"])
         reserve.assert_called_once(); client.__enter__.return_value.post.assert_called_once()
+
+    def test_local_export_failure_keeps_provider_charge(self):
+        done = {"status": "completed", "usage": {"total_input_tokens": 1000, "total_output_tokens": 2000},
+                "steps": [{"type": "model_output", "content": [
+                    {"type": "video", "data": base64.b64encode(b"video").decode()}]}]}
+        _, exc, _, _, settle = self.run_provider(done, finish=HTTPException(502, "export failed"))
+        self.assertEqual(exc.status_code, 502)
+        settle.assert_called_once()
+        self.assertEqual(settle.call_args.kwargs["state"], "succeeded")
+        self.assertAlmostEqual(settle.call_args.kwargs["cost_usd"], .0255)
 
     def test_one_bounded_submission_selects_only_completed_model_output(self):
         payload={"id":"response","status":"completed","steps":[

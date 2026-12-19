@@ -62,7 +62,7 @@ def totals(db, users, months, now):
 
 def budgets(db, user, now):
     tier, start, end = limits.window(db, user, now)
-    policy = {**limits.POLICY[tier], "assistant": limits.ASSISTANT_POLICY[tier]}
+    policy = limits.policy_for(db, user, tier, start, end, now)
     rows = {row.kind: row for row in db.query(MediaAllowance).filter_by(user_id=user.id, period_start=start)}
     buckets = []
     for kind, (units, attempts, budget) in policy.items():

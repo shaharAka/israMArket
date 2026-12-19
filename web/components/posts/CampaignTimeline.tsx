@@ -386,7 +386,7 @@ export function CampaignTimeline() {
                 {current.video_url && <button type="button" aria-pressed={kind==="video_edit"} onClick={()=>{resetFinish();setKind("video_edit");}}>{t("לשנות את התוכן בסרטון")}</button>}
               </div>
             </details>
-            {videoKind && kind !== "finish" && !allowance?.videos.generation_available ? <p className={styles.quote}>{t("יצירת סרטון חדש לא זמינה כרגע. אפשר לערוך סרטון מהספרייה ללא עלות.")}</p> : null}
+            {videoKind && kind !== "finish" && !allowance?.videos.generation_available ? <p className={styles.quote}>{allowance?.videos.included === 0 ? t("יצירת סרטונים זמינה במינוי בתשלום, אחרי התשלום הראשון. בינתיים אפשר לערוך סרטון משלכם.") : t("יצירת סרטון חדש לא זמינה כרגע. אפשר לערוך סרטון מהספרייה ללא עלות.")}</p> : null}
             {videoKind && selected.length > 1 ? <p>{t("כדי להכין סרטון, בחרו פוסט אחד.")}</p> : null}
             {kind === "finish" || kind === "video_edit" ? <div className={styles.videoOptions}>
               <label htmlFor="campaign-video">{t("בחירת סרטון")}</label><select id="campaign-video" value={assetId || ""} onChange={e => {resetFinish();setAssetId(Number(e.target.value) || undefined);setStart(0);setEnd(undefined);}}>

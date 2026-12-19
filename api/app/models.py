@@ -706,6 +706,8 @@ class Payment(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
     provider: Mapped[str] = mapped_column(String(20), default="paypal")
+    # Captured at webhook ingestion. Switching environments cannot promote test sales.
+    live: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
     # PayPal's sale id: the idempotency key (a webhook delivered twice is stored once).
     provider_payment_id: Mapped[str] = mapped_column(String(64), unique=True, index=True)
     provider_subscription_id: Mapped[str] = mapped_column(String(64), default="")

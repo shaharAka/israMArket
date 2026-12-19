@@ -311,6 +311,7 @@ def record_payment(db: Session, user_id: int, sale: dict, subscription_id: str) 
     payment = Payment(
         user_id=user_id,
         provider="paypal",
+        live=paypal.env() == "live",
         provider_payment_id=sale_id,
         provider_subscription_id=subscription_id,
         amount=str(amount.get("total") or amount.get("value") or ""),
